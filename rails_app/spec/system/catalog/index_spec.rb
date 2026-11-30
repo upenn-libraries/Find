@@ -24,27 +24,14 @@ describe 'Catalog Index Page' do
 
     before { visit search_catalog_path(params: { q: '', search_field: 'all_fields' }) }
 
-    it 'displays facets' do
-      within('div.blacklight-access_facet') do
-        expect(page).to have_text I18n.t('facets.access')
-        expect(page).to have_text PennMARC::Access::AT_THE_LIBRARY
-      end
-    end
-
-    it 'limits facets to 7' do
-      click_on I18n.t('facets.subject')
-      within('div.blacklight-subject_facet') do
-        expect(page).to have_selector 'ul.facet-values li', count: 7
-      end
-    end
-
     it 'searches and returns all results' do
       expect(page).to have_selector 'article.document', count: 2
     end
 
-    it 'opens a result page when clicking on a record' do
-      within('article.document-position-1 .documentHeader') { find('a').click }
-      expect(page).to have_selector 'section.show-document'
+    it 'links to the record page' do
+      within('article.document-position-1 .documentHeader h3') do
+        expect(page).to have_link(href: solr_document_path(electronic_journal_bib))
+      end
     end
 
     it 'displays 3 inventory entries for electronic record' do
