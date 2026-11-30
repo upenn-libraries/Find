@@ -119,7 +119,9 @@ describe 'Advanced Search Page' do
 
     context 'when no endpoints are submitted' do
       before do
-        click_on 'Search'
+        page.document.synchronize do
+          click_on 'Search'
+        end
       end
 
       it 'makes the request to the expected path' do
