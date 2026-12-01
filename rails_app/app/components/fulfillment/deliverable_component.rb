@@ -27,6 +27,8 @@ module Fulfillment
     # @param delivery_option [Symbol]
     # @return [Boolean]
     def preselect?(delivery_option)
+      return true if options&.one?
+
       delivery_option == preselected_option
     end
 
