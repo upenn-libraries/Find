@@ -24,9 +24,11 @@ module Fulfillment
     end
 
     # Helper to determine if an option should be preselected. See #determine_preselected_option for logic.
-    # @param delivery_option [Object]
+    # @param delivery_option [Symbol]
     # @return [Boolean]
     def preselect?(delivery_option)
+      return true if options&.one?
+
       delivery_option == preselected_option
     end
 
@@ -65,9 +67,7 @@ module Fulfillment
 
       return Options::Deliverable::OFFICE if options.inquiry.office?
 
-      return Options::Deliverable::ELECTRONIC if options.inquiry.electronic?
-
-      Options::Deliverable::PICKUP
+      nil
     end
   end
 end

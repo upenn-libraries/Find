@@ -9,7 +9,7 @@
     <ul class="list-group">
       <% options.each do |deliverable_option| %>
         <%= render(component_class_for(option: deliverable_option).new(
-          user: user, holding_id: item.holding_id, checked: deliverable_option == preselected_option
+          user: user, holding_id: item.holding_id, checked: preselect?(deliverable_option)
         )) %>
       <% end %>
     </ul>
