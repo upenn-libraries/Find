@@ -8,7 +8,7 @@ class CatalogController < ApplicationController
   before_action :load_document, only: %i[staff_view]
 
   # Tighten up slop values when using Advanced Search
-  DEFAULT_ADVANCED_SEARCH_SOLR_PARAMS = { qs: 0, ps2: 0, ps3: 0, debugQuery: 'true' }.freeze
+  DEFAULT_ADVANCED_SEARCH_SOLR_PARAMS = { qs: 0, ps2: 0, ps3: 0 }.freeze
 
   # If you'd like to handle errors returned by Solr in a certain way,
   # you can use Rails rescue_from with a method you define in this controller,
