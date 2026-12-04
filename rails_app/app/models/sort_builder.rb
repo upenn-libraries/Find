@@ -21,7 +21,8 @@ class SortBuilder
   def self.title_sort_asc
     SolrSort.compose(
       SolrSort.ascending(:title_sort),
-      SolrSort.descending(:publication_date_sort)
+      SolrSort.descending(:publication_date_sort),
+      SolrSort.ascending(:id)
     )
   end
 
@@ -30,7 +31,8 @@ class SortBuilder
     SolrSort.compose(
       SolrSort.descending(:score),
       SolrSort.descending(:publication_date_sort),
-      SolrSort.ascending(:title_sort)
+      SolrSort.ascending(:title_sort),
+      SolrSort.ascending(:id)
     )
   end
 

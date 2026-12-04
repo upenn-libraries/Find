@@ -8,7 +8,7 @@ class CatalogController < ApplicationController
   before_action :load_document, only: %i[staff_view]
 
   # Tighten up slop values when using Advanced Search
-  DEFAULT_ADVANCED_SEARCH_SOLR_PARAMS = { qs: 0, ps2: 0, ps3: 0 }.freeze
+  DEFAULT_ADVANCED_SEARCH_SOLR_PARAMS = { qs: 0, ps2: 0, ps3: 0, debugQuery: 'true' }.freeze
 
   # If you'd like to handle errors returned by Solr in a certain way,
   # you can use Rails rescue_from with a method you define in this controller,
@@ -513,16 +513,16 @@ class CatalogController < ApplicationController
     # except in the relevancy case). Add the sort: option to configure a
     # custom Blacklight url parameter value separate from the Solr sort fields.
     config.add_sort_field SortBuilder.relevance_sort, label: I18n.t('sort.relevance')
-    config.add_sort_field 'creator_sort asc, title_sort asc', label: I18n.t('sort.creator_asc')
-    config.add_sort_field 'creator_sort desc, title_sort asc', label: I18n.t('sort.creator_desc')
+    config.add_sort_field 'creator_sort asc, title_sort asc, id asc', label: I18n.t('sort.creator_asc')
+    config.add_sort_field 'creator_sort desc, title_sort asc, id asc', label: I18n.t('sort.creator_desc')
     config.add_sort_field SortBuilder.title_sort_asc, label: I18n.t('sort.title_asc')
-    config.add_sort_field 'title_sort desc, publication_date_sort desc', label: I18n.t('sort.title_desc')
-    config.add_sort_field 'call_number_sort asc, title_sort asc', label: I18n.t('sort.call_num_asc')
-    config.add_sort_field 'call_number_sort desc, title_sort asc', label: I18n.t('sort.call_num_desc')
-    config.add_sort_field 'publication_date_sort asc, title_sort asc', label: I18n.t('sort.publication_date_asc')
-    config.add_sort_field 'publication_date_sort desc, title_sort asc', label: I18n.t('sort.publication_date_desc')
-    config.add_sort_field 'added_date_sort asc, title_sort asc', label: I18n.t('sort.added_date_asc')
-    config.add_sort_field 'added_date_sort desc, title_sort asc', label: I18n.t('sort.added_date_desc')
+    config.add_sort_field 'title_sort desc, publication_date_sort desc, id asc', label: I18n.t('sort.title_desc')
+    config.add_sort_field 'call_number_sort asc, title_sort asc, id asc', label: I18n.t('sort.call_num_asc')
+    config.add_sort_field 'call_number_sort desc, title_sort asc, id asc', label: I18n.t('sort.call_num_desc')
+    config.add_sort_field 'publication_date_sort asc, title_sort asc, id asc', label: I18n.t('sort.publication_date_asc')
+    config.add_sort_field 'publication_date_sort desc, title_sort asc, id asc', label: I18n.t('sort.publication_date_desc')
+    config.add_sort_field 'added_date_sort asc, title_sort asc, id asc', label: I18n.t('sort.added_date_asc')
+    config.add_sort_field 'added_date_sort desc, title_sort asc, id asc', label: I18n.t('sort.added_date_desc')
 
     # If there are more than this many search results, no spelling ("did you
     # mean") suggestion is offered.
