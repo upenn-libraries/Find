@@ -15,13 +15,13 @@ describe SortBuilder do
 
   describe '.title_sort_asc' do
     it 'returns the expected sort value' do
-      expect(described_class.title_sort_asc).to eq 'title_sort asc,publication_date_sort desc'
+      expect(described_class.title_sort_asc).to eq 'title_sort asc,publication_date_sort desc,id asc'
     end
   end
 
   describe '.relevance_sort' do
     it 'returns the expected sort value' do
-      expect(described_class.relevance_sort).to eq 'score desc,publication_date_sort desc,title_sort asc'
+      expect(described_class.relevance_sort).to eq 'score desc,publication_date_sort desc,title_sort asc,id asc'
     end
   end
 

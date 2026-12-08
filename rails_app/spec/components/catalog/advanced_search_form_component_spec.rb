@@ -9,7 +9,7 @@ describe Catalog::AdvancedSearchFormComponent, type: :component do
                                      .with_indifferent_access, Blacklight::SearchBuilder.new(view_context))
   end
   let(:params) do
-    { sort: 'creator_sort asc, title_sort asc', op: 'must',
+    { sort: 'creator_sort asc, title_sort asc, id asc', op: 'must',
       clause: { '4': { field: 'subject_search', query: 'Cats' },
                 '10': { field: 'place_of_publication_search', query: 'Baltimore' } },
       f_inclusive: { access_facet: ['At the library'] },

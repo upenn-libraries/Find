@@ -187,7 +187,8 @@ class SortBuilder
         SolrSort.descending(:score),
         SolrSort.descending(:publication_date_sort),
         SolrSort.descending(max_journal_boosted_inventory_score),
-        SolrSort.descending(:updated_date_sort)
+        SolrSort.descending(:updated_date_sort),
+        SolrSort.ascending(:id)
       )
     end
 
