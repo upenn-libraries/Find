@@ -35,7 +35,7 @@ describe 'Advanced Search Page' do
         click_on 'Search'
         expect(page).to have_current_path '/?op=must&clause%5B0%5D%5Bfield%5D=all_fields_advanced'\
                                             '&clause%5B0%5D%5Bquery%5D=&'\
-                                            'sort=score+desc%2Cpublication_date_sort+desc%2Ctitle_sort+asc'\
+                                            'sort=score+desc%2Cpublication_date_sort+desc%2Ctitle_sort+asc%2Cid+asc'\
                                             '&commit=Search'
       end
     end
@@ -50,7 +50,7 @@ describe 'Advanced Search Page' do
         expect(page).to have_current_path '/?op=must&clause%5B0%5D%5Bfield%5D=all_fields_advanced'\
                                             '&clause%5B0%5D%5Bquery%5D=&clause%5B2%5D%5Bfield%5D=title_search'\
                                             '&clause%5B2%5D%5Bquery%5D=Hypothalamus&'\
-                                            'sort=score+desc%2Cpublication_date_sort+desc%2Ctitle_sort+asc'\
+                                            'sort=score+desc%2Cpublication_date_sort+desc%2Ctitle_sort+asc%2Cid+asc'\
                                             '&commit=Search'
       end
     end
@@ -74,7 +74,7 @@ describe 'Advanced Search Page' do
         expect(page).to have_current_path '/?op=must&clause%5B0%5D%5Bfield%5D=all_fields_advanced'\
                                             '&clause%5B0%5D%5Bquery%5D=&clause%5B16%5D%5Bfield%5D=publication_date_s'\
                                             '&clause%5B16%5D%5Bquery%5D=%5B1865+TO+1965%5D'\
-                                            '&sort=score+desc%2Cpublication_date_sort+desc%2Ctitle_sort+asc'\
+                                            '&sort=score+desc%2Cpublication_date_sort+desc%2Ctitle_sort+asc%2Cid+asc'\
                                             '&commit=Search'
       end
     end
@@ -93,7 +93,7 @@ describe 'Advanced Search Page' do
         expect(page).to have_current_path '/?op=must&clause%5B0%5D%5Bfield%5D=all_fields_advanced'\
                                             '&clause%5B0%5D%5Bquery%5D=&clause%5B16%5D%5Bfield%5D=publication_date_s'\
                                             '&clause%5B16%5D%5Bquery%5D=%5B1900+TO+*%5D'\
-                                            '&sort=score+desc%2Cpublication_date_sort+desc%2Ctitle_sort+asc'\
+                                            '&sort=score+desc%2Cpublication_date_sort+desc%2Ctitle_sort+asc%2Cid+asc'\
                                             '&commit=Search'
       end
     end
@@ -112,7 +112,7 @@ describe 'Advanced Search Page' do
         expect(page).to have_current_path '/?op=must&clause%5B0%5D%5Bfield%5D=all_fields_advanced'\
                                             '&clause%5B0%5D%5Bquery%5D=&clause%5B16%5D%5Bfield%5D=publication_date_s'\
                                             '&clause%5B16%5D%5Bquery%5D=%5B*+TO+1900%5D'\
-                                            '&sort=score+desc%2Cpublication_date_sort+desc%2Ctitle_sort+asc'\
+                                            '&sort=score+desc%2Cpublication_date_sort+desc%2Ctitle_sort+asc%2Cid+asc'\
                                             '&commit=Search'
       end
     end
@@ -127,7 +127,7 @@ describe 'Advanced Search Page' do
       it 'makes the request to the expected path' do
         expect(page).to have_current_path '/?op=must&clause%5B0%5D%5Bfield%5D=all_fields_advanced'\
                                           '&clause%5B0%5D%5Bquery%5D='\
-                                          '&sort=score+desc%2Cpublication_date_sort+desc%2Ctitle_sort+asc'\
+                                          '&sort=score+desc%2Cpublication_date_sort+desc%2Ctitle_sort+asc%2Cid+asc'\
                                           '&commit=Search'
       end
     end
@@ -145,7 +145,8 @@ describe 'Advanced Search Page' do
         expect(page).to have_current_path '/?op=must&clause%5B0%5D%5Bfield%5D=all_fields_advanced'\
           '&clause%5B0%5D%5Bquery%5D=&clause%5B4%5D%5Bfield%5D=subject_search&clause%5B4%5D%5Bquery%5D=Cats'\
           '&clause%5B16%5D%5Bfield%5D=publication_date_s'\
-          '&clause%5B16%5D%5Bquery%5D=%5B1865+TO+*%5D&sort=score+desc%2Cpublication_date_sort+desc%2Ctitle_sort+asc'\
+          '&clause%5B16%5D%5Bquery%5D=%5B1865+TO+*%5D'\
+          '&sort=score+desc%2Cpublication_date_sort+desc%2Ctitle_sort+asc%2Cid+asc'\
           '&commit=Search'
       end
     end

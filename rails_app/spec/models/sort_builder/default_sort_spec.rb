@@ -10,7 +10,7 @@ describe SortBuilder::DefaultSort do
         publication_date_sort desc,
         max(sum(if(termfreq(format_facet,'Journal/Periodical'),2,0),min(physical_holding_count_i,10)),
         sum(if(termfreq(format_facet,'Journal/Periodical'),3,1),min(electronic_portfolio_count_i,10))) desc,
-        updated_date_sort desc
+        updated_date_sort desc,id asc
       SOLR_SORT
       expect(default_sort.enriched_relevance_sort).to eq sort
     end
@@ -18,7 +18,7 @@ describe SortBuilder::DefaultSort do
 
   describe '#browse_sort' do
     it 'prioritizes well encoded records and disregards inventory' do
-      expect(default_sort.browse_sort).to eq 'encoding_level_sort asc,updated_date_sort desc'
+      expect(default_sort.browse_sort).to eq 'encoding_level_sort asc,updated_date_sort desc,id asc'
     end
   end
 end

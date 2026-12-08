@@ -140,7 +140,8 @@ class SortBuilder
         SolrSort.descending(:publication_date_sort),
         SolrSort.descending(journal_boosted_primary_inventory_score),
         SolrSort.descending(secondary_inventory_score),
-        SolrSort.descending(:updated_date_sort)
+        SolrSort.descending(:updated_date_sort),
+        SolrSort.ascending(:id)
       )
     end
 
@@ -149,7 +150,8 @@ class SortBuilder
       SolrSort.compose(
         SolrSort.descending(primary_inventory_presence),
         SolrSort.ascending(:encoding_level_sort),
-        SolrSort.descending(:updated_date_sort)
+        SolrSort.descending(:updated_date_sort),
+        SolrSort.ascending(:id)
       )
     end
 
@@ -194,7 +196,9 @@ class SortBuilder
 
     # @return [String]
     def browse_sort
-      SolrSort.compose(SolrSort.ascending(:encoding_level_sort), SolrSort.descending(:updated_date_sort))
+      SolrSort.compose(SolrSort.ascending(:encoding_level_sort),
+                       SolrSort.descending(:updated_date_sort),
+                       SolrSort.ascending(:id))
     end
 
     private

@@ -11,7 +11,7 @@ describe SortBuilder::InventorySort do
       publication_date_sort desc,
       sum(if(termfreq(format_facet,'Journal/Periodical'),1,0),min(electronic_portfolio_count_i,10)) desc,
       min(physical_holding_count_i,10) desc,
-      updated_date_sort desc
+      updated_date_sort desc,id asc
     SOLR_SORT
     it 'prioritizes the primary inventory field in the sort tie-breaker' do
       expect(inventory_sort.enriched_relevance_sort).to eq sort
@@ -20,7 +20,7 @@ describe SortBuilder::InventorySort do
 
   describe '#browse_sort' do
     it 'prioritizes primary inventory' do
-      sort = 'min(electronic_portfolio_count_i,1) desc,encoding_level_sort asc,updated_date_sort desc'
+      sort = 'min(electronic_portfolio_count_i,1) desc,encoding_level_sort asc,updated_date_sort desc,id asc'
       expect(inventory_sort.browse_sort).to eq sort
     end
   end
