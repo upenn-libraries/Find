@@ -320,38 +320,29 @@ class CatalogController < ApplicationController
       field.include_in_advanced_search = false
     end
 
-    config.add_search_field 'all_fields_basic', label: I18n.t('search.basic') do |field|
-      field.include_in_advanced_search = !(Rails.env.production? || Rails.env.test?)
-      field.include_in_simple_select = false
-      field.clause_params = {
-        edismax: DEFAULT_ADVANCED_SEARCH_SOLR_PARAMS.merge({ qf: '${basic_qf}', pf: '${basic_pf}', pf2: '${basic_pf2}',
-                                                             pf3: '${basic_pf3}' })
-      }
-    end
-
-    config.add_search_field 'all_fields_no_anchored', label: I18n.t('search.no_anchored') do |field|
-      field.include_in_advanced_search = !(Rails.env.production? || Rails.env.test?)
-      field.include_in_simple_select = false
-      field.clause_params = {
-        edismax: DEFAULT_ADVANCED_SEARCH_SOLR_PARAMS.merge({ qf: '${noanchor_qf}', pf: '${noanchor_pf}',
-                                                             pf2: '${noanchor_pf2}', pf3: '${noanchor_pf3}' })
-      }
-    end
-
-    config.add_search_field 'all_fields_no_unstem', label: I18n.t('search.no_unstem') do |field|
-      field.include_in_advanced_search = !(Rails.env.production? || Rails.env.test?)
-      field.include_in_simple_select = false
-      field.clause_params = {
-        edismax: DEFAULT_ADVANCED_SEARCH_SOLR_PARAMS.merge({ qf: '${nounstem_qf}', pf: '${nounstem_pf}',
-                                                             pf2: '${nounstem_pf2}', pf3: '${nounstem_pf3}' })
-      }
-    end
-
     config.add_search_field 'all_fields_advanced', label: I18n.t('advanced.all_fields') do |field|
       field.include_in_advanced_search = true
       field.include_in_simple_select = false
       field.clause_params = {
         edismax: DEFAULT_ADVANCED_SEARCH_SOLR_PARAMS.merge({ qf: '${qf}', pf: '${pf}', pf2: '${pf2}', pf3: '${pf3}' })
+      }
+    end
+
+    config.add_search_field 'all_fields_new', label: I18n.t('search.new_keyword') do |field|
+      field.include_in_advanced_search = !(Rails.env.production? || Rails.env.test?)
+      field.include_in_simple_select = false
+      field.clause_params = {
+        edismax: DEFAULT_ADVANCED_SEARCH_SOLR_PARAMS.merge({ qf: '${new_qf}', pf: '${new_pf}',
+                                                             pf2: '${new_pf2}', pf3: '${new_pf3}' })
+      }
+    end
+
+    config.add_search_field 'all_fields_exact', label: I18n.t('search.exact') do |field|
+      field.include_in_advanced_search = true
+      field.include_in_simple_select = false
+      field.clause_params = {
+        edismax: DEFAULT_ADVANCED_SEARCH_SOLR_PARAMS.merge({ qf: '${exact_qf}', pf: '${exact_pf}', pf2: '${exact_pf2}',
+                                                             pf3: '${exact_pf3}' })
       }
     end
 
