@@ -20,7 +20,7 @@ describe Catalog::QueryLinkComponent, type: :components do
     let(:query_params) do
       {
         clause: {
-          "2": {
+          "3": {
             field: field_config.search_target,
             query: "\"#{query_map[solr_document['field'].first]}\""
           }
@@ -61,7 +61,7 @@ describe Catalog::QueryLinkComponent, type: :components do
     let(:query_params) do
       {
         clause: {
-          "2": {
+          "3": {
             field: field_config.search_target,
             query: "\"#{solr_document['field'].first}\""
           }
