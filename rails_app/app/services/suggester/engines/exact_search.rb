@@ -2,7 +2,7 @@
 
 module Suggester
   module Engines
-    # Suggests a "exact" fielded search the eliminates slop, stemming and anchoring(?)
+    # Suggests a "exact" fielded search that doesn't include word stemming
     class ExactSearch < Engine
       Registry.register(self)
 
