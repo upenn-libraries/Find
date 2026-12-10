@@ -12,13 +12,16 @@ module Suggester
       def actions
         Suggestions::Suggestion.new(
           entries: [
-            Action.new(
-              label: label,
-              url: URI::HTTPS.build(host: Settings.suggester.digital_catalog.host,
-                                    query: { "f[access_facet][]": 'Online', q: query }.to_query).to_s
-            )
+            Action.new(label: label, url: url)
           ], engine_weight: self.class.actions_weight
         )
+      end
+
+      # @return [String]
+      def url
+        uri = URI(Settings.suggester.digital_catalog.base_url)
+        uri.query = { "f[access_facet][]": 'Online', q: query }.to_query
+        uri.to_s
       end
 
       private

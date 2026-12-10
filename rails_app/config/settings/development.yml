@@ -9,6 +9,6 @@ discover:
 suggester:
   enabled: true
   digital_catalog:
-    host: 'localhost:3000'
+    base_url: 'http://localhost:3000'
     solr:
       url: <%= "#{ENV.fetch('SOLR_URL', 'http://catalog:catalog@127.0.0.1:8983/solr/find-development')}/suggest" %>

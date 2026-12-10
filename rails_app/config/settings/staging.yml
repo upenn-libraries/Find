@@ -22,4 +22,4 @@ discover:
 suggester:
   enabled: true
   digital_catalog:
-    host: 'find-staging.library.upenn.edu'
+    base_url: 'https://find-staging.library.upenn.edu'

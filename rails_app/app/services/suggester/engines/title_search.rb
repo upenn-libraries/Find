@@ -23,8 +23,9 @@ module Suggester
 
       # @return [String]
       def url
-        URI::HTTPS.build(host: Settings.suggester.digital_catalog.host,
-                         query: { search_field: 'title_search', q: query }.to_query).to_s
+        uri = URI(Settings.suggester.digital_catalog.base_url)
+        uri.query = { search_field: 'title_search', q: query }.to_query
+        uri.to_s
       end
     end
   end

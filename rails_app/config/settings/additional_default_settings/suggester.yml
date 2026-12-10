@@ -1,7 +1,7 @@
 suggester:
   enabled: false
   digital_catalog:
-    host: 'find.library.upenn.edu'
+    base_url: 'https://find.library.upenn.edu'
     solr:
       url: "<%= DockerSecrets.lookup(:solr_url, ENV['SOLR_URL']) %>/suggest"
       suggesters:
