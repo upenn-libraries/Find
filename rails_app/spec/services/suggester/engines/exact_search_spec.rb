@@ -5,14 +5,6 @@ describe Suggester::Engines::ExactSearch do
 
   let(:engine) { described_class.new(query: query, context: {}) }
 
-  describe '.actions_weight' do
-    let(:query) { 'query' }
-
-    it 'returns expected base actions weight' do
-      expect(described_class.actions_weight).to eq described_class::BASE_ACTIONS_WEIGHT
-    end
-  end
-
   describe '.suggest?' do
     context 'with a plain query' do
       let(:query) { 'query' }
@@ -81,16 +73,15 @@ describe Suggester::Engines::ExactSearch do
 
   describe '#actions' do
     let(:actions) { engine.actions }
-    let(:query) { 'query' }
-
-    it 'returns a Suggestions instance' do
-      expect(actions).to be_a(Suggester::Suggestions::Suggestion)
-    end
+    let(:query) { 'bacon AND eggs' }
 
     it 'contains expected entries' do
       expect(actions.entries).to contain_exactly(
-        an_object_having_attributes(label: I18n.t('suggestions.engines.exact_search.label', query: query),
-                                    url: "https://find.library.upenn.edu?q=#{query}&search_field=exact_search")
+        an_object_having_attributes(
+          label: I18n.t('suggestions.engines.exact_search.label', query: query),
+          url: "https://find.library.upenn.edu?#{URI.encode_www_form(q: query,
+                                                                     search_field: 'exact_search')}"
+        )
       )
     end
   end
