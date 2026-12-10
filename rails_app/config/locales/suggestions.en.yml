@@ -3,6 +3,8 @@ en:
     engines:
       title_search:
         label: "<b>%{query}</b> in Titles"
+      exact_search:
+        label: "<b>%{query}</b> in Exact Search"
       articles_search:
         label: "<b>%{query}</b> in Articles+"
       online_access_search:
