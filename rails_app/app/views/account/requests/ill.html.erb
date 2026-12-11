@@ -1,38 +1,42 @@
 <%= page_title t('account.ill.page_heading') %>
 
-<%= render BreadcrumbsComponent.new do |component|%>
-  <% component.with_breadcrumb(href: root_path) { t('account.breadcrumbs.root') } %>%>
-  <% component.with_breadcrumb(href: account_path) { t('account.breadcrumbs.base') } %>
-  <% component.with_breadcrumb(active: true) { t('account.ill.page_heading') } %>
-<% end %>
+<% breadcrumb t('account.breadcrumbs.base'), href: account_path %>
+<% breadcrumb t('account.ill.page_heading') %>
 
+<% page_intro t('account.ill.page_heading'), t('account.ill.page_lede') %>
+
+<%# Who the request is for, when staff place it for someone else %>
 <% if @request.proxied? && @request.patron.alma_record? %>
-  <p class="alert alert-info" aria-live="polite">
+  <p class="pl-callout pl-margin-b-l" aria-live="polite">
     <%= t('account.ill.proxy_alert_html', name: @request.patron.full_name, group: @request.patron.ils_group_name) %>
   </p>
 <% end %>
 
-<h1 class="page__heading"><%= t('account.ill.page_heading') %></h1>
-<p class="page__lede"><%= t('account.ill.page_lede') %></p>
+<%# The request forms, with the staff proxy form beside them on wide screens and after them on narrow ones %>
+<div class="fi-interlibrary-loan">
+  <div>
+    <h2 class="pl-margin-t-0"><%= t('account.ill.request_type.prompt') %></h2>
 
-<%= render 'proxy_form' %>
+    <%# The matching form appears once a button is chosen %>
+    <nav role="tablist" id="ill-tab" class="nav-pills pl-margin-b-m fi-interlibrary-loan__scan-or-loanable">
+      <button class="btn btn-outline-dark <%= @request.params.scan? ? 'active' : '' %>" id="ill-pills-0" role="tab" data-bs-toggle="pill" data-bs-target="#ill-0" aria-controls="ill-0" aria-selected="<%= @request.params.scan? ? 'true' : 'false' %>">
+        <%= t('account.ill.request_type.scan') %>
+      </button>
+      <button class="btn btn-outline-dark <%= @request.params.loan? ? 'active' : '' %>" id="ill-pills-1" role="tab" data-bs-toggle="pill" data-bs-target="#ill-1" aria-controls="ill-1" aria-selected="<%= @request.params.loan? ? 'true' : 'false' %>">
+        <%= t('account.ill.request_type.loan') %>
+      </button>
+    </nav>
 
-<h2 class="mt-3"><%= t('account.ill.request_type.prompt') %></h2>
-
-<nav role="tablist" id="ill-tab" class="nav-pills mb-3 interlibrary-loan__scan-or-loanable">
-  <button class="btn btn-outline-dark <%= @request.params.scan? ? 'active' : '' %>" id="ill-pills-0" role="tab" data-bs-toggle="pill" data-bs-target="#ill-0" aria-controls="ill-0" aria-selected="<%= @request.params.scan? ? 'true' : 'false' %>">
-    <%= t('account.ill.request_type.scan') %>
-  </button>
-  <button class="btn btn-outline-dark <%= @request.params.loan? ? 'active' : '' %>" id="ill-pills-1" role="tab" data-bs-toggle="pill" data-bs-target="#ill-1" aria-controls="ill-1" aria-selected="<%= @request.params.loan? ? 'true' : 'false' %>">
-    <%= t('account.ill.request_type.loan') %>
-  </button>
-</nav>
-
-<div class="tab-content interlibary-loan__forms" id="ill-tabContent">
-  <div class="tab-pane fade <%= @request.params.scan? ? 'active show' : '' %>" id="ill-0" role="tabpanel" aria-labelledby="ill-0-tab" tabindex="0">
-    <%= render 'scan_form' %>
+    <div class="tab-content interlibary-loan__forms" id="ill-tabContent">
+      <div class="tab-pane fade <%= @request.params.scan? ? 'active show' : '' %>" id="ill-0" role="tabpanel" aria-labelledby="ill-0-tab" tabindex="0">
+        <%= render 'scan_form' %>
+      </div>
+      <div class="tab-pane fade <%= @request.params.loan? ? 'active show' : '' %>" id="ill-1" role="tabpanel" aria-labelledby="ill-1-tab" tabindex="0">
+        <%= render 'loan_form' %>
+      </div>
+    </div>
   </div>
-  <div class="tab-pane fade <%= @request.params.loan? ? 'active show' : '' %>" id="ill-1" role="tabpanel" aria-labelledby="ill-1-tab" tabindex="0">
-    <%= render 'loan_form' %>
+  <div>
+    <%= render 'proxy_form' %>
   </div>
 </div>

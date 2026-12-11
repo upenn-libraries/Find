@@ -1,3 +1,5 @@
+/* Bootstrap tooltip in the design system's tokens, to match the tooltip of pennlibs-service-switcher. The offset
+   from the element is set in tooltip_controller.js. */
 .tooltip {
   --bs-tooltip-bg: var(--pl-color-bg-emphasis);
   --bs-tooltip-color: var(--pl-color-fg-on-emphasis);
@@ -5,4 +7,12 @@
   --bs-tooltip-padding-x: var(--pl-space-xs);
   --bs-tooltip-padding-y: var(--pl-space-2xs);
   --bs-tooltip-border-radius: var(--pl-border-radius-subtle);
+  --bs-tooltip-arrow-width: 0.625rem;
+  --bs-tooltip-arrow-height: 0.3125rem;
+  --bs-tooltip-opacity: 1;
+  line-height: 1.4;
+
+  &.fade {
+    transition: opacity 120ms ease;
+  }
 }

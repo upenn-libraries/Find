@@ -1,0 +1,68 @@
+/*
+* Shelf styles
+*/
+
+/* The same grid as search results (fi-index.css): count and applied filters above, sort and filters beside the list.
+   On an item page the status sits beside the details. */
+.fi-shelf {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-l) var(--pl-space-xl);
+
+  @media (min-width: 820px) {
+    display: grid;
+    grid-template-columns: 18rem 1fr;
+    align-items: start;
+  }
+}
+
+/* Held at the height of a constraint pill (bl-constraint.css), so applying a filter doesn't move the row */
+.fi-shelf__count {
+  min-height: calc(1.5rem + 2 * var(--pl-space-xs) + 2px);
+  align-content: end;
+
+  @media (min-width: 820px) {
+    grid-column: 1;
+    grid-row: 1;
+  }
+}
+
+/* The gap the results accordion keeps between its items (bs-accordion.css) */
+.fi-shelf__filters {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-m);
+
+  @media (min-width: 820px) {
+    grid-column: 1;
+    grid-row: 2;
+  }
+}
+
+.fi-shelf__listing {
+  @media (min-width: 820px) {
+    grid-column: 2;
+    grid-row: 2;
+  }
+}
+
+/* Ready is the one step that needs the person, so it reads in the success colour on the listing */
+.fi-status--ready {
+  font-weight: 600;
+  color: var(--pl-color-fg-success);
+}
+
+/* How many days are left after a date, e.g. "11/22/26 · 6 days left". Plain text until the date has passed. */
+.fi-deadline::before {
+  content: '· ';
+}
+
+.fi-deadline--danger {
+  font-weight: 600;
+  color: var(--pl-color-fg-attention);
+}
+
+.fi-deadline--danger::before {
+  font-weight: 400;
+  color: var(--pl-color-fg-default);
+}

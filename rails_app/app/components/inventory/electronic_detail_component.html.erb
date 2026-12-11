@@ -1,5 +1,6 @@
 <turbo-frame id="electronic_detail_<%= detail.portfolio_id %>">
   <% if notes.any? %>
-  <p class="inventory-item__notes"><%= formatted_notes %></p>
+    <dt><%= t('inventory.detail.notes') %></dt>
+    <dd><%= formatted_notes %></dd>
   <% end %>
 </turbo-frame>

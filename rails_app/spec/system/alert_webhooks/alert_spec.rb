@@ -18,7 +18,7 @@ describe 'alert display' do
     let(:fixture) { 'general_updated' }
 
     it 'displays updated general alert' do
-      within('.site-alerts__container') do
+      within('.fi-site-alerts') do
         expect(page).to have_text 'General Alert'
       end
     end
@@ -29,7 +29,7 @@ describe 'alert display' do
     let(:fixture) { 'find_only_updated' }
 
     it 'displays updated find only alert' do
-      within('.site-alerts__container') do
+      within('.fi-site-alerts') do
         expect(page).to have_text 'Find Only Alert'
       end
     end
@@ -40,7 +40,7 @@ describe 'alert display' do
     let(:fixture) { 'both_updated' }
 
     it 'displays both alerts' do
-      within('.site-alerts__container') do
+      within('.fi-site-alerts') do
         expect(page).to have_selector('p', count: 2)
       end
     end
@@ -51,7 +51,7 @@ describe 'alert display' do
     let(:fixture) { 'empty_text_updated' }
 
     it 'does not display alert' do
-      within('.site-alerts__container') do
+      within('.fi-site-alerts') do
         expect(page).not_to have_selector('div.alert')
       end
     end
@@ -63,13 +63,13 @@ describe 'alert display' do
     let(:alert) { Alert.first }
 
     before do
-      within('.site-alerts__container') do
+      within('.fi-site-alerts') do
         find('button.btn-close').click
       end
     end
 
     it 'dismisses the alert and persists on refresh' do
-      within('.site-alerts__container') do
+      within('.fi-site-alerts') do
         expect(page).not_to have_selector('div.alert')
         refresh
         expect(page).not_to have_selector('div.alert')
@@ -83,7 +83,7 @@ describe 'alert display' do
       end
 
       it 're-enables the alert' do
-        within('.site-alerts__container') do
+        within('.fi-site-alerts') do
           expect(page).not_to have_selector('div.alert')
           refresh
           expect(page).to have_selector('div.alert')

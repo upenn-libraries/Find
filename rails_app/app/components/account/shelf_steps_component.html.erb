@@ -1,0 +1,25 @@
+<% if variant == :brief %>
+  <%= label(current) %>
+<% elsif variant == :sentence %>
+  <%= description %>
+<% else %>
+  <ol class="fi-stepper" aria-label="<%= t('account.shelf.steps.aria_label') %>">
+    <% steps.each do |step| %>
+      <%= tag.li class: step_classes(step), aria: { current: ('step' if step == current) } do %>
+        <span class="fi-stepper__marker pl-caps" aria-hidden="true">
+          <% if reached?(step) %>
+            <svg class="fi-stepper__check" viewBox="0 0 16 16" width="12" height="12" focusable="false"><path d="M2.5 8.5 6 12l7.5-8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="butt" stroke-linejoin="miter"/></svg>
+          <% else %>
+            <%= step.number %>
+          <% end %>
+        </span>
+        <div class="fi-stepper__body <%= 'pl-callout' if step == current %>">
+          <span class="fi-stepper__label pl-caps"><%= label(step) %></span>
+          <% if step == current %>
+            <p class="fi-stepper__description pl-margin-b-0"><%= description %></p>
+          <% end %>
+        </div>
+      <% end %>
+    <% end %>
+  </ol>
+<% end %>

@@ -16,7 +16,7 @@
   --bs-dropdown-link-color: var(--bs-body-color);
   --bs-dropdown-link-hover-color: var(--bs-body-color);
   --bs-dropdown-link-hover-bg: var(--bs-tertiary-bg);
-  --bs-dropdown-link-active-color: var(--pl-color-fg-on-emphasis);;
+  --bs-dropdown-link-active-color: var(--pl-color-fg-on-emphasis);
   --bs-dropdown-link-active-bg: var(--pl-color-bg-accent-emphasis);
   --bs-dropdown-link-disabled-color: var(--bs-tertiary-color);
   --bs-dropdown-item-padding-x: var(--pl-space-m);
@@ -27,4 +27,27 @@
 
 .dropdown-menu.show {
   box-shadow: var(--bs-dropdown-box-shadow);
+}
+
+/* The design system's chevron in place of Bootstrap's caret, flipped while the menu is open, as on pl-details */
+.dropdown-toggle::after {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-left: var(--pl-space-2xs);
+  border: 0;
+  vertical-align: middle;
+  background: currentColor;
+  -webkit-mask: var(--pl-icon-chevron) no-repeat center;
+  mask: var(--pl-icon-chevron) no-repeat center;
+  transition: transform 0.2s ease;
+}
+
+.dropdown-toggle[aria-expanded="true"]::after {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dropdown-toggle::after {
+    transition: none;
+  }
 }

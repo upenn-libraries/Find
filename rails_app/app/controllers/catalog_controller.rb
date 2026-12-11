@@ -49,6 +49,7 @@ class CatalogController < ApplicationController
 
     # items to show per page, each number in the array represents another option to choose from.
     config.per_page = [10, 25, 50, 100]
+    config.default_per_page = 10
 
     # default number of facet values to show before "more" link
     config.default_facet_limit = 7
@@ -68,11 +69,12 @@ class CatalogController < ApplicationController
     config.index.constraints_component = Catalog::ConstraintsComponent
     config.index.sidebar_component = Catalog::SidebarComponent
     config.index.document_component = Catalog::ResultsDocumentComponent
+    config.bookmark_icon_component = Catalog::BookmarkIconComponent
     config.show.document_component = Catalog::ShowDocumentComponent
     config.show.document_header_component = Catalog::PageHeaderComponent
     config.show.show_tools_component = Catalog::ShowToolsComponent
-    config.show.show_header_tools_component = Catalog::ShowToolsComponent
     config.show.title_component = Catalog::DocumentTitleComponent
+    config.index.title_component = Catalog::ResultsTitleComponent
     config.index.document_metadata_component = Catalog::DocumentMetadataComponent
 
     # Configure local components for search session components that make the show page toolbar possible
@@ -82,7 +84,7 @@ class CatalogController < ApplicationController
     config.add_results_document_tool(:bookmark, component: Catalog::BookmarkComponent,
                                                 if: :render_bookmarks_control?)
 
-    config.add_results_collection_tool(:sort_widget)
+    # Sorting lives in the sidebar (Catalog::SortComponent), not among the results tools
     config.add_results_collection_tool(:per_page_widget)
     config.add_results_collection_tool(:view_type_group)
 
@@ -93,6 +95,9 @@ class CatalogController < ApplicationController
     config.add_show_tools_partial(:login_for_email, unless: :user_signed_in?, modal: false, path: 'login_path')
     config.add_show_tools_partial(:citation)
     config.add_show_tools_partial(:staff_view, modal: false, unless: :bookmarks?)
+    # Sort the tools, because the blacklight-ris gem adds RIS before any of ours
+    tools_order = %i[bookmark citation email login_for_email ris staff_view]
+    config.show.document_actions.sort_by! { |key, _| tools_order.index(key) || tools_order.length }
 
     # TODO: Our override of the TopNavbarComponent means render_nav_actions is never called in any view. We need a new
     #       place to render these "nav actions", or commit to doing away with them.
@@ -112,8 +117,8 @@ class CatalogController < ApplicationController
     # config.show.sidebar_component = MyApp::SidebarComponent
     # config.show.embed_component = MyApp::EmbedComponent
 
-    # Enable autofocus of the search bar. See Catalog::SearchBarComponent for logic.
-    config.enable_search_bar_autofocus = true
+    # Autofocus of the search bar is disabled because focusing it on load scrolls past anchor links into the home page
+    config.enable_search_bar_autofocus = false
 
     # Configure database facets
 
@@ -185,7 +190,8 @@ class CatalogController < ApplicationController
     # handler defaults, or have no facets.
     config.add_facet_fields_to_solr_request!
 
-    config.add_index_field :title_alternate_show, accessor: :marc, label: I18n.t('results.alternate_title')
+    config.add_index_field :title_alternate_show, accessor: :marc, label: I18n.t('results.alternate_title'),
+                                                  helper_method: :expand_text
     config.add_index_field :score, label: I18n.t('results.score'), if: :show_score?, helper_method: :as_badge
     config.add_index_field :format_facet, label: I18n.t('results.format'), link_to_facet: true
     config.add_index_field :creator_ss,
@@ -550,9 +556,10 @@ class CatalogController < ApplicationController
     controller_name == 'bookmarks'
   end
 
+  # Show the score only on request (?score=1), so that local pages look like production
   # @return [Boolean]
   def show_score?
-    !Rails.env.production? || params[:score].present?
+    params[:score].present?
   end
 
   # @return [Boolean]

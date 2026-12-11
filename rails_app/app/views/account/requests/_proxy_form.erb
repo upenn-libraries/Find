@@ -1,23 +1,17 @@
 <% if current_user.proxy_submit_eligible? %>
-  <div class="row">
-    <div class="col-md-7">
-      <div class="pl-callout mb-3">
-          <h2 class="pl-h3 mt-1 mb-2 fs-5"><%= t('account.ill.form.proxy.prompt') %></h2>
+  <div class="pl-callout fi-proxy">
+    <h2 class="pl-h3 pl-margin-t-0 pl-margin-b-xs"><%= t('account.ill.form.proxy.prompt') %></h2>
 
-          <%= form_with(url: ill_new_request_url, method: :get) do %>
-            <%= render 'hidden_fields' %>
+    <%= form_with(url: ill_new_request_url, method: :get) do %>
+      <%= render 'hidden_fields' %>
 
-            <div class="d-flex align-items-end">
-              <div class="form-group flex-grow-1">
-                <%= label_tag :proxy_for, t('account.ill.form.proxy.pennkey') %>
-                <%= text_field_tag :proxy_for, @request.proxied? ? @request.patron.uid : '', class: 'form-control mt-2' %>
-              </div>
-              <%= button_tag t('account.ill.form.proxy.submit'), name: nil, class: 'pl-button pl-button--accent mx-2 mt-2' %>
-            </div>
-
-            <p class="text-secondary mb-0 mt-2"><%= t('account.ill.staff_only') %></p>
-          <% end %>
+      <%= label_tag :proxy_for, t('account.ill.form.proxy.pennkey'), class: 'form-label' %>
+      <div class="fi-proxy__row">
+        <%= text_field_tag :proxy_for, @request.proxied? ? @request.patron.uid : '', class: 'form-control', autocomplete: 'off' %>
+        <%= button_tag t('account.ill.form.proxy.submit'), name: nil, class: 'pl-button' %>
       </div>
-    </div>
+
+      <p class="pl-font-size-s pl-margin-t-xs pl-margin-b-0"><%= t('account.ill.staff_only') %></p>
+    <% end %>
   </div>
 <% end %>

@@ -1,6 +1,3 @@
-<%# Overrides component from Blacklight 9.2.1 to update styles and html elements %>
-<div class="navbar-search">
-  <%= tag.div class: 'pl-viewport-margins', role: 'navigation', aria: { label: t('blacklight.search.header') } do %>
-    <%= search_bar %>
-  <% end %>
-</div>
+<%# Replaces template from Blacklight v9.2.1 to remove the navbar wrapper. Catalog::HeaderComponent renders the search
+    bar inside the design system header. %>
+<%= search_bar %>

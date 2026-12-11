@@ -1,10 +1,15 @@
-<p class="inventory-item__availability--easy inventory-item__availability-summary">
-  <span class="inventory-item__main"><%= entry.description %></span>
-  <span class="inventory-item__policy"><%= entry.status %></span>
-</p>
+<dl class="pl-dl pl-margin-b-0">
+  <dt><%= t('inventory.detail.availability') %></dt>
+  <dd>
+    <span class="fi-inventory__status"><%= entry.human_readable_status %></span>
+  </dd>
 
-<%= render Inventory::Full::Entry::OnlineCtaComponent.new(href: entry.href) %>
-
-<% if entry.public_note %>
-  <p class="inventory-item__notes"><%= entry.public_note %></p>
-<% end %>
+  <% if entry.description.present? %>
+    <dt><%= t('inventory.detail.collection') %></dt>
+    <dd><%= entry.description %></dd>
+  <% end %>
+  <% if entry.public_note.present? %>
+    <dt><%= t('inventory.detail.notes') %></dt>
+    <dd><%= entry.public_note %></dd>
+  <% end %>
+</dl>

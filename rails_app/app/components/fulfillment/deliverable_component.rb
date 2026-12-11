@@ -42,30 +42,40 @@ module Fulfillment
       "Fulfillment::Choices::#{option.to_s.camelize}Component".safe_constantize
     end
 
-    # Generates the submit button for the given delivery type.
+    # Generates the submit button for the given delivery type. All of these place a hold, so use the hold icon.
     # @param delivery_type [Symbol]
     # @return [ActiveSupport::SafeBuffer]
     def submit_button_for(delivery_type)
-      submit_tag t(delivery_type, scope: 'requests.form.buttons'),
-                 class: 'd-none btn btn-success btn-lg',
-                 data: { request_options_target: "#{delivery_type}Button", turbo_frame: '_top' }
+      button_tag type: 'submit', class: 'd-none pl-button pl-button--success',
+                 data: { request_options_target: "#{delivery_type}Button", turbo_frame: '_top' } do
+        safe_join([t(delivery_type, scope: 'requests.form.buttons'), kind_icon(:hold)], ' ')
+      end
     end
 
     # Generates the electronic delivery link (scan request)
     # @return [ActiveSupport::SafeBuffer]
     def electronic_delivery_link
-      link_to t('requests.form.buttons.scan'),
-              ill_new_request_path(**item.scan_params),
-              class: 'd-none btn btn-success btn-lg', target: '_blank', rel: :noopener,
-              data: { request_options_target: 'electronicButton', turbo_frame: '_top' }
+      link_to ill_new_request_path(**item.scan_params),
+              class: 'd-none pl-button pl-button--success', target: '_blank', rel: :noopener,
+              data: { request_options_target: 'electronicButton', turbo_frame: '_top' } do
+        safe_join([t('requests.form.buttons.scan'), kind_icon(:scan)], ' ')
+      end
     end
 
     private
 
+    # The icon used on the shelf for this kind of request
+    # @param kind [Symbol] :hold or :scan
+    # @return [ActiveSupport::SafeBuffer]
+    def kind_icon(kind)
+      helpers.untitled_icon(t("account.shelf.kind_icons.#{kind}"), css_class: 'fi-icon--trailing')
+    end
+
     def determine_preselected_option
       return Options::Deliverable::DOCDEL if options.inquiry.docdel?
 
-      return Options::Deliverable::OFFICE if options.inquiry.office?
+      # Office delivery is disabled without an office address
+      return Options::Deliverable::OFFICE if options.inquiry.office? && user.office_delivery_address.present?
 
       nil
     end

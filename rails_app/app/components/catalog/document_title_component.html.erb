@@ -1,9 +1,12 @@
-<%# Copied template from Blacklight v9.2.1 to add custom layout and display of vernacular title field %>
-
-<h1 class="record-title pl-h3 pl-margin-b-l">
-  <span itemprop="name"><%= @presenter.document.detailed_title %></span>
+<%# Replaces template from Blacklight v9.2.1 to add the vernacular title as a subtitle, and to clamp long titles with
+    the design system's expand text %>
+<hgroup class="fi-record__titles">
+  <h1 class="fi-record__title fi-page-heading">
+    <pennlibs-expand-text variant="outline"><span itemprop="name"><%= @presenter.document.detailed_title %></span></pennlibs-expand-text>
+  </h1>
   <% if @presenter.document.alternate_title.present? %>
-    <br>
-    <span class="record-alternate-title"><%= @presenter.document.alternate_title %></span>
+    <p class="fi-record__alternate-title pl-h2 pl-margin-t-s pl-margin-b-0">
+      <pennlibs-expand-text variant="outline" lines="2"><%= @presenter.document.alternate_title %></pennlibs-expand-text>
+    </p>
   <% end %>
-</h1>
+</hgroup>

@@ -16,6 +16,6 @@ export default class extends Controller {
 
   showError(event) {
     event.preventDefault();
-    event.target.innerHTML = `<div class="alert alert-warning">${this.errorValue}</div>`;
+    event.target.innerHTML = `<p class="pl-callout pl-margin-0">${this.errorValue}</p>`;
   }
 }

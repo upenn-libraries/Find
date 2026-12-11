@@ -1,19 +1,21 @@
-<%# copied from Blacklight v9.2.1 to pass additional params into Catalog::ShowDocumentComponent %>
+<%# Copied from Blacklight v9.2.1 to add a breadcrumb and to pass additional params into
+    Catalog::ShowDocumentComponent, which renders the document header component itself %>
 <%# locals: (presenter: nil) %>
 <% presenter ||= document_presenter(@document) %>
+
+<% breadcrumb presenter.heading %>
 
 <% @page_title = t('blacklight.search.show.title', document_title: presenter.html_title, application_name: application_name).html_safe %>
 
 <% content_for(:head) { render_link_rel_alternates } %>
 
-<%= render presenter.view_config.document_header_component.new(document: @document, search_context: @search_context, search_session: search_session) %>
-
 <% document_component = presenter.view_config.document_component -%>
 <%= render document_component.new(id: 'document', document: presenter, component: :div, show: true,
                                   partials: presenter.view_config.partials, params: params,
-                                  user: current_user) do |component| %>
+                                  user: current_user, search_context: @search_context,
+                                  search_session: search_session) do |component| %>
   <% component.with_title(as: 'h1', classes: '', link_to_document: false, actions: false) %>
-  <% component.with_metadata(classes: 'pl-dl') %>
+  <% component.with_metadata(classes: 'pl-dl pl-margin-b-0', show: true) %>
   <% component.with_footer do %>
     <% if @document.respond_to?(:export_as_openurl_ctx_kev) %>
       <span class="Z3988" title="<%= @document.export_as_openurl_ctx_kev(presenter.display_type) %>"></span>

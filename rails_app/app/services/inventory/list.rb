@@ -65,6 +65,18 @@ module Inventory
         Response.new(entries: entries, complete: true)
       end
 
+      # Parse resource links from the document's stored field. The field holds either a single value with a JSON
+      # array or a JSON object per value.
+      #
+      # @param document [SolrDocument]
+      # @return [Array<Hash>]
+      def resource_link_data(document)
+        Array(document.fetch(:full_text_links_ss, nil)).flat_map do |value|
+          parsed = JSON.parse(value, symbolize_names: true)
+          parsed.is_a?(Array) ? parsed : [parsed]
+        end
+      end
+
       private
 
       # Returns inventory that cannot be extracted from the MARC document and has to be retrieved by making additional

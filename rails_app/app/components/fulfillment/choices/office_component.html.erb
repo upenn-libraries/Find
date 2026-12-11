@@ -1,17 +1,13 @@
-<li class="list-group-item">
+<li class="list-group-item fi-choices__item">
   <div class="form-check">
     <%= radio_button_component %>
     <% if office_address.present? %>
-      <p class="alert alert-info my-2">
-        <%= office_address %>
-      </p>
+      <address class="fi-address pl-margin-t-xs pl-margin-b-xs"><%= office_address %></address>
       <small class="text-muted">
         <%= t('requests.form.options.office.info_html', url: t('urls.guides.office')) %>
       </small>
     <% else %>
-      <div class="alert alert-warning my-2">
-        <%= t('requests.form.options.office.warning_html', url: t('urls.guides.office')) %>
-      </div>
+      <small class="pl-block pl-margin-t-xs"><%= t('requests.form.options.office.warning_html', url: t('urls.guides.office')) %></small>
     <% end %>
   </div>
 </li>

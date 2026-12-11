@@ -35,7 +35,9 @@ describe Fulfillment::Outcome do
       pickup_location = outcome.send(:human_readable_pickup_location)
       expect(pickup_location).to be_present
       expect(outcome.fulfillment_desc).to eq(
-        I18n.t('fulfillment.outcome.email.pickup', pickup_location: outcome.send(:human_readable_pickup_location))
+        I18n.t('fulfillment.outcome.email.pickup', pickup_location: outcome.human_readable_pickup_location,
+                                                   turnaround: I18n.t('turnaround.pickup'),
+                                                   hold_shelf: I18n.t('turnaround.hold_shelf'))
       )
     end
   end
@@ -49,8 +51,69 @@ describe Fulfillment::Outcome do
 
     it 'has the proper fulfillment_desc' do
       expect(outcome.fulfillment_desc).to eq(
-        I18n.t('fulfillment.outcome.email.pickup', pickup_location: pickup_location)
+        I18n.t('fulfillment.outcome.email.pickup', pickup_location: pickup_location,
+                                                   turnaround: I18n.t('turnaround.partner_loan'),
+                                                   hold_shelf: I18n.t('turnaround.hold_shelf'))
       )
+    end
+  end
+
+  describe '#notice' do
+    let(:params) { { request: request, confirmation_number: '54321' } }
+
+    context 'with a pickup request' do
+      it 'returns the hold key with the email and pickup location' do
+        expect(outcome.notice).to eq [:hold, { email: request.patron.email,
+                                               location: outcome.human_readable_pickup_location }]
+      end
+    end
+
+    context 'with a mail request' do
+      let(:request) { build(:fulfillment_request, :with_item, :books_by_mail) }
+
+      it 'returns the delivery key' do
+        expect(outcome.notice).to eq [:hold_delivery, {}]
+      end
+    end
+
+    context 'with a scan request' do
+      let(:request) { build(:fulfillment_request, :with_item, :scan_deliver) }
+
+      it 'returns the scan key with its turnaround' do
+        expect(outcome.notice).to eq [:scan, { turnaround: I18n.t('turnaround.scan') }]
+      end
+    end
+
+    context 'with a docdel request' do
+      let(:request) { build(:fulfillment_request, :with_item, :docdel) }
+
+      it 'returns the docdel key' do
+        expect(outcome.notice).to eq [:docdel, {}]
+      end
+    end
+  end
+
+  describe '#kind' do
+    let(:params) { { request: request, confirmation_number: '54321' } }
+
+    it 'returns :hold for a pickup request' do
+      expect(outcome.kind).to eq :hold
+    end
+
+    context 'with a scan request' do
+      let(:request) { build(:fulfillment_request, :with_item, :scan_deliver) }
+
+      it 'returns :scan' do
+        expect(outcome.kind).to eq :scan
+      end
+    end
+
+    context 'with a docdel request' do
+      let(:request) { build(:fulfillment_request, :with_item, :docdel) }
+
+      it 'returns :scan' do
+        expect(outcome.kind).to eq :scan
+      end
     end
   end
 
@@ -64,8 +127,18 @@ describe Fulfillment::Outcome do
       pickup_location = outcome.send(:human_readable_pickup_location)
       expect(pickup_location).to be_present
       expect(outcome.fulfillment_desc).to eq(
-        I18n.t('fulfillment.outcome.email.pickup', pickup_location: pickup_location)
+        I18n.t('fulfillment.outcome.email.pickup', pickup_location: pickup_location,
+                                                   turnaround: I18n.t('turnaround.partner_loan'),
+                                                   hold_shelf: I18n.t('turnaround.hold_shelf'))
       )
+    end
+  end
+
+  context 'with a mail request' do
+    let(:params) { { request: build(:fulfillment_request, :with_item, :books_by_mail), confirmation_number: '1' } }
+
+    it 'includes the mail turnaround' do
+      expect(outcome.fulfillment_desc).to include I18n.t('turnaround.mail')
     end
   end
 end

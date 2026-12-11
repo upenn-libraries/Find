@@ -1,0 +1,16 @@
+.fi-menu .pl-line-clamp {
+  --pl-line-clamp: 3;
+}
+
+/* A button in a card heading (the log out card) styled like the card links around it */
+.fi-card__button {
+  all: unset;
+  cursor: pointer;
+  color: var(--pl-color-fg-default);
+  font: inherit;
+  font-weight: 500;
+}
+
+.fi-card__button:hover {
+  text-decoration: underline;
+}

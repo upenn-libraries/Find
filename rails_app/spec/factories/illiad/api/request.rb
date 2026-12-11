@@ -33,7 +33,8 @@ FactoryBot.define do
     add_attribute(:ArticleExchangeUrl) { nil }
     add_attribute(:ArticleExchangePassword) { nil }
     add_attribute(:TransactionStatus) { 'Awaiting RAPID Request Sending' }
-    add_attribute(:TransactionDate) { '2024-03-27T14:12:29.86' }
+    # Recent, so that a delivered scan is still within its download window
+    add_attribute(:TransactionDate) { 2.days.ago.strftime('%Y-%m-%dT%H:%M:%S.%2N') }
     add_attribute(:ISSN) { '01234567' }
     add_attribute(:ILLNumber) { nil }
     add_attribute(:ESPNumber) { '' }

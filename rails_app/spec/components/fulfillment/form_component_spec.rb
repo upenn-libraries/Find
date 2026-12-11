@@ -23,15 +23,17 @@ describe Fulfillment::FormComponent, type: :components do
     let(:items) { [build(:item)] }
 
     it 'renders the available fulfillment options' do
-      expect(page).to have_text I18n.t('requests.form.heading')
+      expect(page).to have_text I18n.t('requests.form.options.label')
     end
   end
 
   context 'with a single item only usable on-site' do
     let(:items) { [build(:item, :in_place_with_restricted_short_loan_policy)] }
 
-    it 'shows on-site use messaging' do
-      expect(page).to have_text I18n.t('requests.form.options.onsite.info', library: items.first.location.library_name)
+    it 'does not render the on-site message, which is shown as the holding status' do
+      expect(page).to have_selector '#restricted-circ-option'
+      expect(page).to have_no_text I18n.t('requests.form.options.onsite.info',
+                                          library: items.first.location.library_name)
     end
   end
 
@@ -48,8 +50,9 @@ describe Fulfillment::FormComponent, type: :components do
   context 'with an unavailable item' do
     let(:items) { [build(:item, :not_in_place)] }
 
-    it 'shows a note about about ILL fulfillment' do
-      expect(page).to have_content I18n.t('requests.form.only_ill_requestable')
+    it 'renders the ILL pickup option' do
+      expect(page).to have_css 'input[type="radio"][value="ill_pickup"]'
+      expect(page).to have_no_css '.alert'
     end
   end
 

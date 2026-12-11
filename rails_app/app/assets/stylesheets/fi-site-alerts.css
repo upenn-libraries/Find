@@ -2,7 +2,7 @@
 * Find site alerts styles
 */
 
-.site-alerts__container .alert-primary {
+.fi-site-alerts .alert-primary {
   background: var(--pl-color-bg-accent);
   color: var(--pl-color-fg-default);
   margin-bottom: 0;
@@ -10,23 +10,23 @@
   border-color: var(--pl-color-fg-muted);
 }
 
-.site-alerts__container a {
+.fi-site-alerts a {
   color: var(--pl-color-fg-default);
 }
 
-.site-alerts__container p {
+.fi-site-alerts p {
   margin: 0;
 }
 
-.site-alerts__container p + p {
+.fi-site-alerts p + p {
   margin-top: 0.5rem;
 }
 
-.site-alerts__container .btn-close {
+.fi-site-alerts .btn-close {
   --bs-btn-close-opacity: 1;
   --bs-btn-close-hover-opacity: 1;
 }
 
-.site-alerts__container .alert > p:last-of-type {
+.fi-site-alerts .alert > p:last-of-type {
   margin-bottom: 0;
 }

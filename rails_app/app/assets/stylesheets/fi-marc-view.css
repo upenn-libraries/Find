@@ -1,24 +1,81 @@
 /*
-* Find MARC view (staff view) styles
+* Find MARC view styles: one row per field, spaced and divided like the design system's description list (pl-dl)
 */
 
-.marc_view {
-  font-family: var(--bs-font-monospace);
+.fi-marc,
+.fi-marc__note {
+  --fi-marc-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  font-family: var(--fi-marc-mono);
+  font-size: var(--pl-font-size-s);
+  line-height: 1.5;
 }
 
-.marc_view .field {
-  align-items: flex-start;
-  border-bottom: 1px solid var(--bs-secondary-color);
+.fi-marc {
+  margin: 0;
+}
+
+/* The note on when the record was indexed, divided from the record like one of its rows */
+.fi-marc__note {
+  margin: 0;
+  padding-bottom: 0.5rem;
+  border-bottom: solid 1px var(--pl-color-bg-subtle);
+}
+
+.fi-marc__note + .fi-marc > .fi-marc__field:first-child {
+  padding-top: 0.75rem;
+}
+
+.fi-marc .fi-marc__field {
+  display: grid;
+  grid-template-columns: 7ch 1fr;
+  gap: 0 var(--pl-space-m);
+  align-items: baseline;
+}
+
+.fi-marc .fi-marc__field + .fi-marc__field {
+  padding-top: 0.75rem;
+  margin-top: 0.5rem;
+  border-top: solid 1px var(--pl-color-bg-subtle);
+}
+
+.fi-marc :is(dt, dd) {
+  margin: 0;
+  font-weight: inherit;
+}
+
+.fi-marc .fi-marc__tag-ind {
   display: flex;
-  gap: 2em;
+  gap: var(--pl-space-2xs);
+  white-space: nowrap;
 }
 
-.marc_view .ind1,
-.marc_view .ind2 {
-  display: inline;
-  padding: 0 0.5rem;
+.fi-marc .fi-marc__tag {
+  font-weight: 600;
 }
 
-.marc_view .tag_ind {
-  flex-shrink: 0;
+/* A tag that links to its definition keeps the text color */
+.fi-marc a.fi-marc__tag {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: var(--pl-link-text-underline-offset);
+  text-decoration-thickness: var(--pl-link-text-decoration-thickness);
+}
+
+.fi-marc a.fi-marc__tag:hover,
+.fi-marc a.fi-marc__tag:focus-visible {
+  text-decoration-thickness: var(--pl-link-hover-text-decoration-thickness);
+}
+
+.fi-marc .fi-marc__ind {
+  display: inline-block;
+  min-width: 1ch;
+  padding: 0;
+}
+
+.fi-marc .fi-marc__subfields {
+  overflow-wrap: anywhere;
+}
+
+.fi-marc .fi-marc__code {
+  margin-right: var(--pl-space-3xs);
 }

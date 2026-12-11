@@ -157,7 +157,7 @@ describe Shelf::Service do
       it 'raises error' do
         expect {
           shelf.delete_scan_transaction(ill_transaction.id)
-        }.to raise_error Shelf::Service::IlliadRequestError, 'Transaction cannot be deleted'
+        }.to raise_error Shelf::Service::IlliadRequestError, 'Transaction cannot be removed'
       end
     end
 
@@ -167,7 +167,7 @@ describe Shelf::Service do
       it 'raises error' do
         expect {
           shelf.delete_scan_transaction(ill_transaction.id)
-        }.to raise_error Shelf::Service::IlliadRequestError, 'Transaction cannot be deleted'
+        }.to raise_error Shelf::Service::IlliadRequestError, 'Transaction cannot be removed'
       end
     end
 

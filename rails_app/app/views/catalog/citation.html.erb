@@ -1,0 +1,18 @@
+<%# Replaces template from Blacklight v9.2.1 (and its _citation partial and CitationComponent) to render the citations
+    as a description list, and to show a record's title only when citing several records %>
+<%= render Blacklight::System::ModalComponent.new do |component| %>
+  <% component.with_title { t('blacklight.tools.citation') } %>
+
+  <% @documents&.each do |document| %>
+    <% formats = Blacklight::Document::CitationComponent::DEFAULT_FORMATS.select { |_key, method| document.respond_to?(method) } %>
+    <% if @documents.many? %>
+      <h2 class="pl-font-size-m pl-margin-t-l pl-margin-b-s"><%= document_presenter(document).heading %></h2>
+    <% end %>
+    <dl class="pl-dl pl-margin-b-0">
+      <% formats.each do |i18n_key, citation_method| %>
+        <dt><%= t(i18n_key) %></dt>
+        <dd><%= document.send(citation_method).html_safe %></dd>
+      <% end %>
+    </dl>
+  <% end %>
+<% end %>

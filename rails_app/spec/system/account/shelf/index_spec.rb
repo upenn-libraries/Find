@@ -27,7 +27,7 @@ describe 'Account Shelf index page' do
     let(:loan) { shelf_listing.find(&:ils_loan?) }
 
     it 'shows all expected information' do
-      expect(page).to have_text(loan.author)
+      expect(page).to have_text(loan.title)
       expect(page).to have_text(loan.status)
     end
 
@@ -36,12 +36,22 @@ describe 'Account Shelf index page' do
     end
   end
 
+  context 'when there are no loans' do
+    let(:shelf_listing) { create(:shelf_listing, entries: [create(:ils_hold), create(:ill_transaction)]) }
+
+    it 'shows the renew all button as unavailable, with the reason' do
+      button = find_button(I18n.t('account.shelf.renew_all.button'))
+      expect(button['aria-disabled']).to eq 'true'
+      expect(button['data-bs-title']).to eq I18n.t('account.shelf.renew_all.unavailable')
+    end
+  end
+
   context 'when display ill transaction' do
     let(:transaction) { shelf_listing.find(&:ill_transaction?) }
 
     it 'shows all expected information' do
-      expect(page).to have_text transaction.author
-      expect(page).to have_text transaction.status
+      expect(page).to have_text transaction.title
+      expect(page).to have_text I18n.t('account.shelf.steps.received')
     end
   end
 
@@ -49,8 +59,26 @@ describe 'Account Shelf index page' do
     let(:hold) { shelf_listing.find(&:ils_hold?) }
 
     it 'shows all expected information' do
-      expect(page).to have_text hold.author
-      expect(page).to have_text hold.status
+      expect(page).to have_text hold.title
+      expect(page).to have_text I18n.t('account.shelf.steps.in_progress')
+    end
+  end
+
+  context 'when sorting results' do
+    let(:sorted_shelf_listing) { create(:shelf_listing, sort: :title, order: :asc) }
+
+    before do
+      allow(shelf_service).to receive(:find_all).with(sort: :title, order: :asc).and_return(sorted_shelf_listing)
+
+      # The sort leads the filters column, as it does on search results
+      within('.fi-shelf__filters') do
+        click_on I18n.t('blacklight.search.sort.label', field: 'newest first')
+        click_on I18n.t('account.shelf.refine.sort.options.title.asc')
+      end
+    end
+
+    it 'applies the sort' do
+      expect(page).to have_button I18n.t('blacklight.search.sort.label', field: 'title A to Z')
     end
   end
 
@@ -60,11 +88,10 @@ describe 'Account Shelf index page' do
 
     before do
       # Stub Shelf Filtered Listing
-      allow(shelf_service).to receive(:find_all).with(filters: %i[scans requests], order: :desc, sort: :last_updated_at)
-                                                .and_return(filtered_shelf_listing)
+      allow(shelf_service).to receive(:find_all).with(filters: %i[holds]).and_return(filtered_shelf_listing)
 
-      uncheck 'Loans'
-      click_button 'Refine'
+      # The filters are links, like a catalog facet
+      within('.fi-shelf__filters') { click_link I18n.t('account.shelf.filters.holds') }
     end
 
     it 'applies the filter' do

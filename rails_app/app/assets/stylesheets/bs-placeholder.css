@@ -1,0 +1,46 @@
+/*
+* Bootstrap placeholder (skeleton loading bars) overrides
+*
+* Bootstrap's placeholders are the text colour at half opacity and animate by fading. Ours use the design system's
+* subtle background, which is too light to fade, so the animations darken it slightly instead.
+*/
+
+/* Sized to stand in for a line of text without changing its height */
+.placeholder {
+  background-color: var(--pl-color-bg-subtle);
+  opacity: 1;
+  border-radius: var(--pl-border-radius-subtle);
+  height: 0.75em;
+  margin: 0;
+  vertical-align: middle;
+  max-width: 100%;
+}
+
+.placeholder-glow .placeholder {
+  animation: fi-placeholder-pulse 2s ease-in-out infinite;
+}
+
+/* Bootstrap's wave is a moving transparency mask. Replace it with a sweep of a darker shade. */
+.placeholder-wave {
+  mask-image: none;
+  background-image: linear-gradient(
+    130deg,
+    var(--pl-color-bg-subtle) 55%,
+    color-mix(in srgb, var(--pl-color-bg-subtle), var(--pl-color-fg-default) 8%) 75%,
+    var(--pl-color-bg-subtle) 95%
+  );
+  background-size: 200% 100%;
+  animation: fi-placeholder-sweep 2s linear infinite;
+}
+
+@keyframes fi-placeholder-sweep {
+  100% {
+    background-position: -200% 0%;
+  }
+}
+
+@keyframes fi-placeholder-pulse {
+  50% {
+    background-color: color-mix(in srgb, var(--pl-color-bg-subtle), var(--pl-color-fg-default) 8%);
+  }
+}

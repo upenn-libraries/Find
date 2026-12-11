@@ -1,0 +1,19 @@
+<%# Copied template from Blacklight v9.2.1 to remove the Bootstrap column and order classes. CSS lays out the results
+    page (fi-index.css). %>
+<% content_for(:content) do %>
+  <% if content_for? :sidebar %>
+    <section id="content" aria-label="<%= t('blacklight.search.documents.aria.search_results') %>">
+      <%= yield %>
+    </section>
+
+    <section id="sidebar" class="page-sidebar" aria-label="<%= t('blacklight.search.documents.aria.limit_search') %>">
+      <%= content_for(:sidebar) %>
+    </section>
+  <% else %>
+    <section>
+      <%= yield %>
+    </section>
+  <% end %>
+<% end %>
+
+<%= render template: "layouts/blacklight/base" %>

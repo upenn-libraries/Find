@@ -1,35 +1,67 @@
 # frozen_string_literal: true
 
 module Account
-  # Component that renders filters and sorting options for a Shelf::Listing.
+  # Renders the shelf's one filter, the kind of entry, with Blacklight's facet components, so it looks and behaves
+  # like a catalog facet. Kinds combine: choosing a second kind shows both.
   class ShelfListingFiltersComponent < ViewComponent::Base
+    include IconHelper
+
+    # What Blacklight::Facets::FieldComponent asks of a facet field.
+    Field = Struct.new(:key, :label, :active, keyword_init: true) do
+      alias_method :active?, :active
+
+      def collapsed?
+        false
+      end
+
+      def modal_path
+        nil
+      end
+    end
+
+    # What Blacklight::Facets::ItemComponent asks of a facet value.
+    Item = Struct.new(:label, :hits, :href, :selected, keyword_init: true) do
+      alias_method :selected?, :selected
+    end
+
+    attr_reader :listing
+
     # @param listing [Shelf::Listing]
     def initialize(listing)
       @listing = listing
     end
 
-    private
+    delegate :selected_filters, to: :listing
 
-    def filter_checkbox(value)
-      checked = @listing.filters.include?(value)
-      label = value.to_s.titlecase
+    # @return [Field]
+    def field
+      Field.new(key: 'shelf-kind', label: t('account.shelf.filters.kind'), active: selected_filters.any?)
+    end
 
-      tag.div(class: 'form-check') do
-        tag.label(class: 'd-inline-block p-1') do
-          check_box_tag('filters[]', value, checked, class: 'form-check-input') + label
-        end
+    # One value per kind. Its link adds the kind to the filter, or removes it when it is already chosen.
+    #
+    # @return [Array<Item>]
+    def items
+      Shelf::Service::FILTERS.map do |filter|
+        selected = selected_filters.include?(filter)
+        Item.new(label: label(filter), hits: listing.counts[filter], selected: selected,
+                 href: path_for(selected ? selected_filters - [filter] : selected_filters + [filter]))
       end
     end
 
-    def sort_radio(sort, order)
-      checked = @listing.order == order && @listing.sort == sort
-      label = I18n.t("account.shelf.refine.sort.options.#{sort}.#{order}")
+    private
 
-      tag.div(class: 'form-check') do
-        tag.label(class: 'd-inline-block p-1') do
-          radio_button_tag(:sort, "#{sort}_#{order}", checked, class: 'form-check-input') + label
-        end
-      end
+    # @param filter [Symbol] :loans, :holds or :scans
+    # @return [ActiveSupport::SafeBuffer] the label with that kind's icon
+    def label(filter)
+      kind = filter.to_s.singularize
+      safe_join([untitled_icon(t("account.shelf.kind_icons.#{kind}")), t("account.shelf.filters.#{filter}")], ' ')
+    end
+
+    # @param filters [Array<Symbol>]
+    # @return [String] the shelf narrowed to those kinds, keeping the current sort
+    def path_for(filters)
+      helpers.requests_path(filters: filters.presence, sort: helpers.params[:sort])
     end
   end
 end

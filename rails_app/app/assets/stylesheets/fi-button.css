@@ -1,0 +1,16 @@
+/* The design system's default button, outlined on hover. An outline rather than a border, so the button doesn't grow. */
+.pl-button:not(.pl-button--accent, .pl-button--success, .pl-button--attention):hover {
+  outline: 1px solid var(--pl-color-fg-subtle);
+  outline-offset: -1px;
+}
+
+/* A button holding only an icon */
+.fi-button--icon {
+  padding: 0.375rem var(--pl-space-xs);
+}
+
+/* A button for a step you can't take, kept in place and dimmed */
+.fi-button--unavailable {
+  opacity: 0.5;
+  cursor: default;
+}

@@ -1,0 +1,31 @@
+<%# The search aside ("Beyond the catalog"): the current search previewed in other sources, beside the results.
+    On wide screens it is a third column of the results grid; on narrow screens it is a Bootstrap offcanvas, opened
+    by the button in Catalog::SearchHeaderComponent. Nothing renders without a search term. %>
+<% results = render search_aside_results %>
+<% if results.present? %>
+  <aside id="search-aside" tabindex="-1" aria-labelledby="search-aside-label"
+         class="fi-search-aside offcanvas offcanvas-end <%= 'fi-search-aside--hidden' if search_aside_hidden? %>">
+    <div class="offcanvas-header">
+      <h2 class="offcanvas-title" id="search-aside-label"><%= t('search_aside.heading') %></h2>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#search-aside" aria-label="<%= t('blacklight.modal.close') %>"></button>
+    </div>
+    <div class="offcanvas-body">
+      <%# The count in the summary is filled in once the results frame loads (search_aside_controller.js) %>
+      <details class="pl-details fi-search-aside__tool"
+               data-controller="details-memory search-aside"
+               data-details-memory-key-value="search-aside-articles"
+               data-action="toggle->details-memory#save turbo:frame-load->search-aside#loaded
+                            turbo:fetch-request-error->search-aside#failed turbo:frame-missing->search-aside#failed">
+        <summary class="pl-details__summary fi-search-aside__summary">
+          <h2 class="pl-h4 fi-search-aside__heading"><%= t('search_aside.articles.heading') %></h2>
+          <span class="fi-search-aside__count pl-caps" data-search-aside-target="count">
+            <span class="placeholder placeholder-wave">&nbsp;</span>
+          </span>
+        </summary>
+        <div class="pl-details__content">
+          <%= results %>
+        </div>
+      </details>
+    </div>
+  </aside>
+<% end %>

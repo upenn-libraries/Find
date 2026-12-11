@@ -14,14 +14,13 @@ describe 'Catalog show page with a Physical record' do
     include_examples 'core show page features'
 
     it 'does not display the search input' do
-      expect(page).not_to have_selector '.search-list__input'
+      expect(page).not_to have_selector '.fi-search-list__input'
     end
 
     context 'when additional holding details can be retrieved from Alma' do
       it 'displays additional details/notes' do
-        within('#inventory-0') do
-          expect(page).to have_selector '.inventory-item__notes',
-                                        text: 'First note Second note Third note 2-First note 2-Second note'
+        within("details#option_#{entries.first.id}") do
+          expect(page).to have_text 'First note Second note Third note 2-First note 2-Second note'
         end
       end
     end
@@ -33,20 +32,15 @@ describe 'Catalog show page with a Physical record' do
     let(:mms_id) { print_monograph_bib }
     let(:entries) { print_monograph_entries }
 
-    before do
-      visit solr_document_path(mms_id)
-      click_button entries.first.description
-    end
+    before { visit solr_document_path(mms_id) }
 
     it 'displays the title' do
-      within('.document-main-section') do
-        expect(page).to have_selector '.record-title'
-      end
+      expect(page).to have_css 'h1', text: 'Edo / Nomura Kanentarō cho.'
     end
 
     it 'displays the alternate title' do
-      within('.record-title') do
-        expect(page).to have_selector '.record-alternate-title'
+      within('hgroup', text: 'Edo / Nomura Kanentarō cho.') do
+        expect(page).to have_text '江戶 野村兼太郎著.'
       end
     end
   end
@@ -59,16 +53,15 @@ describe 'Catalog show page with a Physical record' do
     before { visit solr_document_path(mms_id) }
 
     it 'shows the search input' do
-      within('.search-list') do
-        expect(page).to have_selector '.search-list__input'
+      within('.fi-search-list') do
+        expect(page).to have_selector '.fi-search-list__input'
       end
     end
 
     it 'filters the holdings' do
-      within('[data-controller="search-list"]') do
-        fill_in 'Search this list', with: 'copy 0'
-        expect(page).to have_selector('.inventory-item', count: 1)
-      end
+      call_number = print_monograph_entries.last.description
+      fill_in I18n.t('inventory.show.filter_list'), with: call_number
+      expect(page).to have_selector('details.fi-inventory__option', count: 1, text: call_number)
     end
   end
 
@@ -81,22 +74,20 @@ describe 'Catalog show page with a Physical record' do
     before { visit solr_document_path(mms_id) }
 
     it 'shows two inventory entries' do
-      within('#inventory-pills-tab') do
-        expect(page).to have_selector('button.inventory-item', count: entries.count)
-        expect(page).to have_selector('button.inventory-item.active', count: 1)
-      end
+      expect(page).to have_selector('details.fi-inventory__option', count: entries.count)
+      expect(page).to have_selector('details.fi-inventory__option[open]', count: 1)
     end
 
     it 'shows the first entry on page load' do
-      within('#inventory-pills-tabContent') do
+      within('details.fi-inventory__option[open]') do
         expect(page).to have_content entries.first.description
         expect(page).to have_content entries.first.coverage_statement
       end
     end
 
-    it 'loads the second entry if clicked' do
-      click_button entries.second.description
-      within('#inventory-pills-tabContent') do
+    it 'opens the second entry if clicked' do
+      all('details.fi-inventory__option > summary').last.click
+      within(all('details.fi-inventory__option[open]').last) do
         expect(page).to have_content entries.second.description
         expect(page).to have_content entries.second.coverage_statement
       end

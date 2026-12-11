@@ -1,40 +1,49 @@
 /*
-* Bootstrap pagination customizations
+* Bootstrap pagination customizations: page links styled as the design system's buttons
 */
 
 .pagination {
-  --bs-pagination-padding-x: var(--pl-space-s);
+  --bs-pagination-padding-x: var(--pl-space-m);
   --bs-pagination-padding-y: var(--pl-space-xs);
-  --bs-pagination-color: var(--pl-color-fg-accent);
-  --bs-pagination-bg: none;
+  --bs-pagination-color: var(--pl-color-fg-default);
+  --bs-pagination-bg: var(--pl-color-bg-subtle);
   --bs-pagination-border-width: 0;
-  --bs-pagination-border-color: var(--pl-color-fg-subtle);
   --bs-pagination-border-radius: var(--pl-border-radius);
-  --bs-pagination-hover-color: var(--pl-color-fg-accent);
-  --bs-pagination-hover-bg: var(--pl-color-bg-accent);
-  --bs-pagination-hover-border-color: var(--pl-color-fg-subtle);
+  --bs-pagination-hover-color: var(--pl-color-fg-default);
+  --bs-pagination-hover-bg: var(--pl-color-bg-subtle);
   --bs-pagination-focus-color: var(--pl-color-fg-default);
   --bs-pagination-focus-bg: var(--pl-color-bg-subtle);
   --bs-pagination-focus-box-shadow: var(--pl-focus-box-shadow);
   --bs-pagination-active-color: var(--pl-color-fg-on-emphasis);
   --bs-pagination-active-bg: var(--pl-color-bg-accent-emphasis);
   --bs-pagination-active-border-color: var(--pl-color-bg-accent-emphasis);
-  --bs-pagination-disabled-color: var(--pl-color-fg-subtle);
-  --bs-pagination-disabled-bg: transparent;
-  --bs-pagination-disabled-border-color: var(--pl-color-fg-subtle);
+  --bs-pagination-disabled-color: var(--pl-color-fg-default);
+  --bs-pagination-disabled-bg: var(--pl-color-bg-subtle);
 
   margin-bottom: 0;
-  gap: var(--pl-space-2xs);
+  gap: var(--pl-space-xs);
 
   & .page-link {
-    border-radius: var(--pl-border-radius-subtle);
+    border-radius: var(--pl-border-radius);
+    line-height: 1.5;
 
+    /* The design system's default button hover */
     &:hover {
+      outline: 1px solid var(--pl-color-fg-subtle);
+      outline-offset: -1px;
       text-decoration: underline;
+      text-underline-offset: var(--pl-link-text-underline-offset);
+      text-decoration-thickness: var(--pl-link-hover-text-decoration-thickness);
     }
   }
 
+  /* The accent button has no hover outline */
+  & .page-item.active .page-link:hover {
+    outline: none;
+  }
+
   & .page-item.disabled .page-link {
+    opacity: 0.5;
     text-decoration: none;
   }
 }

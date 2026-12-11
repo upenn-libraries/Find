@@ -2,39 +2,10 @@
 * Find document/record styles
 */
 
-.document__inventory {
-  margin-bottom: 1.5rem;
-}
-
-.document__inventory-heading {
-  display: block;
-  width: 100%;
-  font-size: 1rem;
-  letter-spacing: 0.025em;
-  font-weight: 500;
-  padding: 0;
-  margin-top: 0.5rem;
-  margin-bottom: 0.5rem;
-}
-
-.document__inventory-list {
-  display: flex;
-  flex-direction: column;
-}
-
-.document__tabpanel {
-  padding: 0.5rem;
-  margin-bottom: 2rem;
-}
-
-.document__tabpanel:focus {
-  outline: none;
-  box-shadow: 0 0 0 2px var(--pl-color-bg-accent), 0 0 0 4px var(--pl-color-fg-default);
-}
-
-.documentHeader > h1 {
-  font-size: 1.75rem;
-  margin-bottom: 0;
+/* The options' heading is a caps label: the text color, and no rule under it */
+.fi-inventory h2.pl-caps {
+  color: var(--pl-color-fg-default);
+  background-image: none;
 }
 
 .document .documentHeader {
@@ -49,17 +20,114 @@
 
 .document .documentHeader .index-document-functions {
   flex-shrink: 0;
-  width: auto;
-  margin-bottom: 0 !important;
 }
 
-.show-document {
+/* The title row: the heading group takes the width, with the bookmark or tools menu to its right */
+.fi-record__header {
+  align-items: flex-start;
+}
+
+.fi-record__titles {
+  flex: 1;
+  min-width: 0;
+}
+
+.fi-record__bookmark,
+.fi-record__tools--menu {
+  flex-shrink: 0;
+}
+
+/* No button background behind the menu's icon, like the bookmark */
+.fi-record__header > .fi-record__tools--menu > .pl-button {
+  background: transparent;
+}
+
+/* On narrow screens the bookmark and the row of tools are replaced by a menu beside the title */
+.fi-record__tools--menu {
+  display: none;
+}
+
+@media (max-width: 620px) {
+  .fi-record__header > .fi-record__bookmark,
+  .fi-record__tools--row {
+    display: none;
+  }
+
+  .fi-record__tools--menu {
+    display: block;
+  }
+
+  /* Without a search context the row is empty */
+  .fi-record__actions:not(:has(> nav)) {
+    display: none;
+  }
+}
+
+/* A record's row of tools sits closer to the band than other pages' content does */
+body.blacklight-catalog-show:has(.fi-page-intro) #main-container {
+  margin-top: var(--pl-space-xl);
+}
+
+/* A row of buttons, which wraps on a narrow screen */
+.fi-record__tools {
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* Previous and next result: icon buttons, named by their aria-label */
+.fi-step {
+  position: relative;
+  font-size: 0;
+  gap: 0;
+  /* Square, as tall as the buttons beside it */
+  padding: 0.625rem;
+}
+
+.fi-step::before {
+  content: "" / "";
   display: block;
-  width: 100%;
+  width: 1.25rem;
+  height: 1.25rem;
+  background: currentColor;
+  mask: var(--pl-icon-chevron) no-repeat center;
 }
 
-.document-inventory {
-  margin-bottom: 0.5rem;
+.fi-step--previous::before {
+  transform: rotate(90deg);
+}
+
+.fi-step--next::before {
+  transform: rotate(-90deg);
+}
+
+/* The keyboard shortcut, shown as a keycap under the button while Shift is held (record_keys_controller.js). The
+   empty alternative text hides it from screen readers. */
+.fi-step[data-key]::after {
+  content: attr(data-key) / "";
+  display: none;
+  position: absolute;
+  top: calc(100% + var(--pl-space-2xs));
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0 var(--pl-space-2xs);
+  border: 1px solid var(--pl-color-fg-subtle);
+  border-radius: var(--pl-border-radius-subtle);
+  background: var(--pl-color-bg-default);
+  color: var(--pl-color-fg-default);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+[data-record-keys-revealed] .fi-step[data-key][href]::after {
+  display: block;
+}
+
+/* The vernacular subtitle is styled as an h2, without its rule */
+.fi-record__alternate-title {
+  background-image: none;
+  padding-bottom: 0;
 }
 
 .show-document__format {
@@ -68,8 +136,37 @@
   margin-bottom: 0;
 }
 
-.show-document {
-  & .record-title {
-    font-size: 2rem;
+/* The options, then the record's details, stacked on narrow screens. On wide screens they sit side by side, with the
+   details first. */
+.fi-record {
+  gap: var(--pl-space-xl);
+
+  @media (min-width: 992px) {
+    gap: var(--pl-space-2xl);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
   }
+}
+
+@media (min-width: 992px) {
+  .fi-record__main {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .fi-record__options {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+
+/* The harmful language statement, divided from the record's details like a row of the description list (pl-dl) */
+.fi-record__statement {
+  border-top: solid 1px var(--pl-color-bg-subtle);
+}
+
+/* The title's expand text fades into the band's background */
+.fi-record__header pennlibs-expand-text {
+  --pl-expand-text-fade-bg: var(--pl-color-bg-subtle);
 }

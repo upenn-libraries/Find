@@ -2,6 +2,20 @@
 * Find callout styles
 */
 
-.pl-callout--success {
-  border-left-color: var(--pl-color-fg-success);
+/* "Widen your search", under the results: not a boxed callout but a quiet closing section, a hairline above it like
+   a footnote to the list. The words and the buttons sit at either end, centred on each other, and the buttons wrap
+   under the words when the row is too narrow for both */
+.fi-deep-search {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--pl-space-m) var(--pl-space-l);
+}
+
+/* The button, a small-caps "or" and the link are three flex items on one line, centred on each other with the same
+   gap (1rem) between each pair, and wrap together when the row is narrow */
+.fi-deep-search__actions {
+  flex-wrap: wrap;
+  align-items: center;
 }

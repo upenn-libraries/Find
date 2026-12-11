@@ -1,0 +1,15 @@
+<%# Copied from Blacklight v9.2.1 to:
+      - add the design system's pl-caps--subtle class to the label
+      - label a keyword search, which Blacklight leaves unlabelled %>
+<% label = @label.presence || (t('blacklight.search.filters.keyword') if @classes.include?('query')) %>
+<span class="btn-group applied-filter constraint <%= @classes %>">
+  <span class="constraint-value btn btn-outline-secondary">
+    <% if label.present? %>
+      <span class="filter-name pl-caps--subtle"><%= label %></span>
+    <% end %>
+    <% if @value.present? %>
+      <%= content_tag :span, @value, class: 'filter-value', title: strip_tags(@value) %>
+    <% end %>
+  </span>
+  <%= remove_button %>
+</span>

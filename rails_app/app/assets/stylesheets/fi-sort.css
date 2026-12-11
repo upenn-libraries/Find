@@ -1,0 +1,28 @@
+/*
+* Sort dropdown at the top of the sidebar (Catalog::SidebarComponent): full width, with the label on the left and the
+* chevron on the right, like the facet headings below it
+*/
+.fi-sort {
+  display: flex;
+  min-width: 0;
+}
+
+.fi-sort .btn {
+  --bs-btn-padding-y: var(--pl-space-xs);
+  --bs-btn-padding-x: var(--pl-space-m);
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  min-width: 0;
+  font-weight: 500;
+  text-align: left;
+  white-space: normal;
+}
+
+.fi-sort .btn::after {
+  margin-left: auto;
+}
+
+.fi-sort .dropdown-menu {
+  width: 100%;
+}

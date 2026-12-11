@@ -27,12 +27,7 @@ class SolrDocument
   # Parse fill_text_link_ss JSON field to return resource links from MARC 856
   # @return [Array]
   def marc_resource_links
-    links_data = fetch :full_text_links_ss, nil
-    @marc_resource_links ||= if links_data.blank?
-                               []
-                             else
-                               JSON.parse(links_data.first, symbolize_names: true)
-                             end
+    @marc_resource_links ||= Inventory::List.resource_link_data(self)
   end
 
   # Return mms_id of host record if document is representing a boundwith.
@@ -50,13 +45,15 @@ class SolrDocument
   # Get alternate title (field is not indexed yet - should it be?)
   # @return [String, nil]
   def alternate_title
-    marc(:title_alternate_show)
+    marc(:title_alternate_show)&.unicode_normalize(:nfc)
   end
 
-  # Get detailed title with inclusive dates (field is not indexed yet - should it be?)
+  # Get detailed title with inclusive dates (field is not indexed yet - should it be?). Composed so that
+  # accented letters are single characters; MARC data often carries them as a letter plus a combining mark,
+  # which fonts without those marks render badly.
   # @return [String, nil]
   def detailed_title
-    marc(:title_detailed_show)
+    marc(:title_detailed_show)&.unicode_normalize(:nfc)
   end
 
   # String date and time that the record was last indexed

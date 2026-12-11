@@ -1,0 +1,10 @@
+<%# The wrapper is the catalog's (Catalog::SearchHeaderComponent and Blacklight::ConstraintsComponent), which need a
+    search state to render %>
+<nav class="fi-constraints">
+  <div id="appliedParams" class="clearfix constraints-container pl-margin-b-xs align-items-center">
+    <h2><%= t('account.shelf.filters.showing') %></h2>
+    <% constraints.each do |constraint| %>
+      <%= render constraint %>
+    <% end %>
+  </div>
+</nav>

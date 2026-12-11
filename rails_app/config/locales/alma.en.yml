@@ -4,36 +4,60 @@ en:
       physical:
         available:
           offsite:
-            label: 'Available from offsite location'
-            description: 'This item is stored in our repository but can be checked out.'
-          circulates:
             label: 'Available'
-            description: 'This item is available for access.'
-          unrequestable:
-            label: 'Available in person'
-            description: 'This item cannot be requested but can be accessed at the library.'
+            description: "In storage. Request it and we'll bring it to the library you choose."
+          circulates:
+            label: 'On the shelf'
+            description: 'Find it by call number or request it.'
+            description_no_call_number: 'Find it on the shelf or request it.'
+          unrequestable: &unrequestable_shared
+            label: 'In person only'
+            description: "Visit the University Archives to see it. We don't lend or deliver it."
+          hsp: &hsp_shared
+            label: 'By appointment'
+            description: 'The Historical Society of Pennsylvania keeps this item. Make an appointment with them to see it.'
+          # Statuses from the policy of a holding's only item
+          reserve: &reserve_shared
+            label: 'Course reserve'
+            description: "It's on course reserve at %{library}. Borrow it at the desk for a short loan; we don't deliver reserves."
+          reference:
+            label: 'In person only'
+            description: 'Use it at the %{library} reference desk. It stays in the building.'
+          in_house:
+            label: 'In person only'
+            description: 'Use it in %{library}. It stays in the building.'
           appointment: &appointment_shared
-            label: 'Available by appointment'
-            description: 'This item can be accessed by appointment in the library reading room.'
+            label: 'By appointment'
+            description: "Anyone can see it in the reading room. Request an appointment and we'll have it ready."
           offsite_appointment:
-            label: 'Available from offsite location'
-            description: 'This item is stored offsite; please allow extra time for retrieval.'
+            label: 'By appointment'
+            description: "In storage. Request an appointment and we'll bring it to the reading room."
         unavailable:
-          label: 'By Request'
-          description: 'Item cannot be checked out at the library but can be requested.'
+          label: 'Not on shelf'
+          description: "Request it and we'll find another copy from partner libraries."
+          checked_out:
+            label: 'Checked out'
+            description: "Request it and we'll find another copy from partner libraries."
+            description_due: "Due back %{date}. Request it anyway and we'll find another copy from partner libraries, usually faster than waiting."
+          missing:
+            label: 'Not on shelf'
+            description: "Request it and we'll find another copy from partner libraries."
+          reserve: *reserve_shared
+          unrequestable: *unrequestable_shared
+          hsp: *hsp_shared
           appointment: *appointment_shared
         check_holdings:
           mixed_availability:
-            label: 'Mixed Availability'
-            description: 'Some items are available, others may be requested.'
+            label: 'Some available'
+            description: "Some copies are out. Open this option to pick one that's here."
           appointment: *appointment_shared
       electronic:
         available:
-          label: 'Available online'
-          description: 'Online access to this resource is provided by Penn Libraries'
+          label: 'Online'
+          description: 'Open it in your browser. We provide it through our subscriptions.'
         unavailable:
-          label: 'By Request'
-          description: 'This resource is unavailable.'
+          label: 'No online access'
+          description_html: "We can't open this one. <a href=\"%{url}\">Request it</a> and we'll find it for you."
         check_holdings:
-          label: 'Mixed Availability'
-          description: 'This resource may be unavailable.'
+          label: 'Check details'
+          description_html: "Access varies by year. Open it to see what's there, or <a href=\"%{url}\">request a copy</a>."

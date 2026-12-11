@@ -39,6 +39,16 @@ module Fulfillment
       (options & Options::Restricted.all).any?
     end
 
+    # The first applicable reason there are no options, if known.
+    # @return [Symbol, nil] :blocked, :restricted_group or :material_excluded
+    def empty_reason
+      return if options.any? || !user
+
+      { blocked: user.ill_blocked?,
+        restricted_group: user.ill_restricted_user_group?,
+        material_excluded: item_material_type_excluded_from_ill? }.compact_blank.keys.first
+    end
+
     # Returns true if the item is likely loanable based on local data only, without Alma API calls.
     # Used to sort the best candidate to the top of the fulfillment form item dropdown.
     # @return [Boolean]

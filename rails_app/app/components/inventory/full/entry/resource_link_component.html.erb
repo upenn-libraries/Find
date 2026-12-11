@@ -1,6 +1,15 @@
-<p class="inventory-item__availability--easy inventory-item__availability-summary">
-  <span class="inventory-item__main"><%= entry.description %></span>
-  <span class="inventory-item__coverage_statement"><%= entry.coverage_statement %></span>
-  <span class="inventory-item__status"><%= entry.human_readable_status %></span>
-</p>
-<%= render Inventory::Full::Entry::OnlineCtaComponent.new(href: entry.href) %>
+<dl class="pl-dl pl-margin-b-0">
+  <dt><%= t('inventory.detail.availability') %></dt>
+  <dd>
+    <span class="fi-inventory__status"><%= entry.human_readable_status %></span>
+  </dd>
+
+  <% if entry.description.present? %>
+    <dt><%= t('inventory.detail.resource') %></dt>
+    <dd><%= entry.description %></dd>
+  <% end %>
+  <% if entry.coverage_statement.present? %>
+    <dt><%= t('inventory.detail.coverage') %></dt>
+    <dd><%= entry.coverage_statement %></dd>
+  <% end %>
+</dl>

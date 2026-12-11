@@ -3,6 +3,13 @@ dialog.modal[open]::backdrop {
   --bl-modal-backdrop-bg: rgb(from var(--pl-color-fg-default) r g b / 0.25);
 }
 
+/* Bootstrap modals draw their own backdrop element; give it the same blur and tint */
+.modal-backdrop.show {
+  --bs-backdrop-opacity: 1;
+  background-color: rgb(from var(--pl-color-fg-default) r g b / 0.25);
+  backdrop-filter: blur(4px);
+}
+
 .modal-dialog {
   --bs-modal-title-line-height: 1.125;
   --bs-modal-padding: var(--pl-space-m) var(--pl-space-l);
@@ -17,32 +24,30 @@ dialog.modal[open]::backdrop {
   border: none;
 }
 
-.modal-dialog {
-  & .modal-header {
-    padding: var(--pl-space-m) var(--pl-space-l);
-    display: flex;
-    justify-content: space-between;
-  }
+.modal-dialog .modal-header {
+  padding: var(--pl-space-m) var(--pl-space-l);
+  display: flex;
+  justify-content: space-between;
+}
 
-  & input {
-    --bs-border-color: var(--pl-color-fg-default);
-  }
+.modal-dialog input {
+  --bs-border-color: var(--pl-color-fg-default);
+}
 
-  & .modal-body {
-    padding: var(--pl-space-l);
-  }
+.modal-dialog .modal-body {
+  padding: var(--pl-space-l);
+}
 
-  & .border-bottom {
-    --bs-border-color: var(--pl-color-bg-subtle);
-  }
+.modal-dialog .border-bottom {
+  --bs-border-color: var(--pl-color-bg-subtle);
+}
 
-  & .input-group-text {
-    border-radius: var(--pl-border-radius);
-    box-shadow: rgba(140, 149, 159, 0.2) 0px 3px 6px 0px;
-    padding: var(--pl-space-s) var(--pl-space-m);
-  }
+.modal-dialog .input-group-text {
+  border-radius: var(--pl-border-radius);
+  box-shadow: rgba(140, 149, 159, 0.2) 0px 3px 6px 0px;
+  padding: var(--pl-space-s) var(--pl-space-m);
+}
 
-  & .modal-footer {
-    padding: var(--pl-space-s) var(--pl-space-m);
-  }
+.modal-dialog .modal-footer {
+  padding: var(--pl-space-s) var(--pl-space-m);
 }

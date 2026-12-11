@@ -49,7 +49,7 @@ describe Shelf::Entry::IlsLoan do
       let(:alma_loan) { create(:alma_loan, :overdue) }
 
       it 'returns expected status' do
-        expect(loan.status).to eql 'OVERDUE'
+        expect(loan.status).to eql 'Overdue'
       end
     end
 

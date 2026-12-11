@@ -1,29 +1,22 @@
 <div id="restricted-circ-option">
 <% if options.inquiry.aeon? %>
-  <p id="aeon-option" class="mb-3"><%= t('requests.form.options.aeon.info') %></p>
-  <div class="request-buttons mt-3">
+  <div id="aeon-option" class="request-buttons">
     <%= aeon_request_link %>
   </div>
 <% elsif options.inquiry.archives? %>
-  <p id="archives-option" class="mb-3">
-    <%= t('requests.form.options.archives.info_html', visit_url: t('urls.requesting_info.archives_visit'),
-          contact_url: t('urls.requesting_info.archives_contact')) %>
-  </p>
+  <div id="archives-option"></div>
 <% elsif options.inquiry.hsp? %>
-  <p id="hsp-option" class="mb-3"><%= t('requests.form.options.hsp.info_html', url: t('urls.requesting_info.hsp')) %></p>
-  <%= hsp_link %>
+  <div id="hsp-option" class="request-buttons"><%= hsp_link %></div>
+<% elsif single_item && (options.inquiry.reference? || options.inquiry.onsite?) %>
+  <%# Already shown as the holding's status %>
 <% elsif options.inquiry.reference? %>
-  <p id="reference-option" class="mb-3">
-    <%= t('requests.form.options.reference.info', library: item.location.library_name) %>
-  </p>
+  <p id="reference-option" class="pl-callout pl-margin-b-0"><%= t('requests.form.options.reference.info', library: item.location.library_name) %></p>
 <% elsif options.inquiry.reserve? %>
-  <p id="reserve-option" class="mb-3">
+  <p id="reserve-option" class="pl-callout pl-margin-b-0">
     <%= t('requests.form.options.reserve.info_html', library: item.location.library_name,
-          reserves_url: t('urls.help.reserves')) %>
+                                                     reserves_url: t('urls.help.reserves')) %>
   </p>
 <% elsif options.inquiry.onsite? %>
-  <p id="onsite-option" class="mb-3">
-    <%= t('requests.form.options.onsite.info', library: item.location.library_name) %>
-  </p>
+  <p id="onsite-option" class="pl-callout pl-margin-b-0"><%= t('requests.form.options.onsite.info', library: item.location.library_name) %></p>
 <% end %>
 </div>

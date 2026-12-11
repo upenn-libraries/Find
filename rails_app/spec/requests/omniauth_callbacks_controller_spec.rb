@@ -27,6 +27,10 @@ describe 'Omniauth Callbacks Requests' do
       it 'sets the user ils_group value' do
         expect(user.ils_group).to eq alma_user_group['value']
       end
+
+      it "stores the user's name in the session" do
+        expect(session[:full_name]).to eq user.full_name
+      end
     end
 
     context 'when the user does not have an Alma account' do

@@ -60,6 +60,11 @@
   color: var(--pl-color-fg-subtle);
 }
 
+/* Safari undersizes a label that starts with an inline icon (the shelf's Type facet) and wraps its text */
+.facet-values .facet-label {
+  flex: 1 1 auto;
+}
+
 .more_facets {
   padding: var(--pl-space-s) var(--pl-space-m);
   padding-top: var(--pl-space-xs);
@@ -80,15 +85,6 @@
 
   & .text-muted {
     color: var(--pl-color-fg-default) !important;
-  }
-
-  & .distribution summary {
-    color: var(--pl-color-fg-default);
-    padding: var(--pl-space-s) var(--pl-space-m);
-
-    & ~ ul {
-      margin-top: 0 !important;
-    }
   }
 
   & .missing {
@@ -113,8 +109,6 @@
   & .facet-field-heading {
     margin-bottom: 0;
   }
-
-  margin-bottom: var(--pl-space-xl);
 
   & .inclusive_or {
     margin: var(--pl-space-s);

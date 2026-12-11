@@ -1,0 +1,70 @@
+/*
+* A short note that opens from an icon button, using the Popover API. With CSS anchor positioning it opens below the
+* button, right edges aligned, and flips above when there is no room. popover_controller.js positions it in browsers
+* without anchor positioning.
+*
+*   <div class="fi-popover-group" data-controller="popover">
+*     <button class="fi-popover__trigger" popovertarget="note" data-popover-target="button">…</button>
+*     <div class="fi-popover" id="note" popover data-popover-target="note">…</div>
+*   </div>
+*/
+.fi-popover-group {
+  anchor-scope: --fi-popover;
+}
+
+.fi-popover {
+  width: min(22rem, 90vw);
+  padding: var(--pl-space-m);
+  border: 1px solid var(--pl-color-fg-subtle);
+  border-radius: var(--pl-border-radius-subtle);
+  background: var(--bs-body-bg);
+  color: var(--pl-color-fg-default);
+  box-shadow: rgba(140, 149, 159, 0.2) 0px 3px 6px 0px;
+  font-size: var(--pl-font-size-s);
+  line-height: 1.4;
+}
+
+@supports (position-anchor: --fi-popover) {
+  .fi-popover {
+    position-anchor: --fi-popover;
+    position-area: block-end span-inline-start;
+    position-try-fallbacks: flip-block;
+    inset: auto;
+    margin: var(--pl-space-xs) 0;
+  }
+}
+
+.fi-popover__trigger {
+  display: inline-flex;
+  /* Padding enlarges the click target; the negative margin keeps the icon where it would sit without it */
+  padding: var(--pl-space-xs);
+  margin: calc(-1 * var(--pl-space-xs));
+  border: 0;
+  border-radius: var(--pl-border-radius-subtle);
+  background: none;
+  color: var(--pl-color-fg-default);
+  font: inherit;
+  anchor-name: --fi-popover;
+}
+
+.fi-popover__trigger:hover {
+  background: var(--pl-color-bg-subtle);
+}
+
+.fi-popover__trigger:focus-visible {
+  outline: none;
+  box-shadow: var(--pl-focus-box-shadow);
+}
+
+.fi-popover__trigger svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+/* Without the Popover API the note would always show and the button would do nothing, so hide both */
+@supports not selector(:popover-open) {
+  .fi-popover,
+  .fi-popover__trigger {
+    display: none;
+  }
+}

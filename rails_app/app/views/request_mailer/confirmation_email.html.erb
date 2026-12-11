@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <title>Find Request Confirmation</title>
+    <title><%= t('fulfillment.outcome.email.confirmation_subject') %></title>
     <meta content='text/html; charset=UTF-8' http-equiv='Content-Type'>
   </head>
   <body>
-    <h1>Your Find request has been submitted</h1>
+    <h1><%= t('fulfillment.outcome.email.confirmation_subject') %></h1>
     <p>
-      You have successfully submitted a request for: <%= @outcome.item_desc %>
+      <%= t("fulfillment.outcome.email.placed.#{@outcome.kind}", item: @outcome.item_desc) %>
     </p>
     <p>
       <%= @outcome.fulfillment_desc %>
@@ -19,15 +19,14 @@
     <% end %>
     <% if @outcome.confirmation_number.present? %>
     <p>
-      Your confirmation number is <strong><%= @outcome.confirmation_number %></strong>. Please reference it when inquiring
-      about your request status or about any other issues.
+      Your request number is <strong><%= @outcome.confirmation_number %></strong>. Quote it if you ask us about this request.
     </p>
     <% end %>
     <p>
       <% if @docdel %>
-      Contact <%= mail_to Settings.fulfillment.docdel.email %> with changes or questions concerning your request.
+      Questions or changes? Email <%= mail_to Settings.fulfillment.docdel.email %>.
       <% else %>
-      For questions regarding your request, <%= link_to 'see our guides', t('urls.guides.circulation') %>.
+      Questions? Check <%= link_to 'your shelf', shelf_url %>, or <%= link_to 'ask us', t('urls.help.ask') %>.
       <% end %>
     </p>
   </body>

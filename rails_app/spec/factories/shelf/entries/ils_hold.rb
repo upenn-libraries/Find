@@ -16,6 +16,10 @@ FactoryBot.define do
       data { attributes_for(:alma_hold, :boundwith) }
     end
 
+    trait :waiting do
+      data { attributes_for(:alma_hold, :waiting) }
+    end
+
     skip_create
     initialize_with { Shelf::Entry::IlsHold.new(data.deep_stringify_keys) }
   end

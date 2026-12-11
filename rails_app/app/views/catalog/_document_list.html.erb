@@ -1,5 +1,5 @@
-<%# Copied from Blacklight v9.2.1 and modified to load additional results component amid catalog results %>
-<%# Container for all documents in index list view %>
+<%# Copied from Blacklight v9.2.1 to render each document's metadata with the design system's inline description
+    list (pl-dl--inline) %>
 <% view_config = local_assigns[:view_config] || blacklight_config&.view_config(document_index_view_type) %>
 <div id="documents" class="documents-<%= view_config&.key || document_index_view_type %>">
   <% documents.map { |doc| document_presenter(doc) }.each_with_index do |doc, i| %>
@@ -8,14 +8,5 @@
       counter) do |component| %>
       <% component.with_metadata(classes: 'pl-dl--inline') %>
     <% end %>
-
-    <%# Render Additional Results component after the configured (zero-indexed) catalog result (unless there's only one catalog result) %>
-    <% if (counter == Settings.additional_results_sources.position) || (documents.size == 1) %>
-      <%= render AdditionalResults::AdditionalResultsComponent.new(
-        params: params,
-        sources: %w[summon],
-      ) %>
-    <% end %>
-
   <% end %>
 </div>

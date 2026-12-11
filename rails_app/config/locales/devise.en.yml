@@ -9,9 +9,11 @@ en:
       saml_display_value: "PennKey"
       alma_display_value: "Alma"
       failure: "Couldn't log you in via %{kind}: \"%{reason}\"."
-      success: "You're logged in via your %{kind} account."
+      # Blank so that Devise skips the flash message
+      success: ""
       alma_failure: "These credentials aren't registered in our library system. If you're a CHOP affiliate, contact libcircbio@pobox.upenn.edu. If you're a Penn alumnus, visit https://guides.library.upenn.edu/alumniservices/eres. Otherwise, contact the circulation desk at vpcircdk@pobox.upenn.edu for help."
     sessions:
-      signed_in: "You're logged in."
+      # Blank so that Devise skips the flash message
+      signed_in: ""
       signed_out: "You're logged out."
       already_signed_out: "You're logged out."

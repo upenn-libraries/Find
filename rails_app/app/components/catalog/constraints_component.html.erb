@@ -30,7 +30,7 @@
   <div>
     <% if @edit_search %>
       <%= link_to advanced_search_catalog_path(@search_state.params),
-        class: 'btn btn-light edit-search-btn',
+        class: 'btn btn-light fi-edit-search',
         aria: { label: t('search.edit.label') },
         data: { controller: 'tooltip', bs_title: t('search.edit.label') } do %>
         <%= render 'shared/svgs/edit' %>

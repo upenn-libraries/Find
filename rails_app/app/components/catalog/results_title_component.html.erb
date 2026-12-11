@@ -1,0 +1,19 @@
+<%# Copied template from Blacklight v9.2.1 (document_title_component.html.erb) to remove the Bootstrap row and column
+    classes, and the counter, which ResultsTitleComponent#title renders with the title %>
+<header class="documentHeader">
+  <%= content_tag @as, class: @classes do %>
+    <% before_titles.each do |t| %>
+      <%= t %>
+    <% end %>
+
+    <%= title -%>
+
+    <% after_titles.each do |t| %>
+      <%= t %>
+    <% end %>
+  <% end %>
+
+  <% if @actions %>
+    <%= helpers.render_index_doc_actions(presenter.document, wrapping_class: 'index-document-functions') %>
+  <% end %>
+</header>

@@ -4,6 +4,14 @@ module Shelf
   module Entry
     # Shelf entry for a hold in Alma.
     class IlsHold < Base
+      # Alma request statuses mapped to a step on the request path.
+      STEPS = {
+        'NOT_STARTED' => Step::RECEIVED,
+        'IN_PROCESS' => Step::IN_PROGRESS,
+        'ON_HOLD_SHELF' => Step::READY,
+        'HISTORY' => Step::ENDED
+      }.freeze
+
       def id
         raw_data['request_id']
       end
@@ -23,11 +31,12 @@ module Shelf
         raw_data['mms_id']
       end
 
+      # Shown only for a request status outside STEPS.
       def status
         if on_hold_shelf?
           "#{raw_data['request_status'].humanize} until #{format_date(expiry_date)}"
         else
-          raw_data['request_status']&.titleize
+          I18n.t('account.shelf.kinds.hold')
         end
       end
 
@@ -44,6 +53,33 @@ module Shelf
         raw_data['request_status'] == 'ON_HOLD_SHELF'
       end
 
+      # @return [Symbol]
+      def kind
+        :hold
+      end
+
+      # @return [Shelf::Step, nil]
+      def step
+        STEPS[raw_data['request_status']]
+      end
+
+      # @return [Symbol, nil]
+      def step_detail
+        :from_shelves if raw_data['request_status'] == 'IN_PROCESS'
+      end
+
+      # @return [String]
+      def system_status
+        raw_data['request_status']
+      end
+
+      # Last day to pick up an item waiting on the hold shelf.
+      #
+      # @return [Time, nil]
+      def pickup_by_at
+        expiry_date if on_hold_shelf?
+      end
+
       # Date request expires
       def expiry_date
         Time.zone.parse(raw_data['expiry_date'])
@@ -52,6 +88,13 @@ module Shelf
       # Return pickup location.
       def pickup_location
         raw_data['pickup_location']
+      end
+
+      # Alma library code for the pickup location, used to look up hours and directions.
+      #
+      # @return [String, nil]
+      def pickup_library_code
+        raw_data['pickup_location_library'].presence
       end
 
       # Returns true if its a hold created by resource sharing for an item from another library.

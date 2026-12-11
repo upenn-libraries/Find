@@ -72,6 +72,7 @@ Rails.application.routes.draw do
     # In order to get the path helpers to end in `_request` we had to define the additional actions in this way.
     scope controller: :requests, path: 'requests' do
       get 'ill/new', action: :ill, as: 'ill_new_request'
+      get 'record/:mms_id', action: :record, as: 'record_requests'
 
       get ':system/:type/:id', action: :show, as: 'request',
                                constraints: { system: /(ill|ils)/, type: /(loan|hold|transaction)/ }

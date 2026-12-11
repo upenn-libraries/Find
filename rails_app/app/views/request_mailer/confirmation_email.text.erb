@@ -1,4 +1,4 @@
-You have successfully submitted a request for: <%= @outcome.item_desc %>
+<%= t("fulfillment.outcome.email.placed.#{@outcome.kind}", item: @outcome.item_desc) %>
 
 <%= @outcome.fulfillment_desc %>
 <% if @outcome.request.proxied? %>
@@ -7,12 +7,11 @@ This request was submitted on behalf of <%= @outcome.request.patron.email %>. Th
 <% end %>
 
 <% if @outcome.confirmation_number.present? %>
-Your confirmation number is <%= @outcome.confirmation_number %>. Please reference it when inquiring about your request
-status or about any other issues.
+Your request number is <%= @outcome.confirmation_number %>. Quote it if you ask us about this request.
 <% end %>
 
 <% if @docdel %>
-Contact <%= Settings.fulfillment.docdel.email %> with changes or questions concerning your request.
+Questions or changes? Email <%= Settings.fulfillment.docdel.email %>.
 <% else %>
-For questions regarding your request, see our guides at <%= t('urls.guides.circulation') %>.
+Questions? Check your shelf at <%= shelf_url %>, or ask us at <%= t('urls.help.ask') %>.
 <% end %>

@@ -10,8 +10,10 @@ describe Inventory::Full::Entry::ResourceLinkComponent, type: :components do
       expect(rendered).to have_text entry.description
     end
 
-    it 'renders a call to action link to Colenda' do
-      expect(rendered).to have_link I18n.t('inventory.online_cta'), href: entry.href
+    # The View online button is the entry's action (Inventory::Full::Entry::ActionComponent), not part of its details
+    it 'renders the availability without the call to action' do
+      expect(rendered).to have_text entry.human_readable_status
+      expect(rendered).to have_no_link I18n.t('inventory.online_cta')
     end
   end
 

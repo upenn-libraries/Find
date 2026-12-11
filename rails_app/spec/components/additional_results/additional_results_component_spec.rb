@@ -14,7 +14,7 @@ describe AdditionalResults::AdditionalResultsComponent, type: :components do
   describe '#render?' do
     context 'when query is present and no sources are excluded' do
       it 'renders the component' do
-        expect(rendered).to have_css('div.documents-list')
+        expect(rendered).to have_css('div.fi-additional-results')
       end
     end
 
@@ -22,7 +22,7 @@ describe AdditionalResults::AdditionalResultsComponent, type: :components do
       let(:trait) { :with_some_sources_excluded }
 
       it 'renders the component' do
-        expect(rendered).to have_css('div.documents-list')
+        expect(rendered).to have_css('div.fi-additional-results')
       end
     end
 
@@ -61,7 +61,7 @@ describe AdditionalResults::AdditionalResultsComponent, type: :components do
 
       it 'renders turbo frame tags for all sources' do
         filtered.each do |source|
-          expect(rendered).to have_css("turbo-frame##{source}-frame")
+          expect(rendered).to have_css("turbo-frame##{source}-frame", visible: :all)
         end
       end
     end
@@ -75,7 +75,7 @@ describe AdditionalResults::AdditionalResultsComponent, type: :components do
 
       it 'renders turbo frame tags for the remaining sources' do
         filtered.each do |source|
-          expect(rendered).to have_css("turbo-frame##{source}-frame")
+          expect(rendered).to have_css("turbo-frame##{source}-frame", visible: :all)
         end
       end
     end

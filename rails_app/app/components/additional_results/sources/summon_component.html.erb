@@ -1,79 +1,42 @@
 <div class="<%= @classes %>">
+  <%# Read by search_aside_controller.js to show the count in the aside's heading %>
+  <span hidden data-search-aside-total="<%= approximate_count %>"></span>
   <% if documents.present? %>
 
-    <div class="row align-items-center mb-1">
-      <%# Additional Results source title %>
-      <div class="col-sm">
-        <h2 class="pl-h3 mb-2">
-          <%= t('additional_results.header_text.results_html', source: display_name('summon')) %>
-        </h2>
-
-      </div>
-
-      <%# Link to all results on Articles+ %>
-      <% if search.record_count > 3 %>
-        <div class="view-all col-sm-auto mb-2">
-          <%= link_to t('additional_results.view_all', count: record_count, source: display_name('summon')),
-                      summon_url,
-                      target: '_blank',
-                      rel: 'noopener'
-          %>
-        </div>
-      <% end %>
-    </div>
-
-    <%# List top results followed by facet counts %>
-    <ol>
+    <ul class="pl-cards">
       <% documents.each do |doc| %>
-        <%# Link to and display info for each result %>
-        <li class="mb-2">
-          <dl class="document-metadata dl-invert row">
-
-            <%# Linked document title %>
-            <dt><%= t('additional_results.summon.fields.title') %></dt>
-            <dd>
-              <%= link_to doc.title.html_safe, doc.https_link %>
-            </dd>
-
-            <%# Authors, publication, publication year %>
-            <% if info_display(doc).present? %>
-              <dt><%= t('additional_results.summon.fields.info') %></dt>
-              <dd>
-                <%= info_display(doc).html_safe %>
-              </dd>
-            <% end %>
-
-            <%# Format and availability %>
-            <% if availability_display(doc).present? %>
-              <dt><%= t('additional_results.summon.fields.availability') %></dt>
-              <dd class="holdings">
-                <%= availability_display(doc).html_safe %>
-              </dd>
-            <% end %>
-          </dl>
+        <li class="pl-card">
+          <h3 class="pl-card__heading pl-line-clamp">
+            <%= link_to doc.title.html_safe, doc.https_link, class: 'pl-card__link', target: '_blank', rel: 'noopener' %>
+          </h3>
+          <% details = [doc.content_type.presence, info(doc)].compact %>
+          <% if details.any? %>
+            <p class="pl-card__description pl-line-clamp"><%= safe_join(details, ' · ') %></p>
+          <% end %>
         </li>
       <% end %>
-    </ol>
+    </ul>
 
-    <% if render_facet_counts?('ContentType') %>
-      <%# List document counts for 'ContentType' facet %>
-      <div class="row">
-        <div class="col">
-          <ul class="list-inline mb-0">
-            <%# Link each facet label/count to a filtered Articles+ results page %>
-            <% facet_counts['ContentType'].each do |count| %>
-              <%= facet_count_link(count) %>
-            <% end %>
-          </ul>
-        </div>
+    <%# The link to all results, and a button that opens a short description of Articles+ (fi-popover.css) %>
+    <div class="fi-search-aside__foot fi-popover-group" data-controller="popover">
+      <p class="pl-margin-b-0">
+        <%= link_to t('search_aside.articles.all_results'), summon_url, target: '_blank', rel: 'noopener' %>
+      </p>
+      <button type="button" class="fi-popover__trigger" popovertarget="articles-about"
+              aria-label="<%= t('search_aside.articles.about_label') %>"
+              data-popover-target="button"
+              data-controller="tooltip" data-bs-title="<%= t('search_aside.articles.about_label') %>">
+        <%= helpers.untitled_icon(:info_square) %>
+      </button>
+      <div id="articles-about" popover class="fi-popover" data-popover-target="note">
+        <p><%= t('search_aside.articles.about') %></p>
+        <p class="pl-margin-b-0"><%= link_to t('search_aside.articles.about_guide'), t('urls.guides.articles') %></p>
       </div>
-    <% end %>
+    </div>
 
   <% else %>
 
-    <h2 class="pl-h3 mb-0">
-      <%= t('additional_results.header_text.no_results_html', source: display_name('summon')) %>
-    </h2>
+    <p class="pl-margin-b-0"><%= t('additional_results.header_text.no_results_html', source: display_name('summon')) %></p>
 
   <% end %>
 </div>

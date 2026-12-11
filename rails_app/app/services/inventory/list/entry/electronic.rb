@@ -46,6 +46,13 @@ module Inventory
           end
         end
 
+        # Description of an available status. Other statuses have descriptions containing links, rendered by
+        # Inventory::Full::Entry::ElectronicComponent.
+        # @return [String, nil]
+        def human_readable_status_description
+          I18n.t('alma.availability.electronic.available.description') if status == Constants::ELEC_AVAILABLE
+        end
+
         # No location available for electronic entries.
         def human_readable_location
           nil

@@ -1,28 +1,11 @@
 import { Controller } from "@hotwired/stimulus";
 
+// The request form's comments, a details element: shown for the delivery choices that take comments and hidden for
+// the rest (Fulfillment::DeliverableComponent, driven by request_options_controller through an outlet). Opening and
+// closing is the details element's own.
 export default class extends Controller {
-  static targets = ["commentsArea", "addCommentsButton", "hideCommentsButton"];
-
-  // Display or remove comment box.
   displayComments(value) {
-    if (value) {
-      this.element.classList.remove("d-none");
-    } else {
-      this.element.classList.add("d-none");
-    }
-  }
-
-  showCommentsArea(event) {
-    event.preventDefault();
-    event.target.classList.add("d-none");
-    this.hideCommentsButtonTarget.classList.remove("d-none");
-    this.commentsAreaTarget.classList.remove("d-none");
-  }
-
-  hideCommentsArea(event) {
-    event.preventDefault();
-    event.target.classList.add("d-none");
-    this.addCommentsButtonTarget.classList.remove("d-none");
-    this.commentsAreaTarget.classList.add("d-none");
+    this.element.classList.toggle("d-none", !value);
+    if (!value) this.element.open = false;
   }
 }

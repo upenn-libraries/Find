@@ -9,7 +9,7 @@ module Shelf
     # Catch all for errors raised when making requests to Illiad.
     class IlliadRequestError < StandardError; end
     ILS_REQUEST_LIMIT = 50
-    FILTERS = %i[loans scans requests].freeze
+    FILTERS = %i[loans holds scans].freeze
     DESCENDING = :desc
     ASCENDING = :asc
     TITLE = :title
@@ -79,17 +79,16 @@ module Shelf
       raise AlmaRequestError, e.message
     end
 
-    # Delete ILL scan request where the PDF is already available.
+    # Remove an ILL transaction from the shelf: a scan whose PDF has arrived, or a request that has ended.
     #
-    # We "delete" a scan request by moving the status to "Request Finished". This will
-    # remove the transaction from the displaying in the Shelf.
+    # We "delete" a transaction by moving its status to "Request Finished", which is what keeps it off the
+    # shelf. The record stays in Illiad.
     #
     # @raise [Shelf::Service::IlliadRequestError] when unsuccessful
     def delete_scan_transaction(id)
       entry = ill_transaction(id)
 
-      # In order to "delete" a transaction, it must be a scan request where the status is "Delivered to Web".
-      raise IlliadRequestError, 'Transaction cannot be deleted' if entry.blank? || !entry.pdf_available?
+      raise IlliadRequestError, 'Transaction cannot be removed' if entry.blank? || !entry.removable?
 
       Illiad::Request.route(id: entry.id, status: Entry::IllTransaction::Status::FINISHED)
     rescue StandardError => e
@@ -168,23 +167,30 @@ module Shelf
     # @raise [Shelf::Service::IlliadRequestError] when unsuccessful
     # @return [Array<Shelf::Entry::IllTransaction>] when successful
     def ill_transactions
-      # Because Illiad transactions are not removed when they are completed, we have to filter out the completed
-      # requests as best as we can. Currently we are filtering out:
-      #   - Cancelled requests that are older than 4 weeks.
-      #   - All completed requests except BorrowDirect requests that less than 10 days old.
-      #   - All requests that are checked out to customer.
-      # rubocop:disable Layout/LineLength
-      filter = [
-        "(TransactionStatus eq '#{Entry::IllTransaction::Status::CANCELLED}' and TransactionDate ge datetime'#{2.weeks.ago.utc.iso8601}')",
-        "(TransactionStatus eq '#{Entry::IllTransaction::Status::FINISHED}' and SystemID eq '#{Entry::IllTransaction::BD_SYSTEM_ID}' and TransactionDate ge datetime'#{10.days.ago.utc.iso8601}')",
-        "(TransactionStatus ne '#{Entry::IllTransaction::Status::CHECKED_OUT}' and TransactionStatus ne '#{Entry::IllTransaction::Status::CANCELLED}' and TransactionStatus ne '#{Entry::IllTransaction::Status::FINISHED}')"
-      ].join(' or ')
-      # rubocop:enable Layout/LineLength
-
-      Illiad::User.requests(user_id: user_id, filter: filter)
+      Illiad::User.requests(user_id: user_id, filter: ill_transactions_filter)
                   .map { |t| Entry::IllTransaction.new(t, illiad_display_statues) }
     rescue StandardError => e
       raise IlliadRequestError, e.message
+    end
+
+    # @return [String] filter for a user's active ILL transactions
+    def ill_transactions_filter
+      # Because Illiad transactions are not removed when they are completed, we have to filter out the completed
+      # requests as best as we can. Currently we are filtering out:
+      #   - Cancelled requests older than the grace period.
+      #   - Delivered scans whose download window closed longer ago than the grace period.
+      #   - All completed requests except BorrowDirect requests that less than 10 days old.
+      #   - All requests that are checked out to customer.
+      cancelled_since = Entry::IllTransaction::ENDED_GRACE.ago
+      delivered_since = (Entry::IllTransaction::DOWNLOAD_WINDOW + Entry::IllTransaction::ENDED_GRACE).ago
+      # rubocop:disable Layout/LineLength
+      [
+        "(TransactionStatus eq '#{Entry::IllTransaction::Status::CANCELLED}' and TransactionDate ge datetime'#{cancelled_since.utc.iso8601}')",
+        "(TransactionStatus eq '#{Entry::IllTransaction::Status::DELIVERED_TO_WEB}' and TransactionDate ge datetime'#{delivered_since.utc.iso8601}')",
+        "(TransactionStatus eq '#{Entry::IllTransaction::Status::FINISHED}' and SystemID eq '#{Entry::IllTransaction::BD_SYSTEM_ID}' and TransactionDate ge datetime'#{10.days.ago.utc.iso8601}')",
+        "(TransactionStatus ne '#{Entry::IllTransaction::Status::CHECKED_OUT}' and TransactionStatus ne '#{Entry::IllTransaction::Status::CANCELLED}' and TransactionStatus ne '#{Entry::IllTransaction::Status::FINISHED}' and TransactionStatus ne '#{Entry::IllTransaction::Status::DELIVERED_TO_WEB}')"
+      ].join(' or ')
+      # rubocop:enable Layout/LineLength
     end
 
     # Look up Illiad transaction based on id.

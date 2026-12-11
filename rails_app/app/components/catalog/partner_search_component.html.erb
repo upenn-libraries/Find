@@ -1,0 +1,25 @@
+<%# The words on the left and the one action on the right, centred on each other; when the row is too narrow the
+    button wraps under the words %>
+<aside class="fi-deep-search pl-margin-t-xl" aria-labelledby="partner-search-heading">
+  <%# Capped at a line length, so the words give up the rest of the row to the buttons instead of pushing them under %>
+  <div class="pl-line-length">
+    <h2 id="partner-search-heading" class="pl-h2"><%= t('search.partner_search.heading') %></h2>
+    <%# The Ivy Plus name links to the confederation's BorrowDirect page, so the claim can be checked; BorrowDirect
+        itself links to the search, the same place as the button %>
+    <p class="pl-margin-b-0">
+      <%= t('search.partner_search.body_html',
+            libraries: link_to(t('search.partner_search.libraries'), t('urls.external_services.ivy_plus')),
+            borrowdirect: link_to(t('search.partner_search.borrowdirect'), partner_search_url('borrowdirect'))) %>
+    </p>
+  </div>
+  <%# The action, and after it the one pointer to everything else: "or more places to search", the home page section that
+      lists every other place. The leaving-the-site icon is the one the online access buttons use. %>
+  <div class="fi-deep-search__actions pl-flex pl-gap-m">
+    <%= link_to partner_search_url('borrowdirect'), class: 'pl-button' do %>
+      <%= t('search.partner_search.button') %>
+      <%= helpers.untitled_icon(:link_external, css_class: 'fi-icon--leaving') %>
+    <% end %>
+    <span class="pl-caps--subtle"><%= t('search.partner_search.or') %></span>
+    <%= link_to t('search.partner_search.more_link'), root_path(anchor: 'more-places'), class: 'pl-button' %>
+  </div>
+</aside>

@@ -1,10 +1,13 @@
-<%# Copied template from Blacklight v9.2.1 to customize layout and CSS class names %>
-<span>
-  <% if total == 1 %>
-    <span><%= item_page_entry_info %></span>
-  <% else %>
-    <%= link_to_previous_document classes: 'btn btn-light' %>
-    <span><%= item_page_entry_info %></span>
-    <%= link_to_next_document classes: 'btn btn-light' %>
-  <% end %>
-</span>
+<%# Copied template from Blacklight v9.2.1 to render Previous and Next as design system buttons with a tooltip and
+    keyboard shortcut (record_keys_controller.js), and to render nothing for a single result.
+    The data attributes are passed as plain keys because a data: hash would replace the one Blacklight sets on the
+    link to track the search session. %>
+<% if total > 1 %>
+  <%= link_to_previous_document(classes: 'pl-button fi-step fi-step--previous',
+                                'aria-label': t('search_context.previous'), 'data-key': t('search_context.keys.previous'),
+                                'data-controller': 'tooltip', 'data-bs-title': t('search_context.previous_with_key')) %>
+  <span><%= item_page_entry_info %></span>
+  <%= link_to_next_document(classes: 'pl-button fi-step fi-step--next',
+                            'aria-label': t('search_context.next'), 'data-key': t('search_context.keys.next'),
+                            'data-controller': 'tooltip', 'data-bs-title': t('search_context.next_with_key')) %>
+<% end %>

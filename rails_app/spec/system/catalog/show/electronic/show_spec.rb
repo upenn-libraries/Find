@@ -14,13 +14,12 @@ describe 'Catalog show page with an Electronic record' do
   context 'when additional details/notes can be retrieved from Alma' do
     before do
       visit solr_document_path(mms_id)
-      click_button entries.second.description # second entry has additional details
+      find("details#option_#{entries.second.id} > summary").click # second entry has additional details
     end
 
     it 'displays additional details/notes with allowable markup' do
-      within('#inventory-1') do
-        expect(page).to have_selector '.inventory-item__notes',
-                                      text: 'In this database, you may need to navigate to view your article.'
+      within("details#option_#{entries.second.id}") do
+        expect(page).to have_text 'In this database, you may need to navigate to view your article.'
         expect(page).not_to have_text '<strong>'
       end
     end

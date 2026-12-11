@@ -1,0 +1,53 @@
+<%# Placeholder in the shape of the request form (delivery choices, comments, email message and button), shown
+    while the form loads. Component specs render without a signed-in request. %>
+<% office = request.env['warden'].present? && current_user&.faculty_express? %>
+<div aria-hidden="true">
+  <p class="pl-h3 pl-margin-b-s"><span class="placeholder placeholder-wave" style="width: 16rem">&nbsp;</span></p>
+  <ul class="list-group fi-choices">
+    <%# Pickup %>
+    <li class="list-group-item fi-choices__item">
+      <div class="form-check">
+        <span class="placeholder placeholder-wave rounded-circle fi-skeleton__radio"></span>
+        <span class="placeholder placeholder-wave" style="width: 14rem">&nbsp;</span>
+        <span class="placeholder placeholder-wave fi-skeleton__select pl-margin-t-xs pl-margin-b-xs"></span>
+        <small class="pl-block"><span class="placeholder placeholder-wave" style="width: 18rem">&nbsp;</span></small>
+        <small class="pl-block"><span class="placeholder placeholder-wave" style="width: 10rem">&nbsp;</span></small>
+      </div>
+    </li>
+    <%# Mail %>
+    <li class="list-group-item fi-choices__item">
+      <div class="form-check">
+        <span class="placeholder placeholder-wave rounded-circle fi-skeleton__radio"></span>
+        <span class="placeholder placeholder-wave" style="width: 16rem">&nbsp;</span>
+        <span class="pl-block pl-margin-t-xs"><span class="placeholder placeholder-wave" style="width: 12rem">&nbsp;</span></span>
+        <span class="pl-block pl-margin-b-xs"><span class="placeholder placeholder-wave" style="width: 9rem">&nbsp;</span></span>
+        <small class="pl-block"><span class="placeholder placeholder-wave" style="width: 18rem">&nbsp;</span></small>
+      </div>
+    </li>
+    <%# Office, for FacultyEXPRESS members %>
+    <% if office %>
+      <li class="list-group-item fi-choices__item">
+        <div class="form-check">
+          <span class="placeholder placeholder-wave rounded-circle fi-skeleton__radio"></span>
+          <span class="placeholder placeholder-wave" style="width: 15rem">&nbsp;</span>
+          <span class="pl-block pl-margin-t-xs"><span class="placeholder placeholder-wave" style="width: 22rem">&nbsp;</span></span>
+          <span class="pl-block pl-margin-b-xs"><span class="placeholder placeholder-wave" style="width: 10rem">&nbsp;</span></span>
+          <small class="pl-block"><span class="placeholder placeholder-wave" style="width: 20rem">&nbsp;</span></small>
+        </div>
+      </li>
+    <% end %>
+    <%# Scan %>
+    <li class="list-group-item fi-choices__item">
+      <div class="form-check">
+        <span class="placeholder placeholder-wave rounded-circle fi-skeleton__radio"></span>
+        <span class="placeholder placeholder-wave" style="width: 15rem">&nbsp;</span>
+        <small class="pl-block"><span class="placeholder placeholder-wave" style="width: 9rem">&nbsp;</span></small>
+      </div>
+    </li>
+  </ul>
+  <p class="pl-margin-t-m pl-margin-b-0"><span class="placeholder placeholder-wave" style="width: 9rem">&nbsp;</span></p>
+  <p class="pl-margin-t-m pl-margin-b-0"><span class="placeholder placeholder-wave" style="width: 24rem">&nbsp;</span></p>
+  <div class="request-buttons pl-margin-t-m">
+    <span class="placeholder placeholder-wave fi-skeleton__button"></span>
+  </div>
+</div>

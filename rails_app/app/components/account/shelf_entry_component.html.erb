@@ -1,80 +1,188 @@
-<h1 class="page__heading"><%= entry.title %></h1>
-<p class="page__lede"><%= entry.author %></p>
+<%# The title and author as the page's h1 and lede %>
+<% helpers.page_intro(entry.title, entry.author) %>
 
 <% if entry.boundwith? %>
-  <p class="alert alert-info">
+  <p class="pl-callout pl-line-length pl-margin-b-l">
     <%= t('account.shelf.boundwith_notice') %>
   </p>
 <% end %>
 
-<div class="col col-md-7">
-  <div class="table-responsive">
-    <table class="table">
-      <tbody>
-        <tr>
-          <th scope="row"><%= t('account.shelf.table.th.status') %></th>
-          <td><%= render(Account::ShelfStatusComponent.new(entry)) %></td>
-        </tr>
+<div class="fi-shelf">
+  <div>
+    <%# The steps for anything on the path, otherwise the status in a sentence %>
+    <h2 class="pl-h2"><%= t('account.shelf.headings.status') %></h2>
+    <% if entry.step == Shelf::Step::ENDED %>
+      <p class="pl-callout pl-line-length pl-margin-b-0"><%= render(Account::ShelfStepsComponent.new(entry, variant: :sentence)) %></p>
+    <% elsif entry.step.blank? %>
+      <p class="pl-margin-b-0"><%= render(Account::ShelfStatusComponent.new(entry)) %></p>
+    <% else %>
+      <%= render(Account::ShelfStepsComponent.new(entry)) %>
+    <% end %>
+  </div>
 
-        <% if entry.ils_loan? %>
-          <tr>
-            <th scope="row"><%= t('account.shelf.table.th.renewable') %></th>
-            <td><%= entry.renewable? ? 'Yes' : 'No' %></td>
-          </tr>
-        <% end %>
+  <div>
+    <%# What you need to know first, then what's nice to know %>
+    <h2 class="pl-h2"><%= t('account.shelf.headings.details') %></h2>
+    <dl class="pl-dl pl-margin-t-m pl-margin-b-0">
+      <dt><%= t('account.shelf.table.th.type') %></dt>
+      <dd><%= untitled_icon(t("account.shelf.kind_icons.#{entry.kind}")) %> <%= link_to t("account.shelf.kinds.#{entry.kind}"), requests_path(filters: [entry.filter]) %></dd>
 
-        <% if entry.ill_transaction? && entry.expiry_date %>
-          <tr>
-            <th scope="row"><%= t('account.shelf.table.th.expires') %></th>
-            <td><%= entry.expiry_date %></td>
-          </tr>
-        <% end %>
+      <% if return_to %>
+        <dt><%= t('account.shelf.detail.return_to') %></dt>
+        <dd><%= return_to %></dd>
+      <% end %>
 
-        <% if entry.ils_hold? && entry.pickup_location %>
-          <tr>
-            <th scope="row"><%= t('account.shelf.table.th.pickup') %></th>
-            <td><%= entry.pickup_location %></td>
-          </tr>
-        <% end %>
+      <% if entry.ils_loan? && entry.due_date %>
+        <dt><%= t('account.shelf.detail.due_by') %></dt>
+        <dd><%= render(Account::ShelfDeadlineComponent.new(entry.due_date, action: :return)) %></dd>
+      <% end %>
 
-        <% if entry.ill_transaction? %>
-          <tr>
-            <th scope="row"><%= t('account.shelf.table.th.transaction_number') %></th>
-            <td><%= entry.id %></td>
-          </tr>
-        <% else %>
-          <tr>
-            <th scope="row"><%= t('account.shelf.table.th.barcode') %></th>
-            <td><%= entry.barcode %></td>
-          </tr>
+      <% if entry.pickup_location %>
+        <dt><%= t('account.shelf.detail.where') %></dt>
+        <dd>
+          <% if entry.pickup_library_code %>
+            <details class="pl-details">
+              <summary class="pl-details__summary"><%= entry.pickup_location %></summary>
+              <div class="pl-details__content fi-location-details">
+                <turbo-frame id="library_info_<%= entry.pickup_library_code %>"
+                             src="<%= library_info_path(library_code: entry.pickup_library_code) %>"
+                             loading="lazy"
+                             target="_top"
+                             data-controller="missing-frame"
+                             data-missing-frame-error-value="<%= t('library.info.missing_frame') %>">
+                  <%= t('library.info.loading') %>
+                </turbo-frame>
+              </div>
+            </details>
+          <% else %>
+            <%= entry.pickup_location %>
+          <% end %>
+        </dd>
+      <% end %>
+
+      <% if entry.ils_hold? && entry.pickup_by_at %>
+        <dt><%= t('account.shelf.table.th.pickup_by') %></dt>
+        <dd><%= render(Account::ShelfDeadlineComponent.new(entry.pickup_by_at, action: :pick_up)) %></dd>
+      <% end %>
+
+      <% if entry.ill_transaction? && entry.expires_at %>
+        <dt><%= t('account.shelf.table.th.expires') %></dt>
+        <dd><%= render(Account::ShelfDeadlineComponent.new(entry.expires_at, action: :download)) %></dd>
+      <% end %>
+
+      <% if entry.last_updated_at %>
+        <dt><%= date_label %></dt>
+        <dd>
+          <%= entry.format_date(entry.last_updated_at) %>
+          <span class="fi-deadline"><%= date_age %></span>
+        </dd>
+      <% end %>
+
+      <% if entry.ils_loan? %>
+        <dt><%= t('account.shelf.detail.renewable') %></dt>
+        <dd><%= t("account.shelf.renewal.#{entry.renewable? ? 'yes' : 'no'}") %></dd>
+      <% end %>
+    </dl>
+
+    <%# The main action first, then the record, then anything hard to undo %>
+    <div class="pl-flex flex-wrap pl-gap-m pl-margin-t-l">
+      <% if entry.ill_transaction? && entry.pdf_available? %>
+        <%= link_to ill_download_request_path(entry.id), class: 'pl-button pl-button--success', data: { turbo: false } do %>
+          <span>
+            <%= t('account.shelf.download.button') %>
+            <% if pdf_size %>
+              <small class="pl-inline-block">· <%= pdf_size %></small>
+            <% end %>
+          </span>
         <% end %>
-      </tbody>
-    </table>
+      <% end %>
+
+      <% if entry.ils_loan? && entry.renewable? %>
+        <%= form_with url: ils_renew_request_path(entry.id), method: :patch do |form| %>
+          <%= form.submit t('account.shelf.renew.button'), class: 'pl-button pl-button--success' %>
+        <% end %>
+      <% end %>
+
+      <% if entry.mms_id %>
+        <%= link_to t('account.shelf.bib_record_link'), solr_document_path(entry.mms_id), class: 'pl-button' %>
+      <% end %>
+
+      <% if cancellable? %>
+        <button type="button" class="pl-button pl-button--attention" data-bs-toggle="modal" data-bs-target="#cancel-request-modal">
+          <%= t('account.shelf.cancel.button') %>
+        </button>
+      <% end %>
+
+      <% if removable? %>
+        <button type="button" class="pl-button pl-button--attention" data-bs-toggle="modal" data-bs-target="#remove-from-shelf-modal">
+          <%= t('account.shelf.delete.button') %>
+        </button>
+      <% end %>
+    </div>
   </div>
 </div>
 
-<div class="d-flex flex-wrap">
-  <% if entry.ils_loan? && entry.renewable? %>
-    <%= form_with url: ils_renew_request_path(entry.id), method: :patch do |form| %>
-      <%= form.submit t('account.shelf.renew.button'), class: "btn btn-success" %>
-    <% end %>
-  <% end %>
+<% if cancellable? %>
+  <div class="modal" id="cancel-request-modal" tabindex="-1" aria-labelledby="cancel-request-modal-title" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title pl-h3" id="cancel-request-modal-title"><%= t('account.shelf.cancel.confirm.title') %></h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<%= t('blacklight.modal.close') %>"></button>
+        </div>
+        <div class="modal-body">
+          <p class="pl-margin-b-0"><%= t('account.shelf.cancel.confirm.body') %></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="pl-button" data-bs-dismiss="modal"><%= t('account.shelf.cancel.confirm.cancel') %></button>
+          <%= form_with url: ils_hold_request_path(entry.id), method: :delete do |form| %>
+            <%= form.submit t('account.shelf.cancel.confirm.submit'), class: 'pl-button pl-button--attention' %>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+<% end %>
 
-  <% if entry.ils_hold? && !entry.resource_sharing? %>
-    <%= form_with url: ils_hold_request_path(entry.id), method: :delete do |form| %>
-      <%= form.submit t('account.shelf.cancel.button'), class: "btn btn-danger" %>
-    <% end %>
-  <% end %>
+<% if removable? %>
+  <div class="modal" id="remove-from-shelf-modal" tabindex="-1" aria-labelledby="remove-from-shelf-modal-title" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title pl-h3" id="remove-from-shelf-modal-title"><%= t("account.shelf.delete.confirm.#{entry.pdf_available? ? 'title' : 'title_ended'}") %></h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<%= t('blacklight.modal.close') %>"></button>
+        </div>
+        <div class="modal-body">
+          <p class="pl-margin-b-0"><%= t("account.shelf.delete.confirm.#{entry.pdf_available? ? 'body' : 'body_ended'}") %></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="pl-button" data-bs-dismiss="modal"><%= t('account.shelf.delete.confirm.cancel') %></button>
+          <%= form_with url: ill_transaction_request_path(entry.id), method: :delete do |form| %>
+            <%= form.submit t('account.shelf.delete.confirm.submit'), class: 'pl-button pl-button--attention' %>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+<% end %>
 
-  <% if entry.ill_transaction? && entry.pdf_available? %>
-    <%= form_with url: ill_transaction_request_path(entry.id), method: :delete do |form| %>
-      <%= form.submit t('account.shelf.delete.button'), class: "btn btn-danger mx-1" %>
-    <% end %>
+<%# Identifiers and raw system data, for staff looking closer %>
+<details class="pl-details pl-margin-t-2xl">
+  <summary class="pl-details__summary"><%= t('account.shelf.technical_details') %></summary>
+  <div class="pl-details__content">
+    <dl class="pl-dl pl-margin-b-0">
+      <% if entry.ill_transaction? %>
+        <dt><%= t('account.shelf.table.th.transaction_number') %></dt>
+        <dd><%= entry.id %></dd>
+      <% else %>
+        <dt><%= t('account.shelf.table.th.barcode') %></dt>
+        <dd><%= entry.barcode %></dd>
+      <% end %>
 
-    <%= link_to t('account.shelf.download.button'), ill_download_request_path(entry.id), class: 'pl-button pl-button--accent mx-1', data: { turbo: false } %>
-  <% end %>
-
-  <% if entry.mms_id %>
-    <%= link_to t('account.shelf.bib_record_link'), solr_document_path(entry.mms_id), class: 'btn btn-link' %>
-  <% end %>
-</div>
+      <% if entry.step && entry.system_status %>
+        <dt><%= t('account.shelf.table.th.system_status', system: t("account.shelf.systems.#{entry.system}")) %></dt>
+        <dd><%= entry.system_status %></dd>
+      <% end %>
+    </dl>
+  </div>
+</details>

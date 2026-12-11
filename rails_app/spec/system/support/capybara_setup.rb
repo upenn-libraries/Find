@@ -13,6 +13,9 @@ Capybara.default_normalize_ws = true
 # Disable CSS transitions
 Capybara.disable_animation = true
 
+# Find icon-only buttons by their accessible name, as a screen reader would, rather than by a class
+Capybara.enable_aria_label = true
+
 # Where to store system tests artifacts (e.g. screenshots, downloaded files, etc.).
 # It could be useful to be able to configure this path from the outside (e.g., on CI).
 Capybara.save_path = ENV.fetch('CAPYBARA_ARTIFACTS', './tmp/capybara')

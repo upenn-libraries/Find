@@ -1,17 +1,38 @@
-.toggle-bookmark-label {
+/* The bookmark toggle (Catalog::BookmarkComponent): a light button without a background */
+.fi-bookmark.btn {
+  --bs-btn-padding-x: var(--pl-space-xs);
+  --bs-btn-bg: transparent;
+  --bs-btn-hover-bg: transparent;
+  --bs-btn-active-bg: transparent;
+  --bs-btn-active-border-color: var(--pl-color-fg-subtle);
+  display: inline-flex;
+}
+
+/* As an item in the record's tools menu: the icon then its word */
+.fi-bookmark.dropdown-item {
   display: flex;
-  gap: var(--pl-space-2xs);
-  justify-content: flex-end;
-  width: fit-content;
-  margin-left: auto;
-  cursor: pointer;
-  padding: var(--pl-space-xs);
+  align-items: center;
+  gap: var(--pl-space-xs);
 }
 
-.bookmarksTools {
-  margin-bottom: var(--pl-space-l);
+.fi-bookmark svg {
+  width: 1.25rem;
+  height: 1.25rem;
 }
 
-.bookmark-toggle .toggle-bookmark .toggle-bookmark-label {
-  min-width: auto;
+/* The icon follows the button's state */
+.fi-bookmark[aria-pressed="true"] svg.bookmark-unchecked,
+.fi-bookmark[aria-pressed="false"] svg.bookmark-checked {
+  display: none;
+}
+
+/* When bookmarked, the icon is filled with the accent color and its check is white */
+.bookmark-checked path {
+  fill: var(--pl-color-fg-accent);
+  stroke: var(--pl-color-fg-accent);
+}
+
+.bookmark-checked .fi-bookmark__check {
+  fill: none;
+  stroke: var(--pl-color-bg-default);
 }

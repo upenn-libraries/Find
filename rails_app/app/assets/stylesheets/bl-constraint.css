@@ -2,6 +2,13 @@
  * Blacklight constraint/filter customizations
  */
 
+/* One height for every control in the results toolbar, the same as the sort button and the facet headings: a line of
+   text at Bootstrap's button line height, the design system's vertical padding, and a border on each side */
+.fi-constraints,
+.constraints-container {
+  --fi-control-height: calc(1.5rem + 2 * var(--pl-space-xs) + 2px);
+}
+
 .constraints-container {
   align-items: baseline;
   align-self: end;
@@ -40,6 +47,8 @@
 
 .constraint .btn {
   border: none;
+  height: var(--fi-control-height);
+  padding-block: 0;
 }
 
 .constraint .remove {
@@ -74,14 +83,11 @@
   padding-top: 2px;
 }
 
-.constraint.query .constraint-value::before,
+/* The label is stacked above the value. It has the design system's pl-caps--subtle class, made a step smaller here
+   so both lines fit the control height. */
 .constraint .filter-name {
-  color: var(--pl-color-fg-subtle);
   font-size: 0.675rem;
-  font-weight: 600;
   line-height: 1.1;
-  text-transform: uppercase;
-  letter-spacing: 0.075rem;
 }
 
 .constraint .filter-name::after {
@@ -93,9 +99,10 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  justify-content: center;
   gap: 0;
   font-weight: 600;
-  --bs-btn-padding-y: var(--pl-space-xs);
+  padding-inline-end: var(--pl-space-xs);
 }
 
 .constraint .filter-value {
@@ -103,11 +110,13 @@
   line-height: 1;
 }
 
-.constraint.query .constraint-value::before {
-  content: "Keyword";
-}
-
-.edit-search-btn,
+/* Square icon buttons */
+.fi-edit-search,
 .catalog_startOverLink {
-  --bs-btn-padding-x: var(--pl-space-xs);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--fi-control-height);
+  height: var(--fi-control-height);
+  padding: 0;
 }

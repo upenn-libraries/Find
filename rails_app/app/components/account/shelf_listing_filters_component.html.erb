@@ -1,19 +1,18 @@
-<%= form_tag requests_path, method: :get, class: 'mb-4' do %>
-  <h2 class="pl-h3"><%= t('account.shelf.refine.title') %></h2>
+<%# The wrapper is Blacklight::Response::FacetGroupComponent's, without its small-screen toggle: the shelf's one facet
+    always shows %>
+<div class="facets sidenav">
+  <div class="facets-header">
+    <h2 class="facets-heading h4"><%= t('account.shelf.filters.heading') %></h2>
+  </div>
 
-  <h3 class="h6 pt-2"><%= t('account.shelf.refine.filters') %></h3>
-
-  <% Shelf::Service::FILTERS.each do |filter| %>
-    <%= filter_checkbox(filter) %>
-  <% end %>
-
-  <h3 class="h6 pt-3"><%= t('account.shelf.refine.sort.title') %></h3>
-
-  <% Shelf::Service::SORTS.each do |sort| %>
-    <% Shelf::Service::ORDERS.each do |order| %>
-      <%= sort_radio(sort, order) %>
+  <div class="facets-collapse accordion">
+    <%= render Blacklight::Facets::FieldComponent.new(facet_field: field) do |component| %>
+      <% component.with_label { field.label } %>
+      <% component.with_body do %>
+        <ul class="facet-values list-unstyled">
+          <%= render Blacklight::Facets::ItemComponent.with_collection(items) %>
+        </ul>
+      <% end %>
     <% end %>
-  <% end %>
-
-  <%= button_tag t('account.shelf.refine.submit'), class: 'pl-button pl-button--accent pl-margin-t-m' %>
-<% end %>
+  </div>
+</div>

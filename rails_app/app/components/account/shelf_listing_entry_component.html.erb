@@ -1,15 +1,33 @@
- <tr>
-  <td>
-    <%= index %>
-  </td>
-  <td>
-    <%= link_to entry.title, request_path(entry.system, entry.type, entry.id) %> <%= entry.author %>
-  </td>
-  <td nowrap="nowrap">
-    <%= render(Account::ShelfStatusComponent.new(entry)) %>
-    <% if entry.ils_hold? %>
-      <span>Pick up: <%= entry.pickup_location %></span>
-    <% end %>
-  </td>
-</tr>
+<article>
+  <h3 class="pl-h3 pl-margin-b-s">
+    <span class="document-counter"><%= t('blacklight.search.documents.counter', counter: index) %></span>
+    <%= link_to entry.title, request_path(entry.system, entry.type, entry.id) %>
+  </h3>
+  <dl class="pl-dl--inline pl-margin-b-0">
+    <dt><%= t('account.shelf.table.th.type') %></dt>
+    <dd><%= untitled_icon(t("account.shelf.kind_icons.#{entry.kind}")) %> <%= link_to t("account.shelf.kinds.#{entry.kind}"), requests_path(filters: [entry.filter]) %></dd>
 
+    <dt><%= t('account.shelf.table.th.status') %></dt>
+    <dd><%= render(Account::ShelfStatusComponent.new(entry, variant: :brief)) %></dd>
+
+    <% if entry.ils_loan? && entry.due_date %>
+      <dt><%= t('account.shelf.table.th.due_date') %></dt>
+      <dd><%= render(Account::ShelfDeadlineComponent.new(entry.due_date, action: :return)) %></dd>
+    <% end %>
+
+    <% if entry.pickup_location && entry.step == Shelf::Step::READY %>
+      <dt><%= t('account.shelf.table.th.pickup') %></dt>
+      <dd><%= entry.pickup_location %></dd>
+    <% end %>
+
+    <% if entry.ils_hold? && entry.pickup_by_at %>
+      <dt><%= t('account.shelf.table.th.pickup_by') %></dt>
+      <dd><%= render(Account::ShelfDeadlineComponent.new(entry.pickup_by_at, action: :pick_up)) %></dd>
+    <% end %>
+
+    <% if entry.ill_transaction? && entry.expires_at %>
+      <dt><%= t('account.shelf.table.th.expires') %></dt>
+      <dd><%= render(Account::ShelfDeadlineComponent.new(entry.expires_at, action: :download)) %></dd>
+    <% end %>
+  </dl>
+</article>

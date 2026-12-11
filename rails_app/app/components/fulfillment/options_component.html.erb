@@ -2,7 +2,7 @@
   <% if deliverable? %>
     <%= render Fulfillment::DeliverableComponent.new(options_set: options) %>
   <% elsif restricted? %>
-    <%= render Fulfillment::UndeliverableComponent.new(options_set: options) %>
+    <%= render Fulfillment::UndeliverableComponent.new(options_set: options, single_item: single_item) %>
   <% else %>
     <%= render Fulfillment::UnavailableComponent.new(options_set: options) %>
   <% end %>

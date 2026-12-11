@@ -4,6 +4,9 @@ module Inventory
   class Item
     # Class methods for lookup and instantiation of Items. Wraps Alma gem finders and BibItem class.
     module Finders
+      # Raised when Alma has neither items nor holdings for a record, so there is nothing to request
+      class NoHoldingError < StandardError; end
+
       # Get a single Item for a given mms_id, holding_id, and item_pid
       # @param mms_id [String] the Alma mms_id
       # @param holding_id [String] the Alma holding_id
@@ -39,7 +42,7 @@ module Inventory
         # we fake an item based on this bib and holding details.
         holdings_data = Alma::BibHolding.find_all(mms_id: mms_id)
 
-        raise 'Record has no holding.' if holdings_data['holding'].blank?
+        raise NoHoldingError, 'Record has no holding.' if holdings_data['holding'].blank?
 
         [holding_as_item(holdings_data, holding_id)]
       end

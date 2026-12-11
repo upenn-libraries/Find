@@ -122,6 +122,51 @@ describe Fulfillment::OptionsSet do
     end
   end
 
+  describe '#empty_reason' do
+    context 'with a deliverable item' do
+      let(:item) { build :item }
+
+      it 'returns nil' do
+        expect(options.empty_reason).to be_nil
+      end
+    end
+
+    context 'with a restricted item' do
+      let(:item) { build :item, :on_reserve }
+
+      it 'returns nil' do
+        expect(options.empty_reason).to be_nil
+      end
+    end
+
+    context 'with an unavailable item and a courtesy borrower' do
+      let(:user) { build(:user, :courtesy_borrower) }
+      let(:item) { build :item, :not_in_place }
+
+      it 'returns :restricted_group' do
+        expect(options.empty_reason).to eq :restricted_group
+      end
+    end
+
+    context 'with an unavailable item and a user with an ILL block' do
+      let(:item) { build :item, :not_in_place }
+
+      before { allow(user).to receive(:ill_blocked?).and_return true }
+
+      it 'returns :blocked' do
+        expect(options.empty_reason).to eq :blocked
+      end
+    end
+
+    context 'with an unavailable item with a material type excluded from ILL' do
+      let(:item) { build :item, :laptop_material_type_not_in_place }
+
+      it 'returns :material_excluded' do
+        expect(options.empty_reason).to eq :material_excluded
+      end
+    end
+  end
+
   context 'with an item on reserve' do
     let(:item) { build :item, :on_reserve }
 

@@ -50,9 +50,9 @@ body {
   --bs-primary-border-subtle: var(--pl-color-fg-accent);
   --bs-primary-text-emphasis: var(--pl-color-fg-accent);
 
-  /* Theme colors - Secondary (subtle/gray #595F6A) */
+  /* Theme colors - Secondary (subtle/gray #505968) */
   --bs-secondary: var(--pl-color-fg-subtle);
-  --bs-secondary-rgb: 89, 95, 106;
+  --bs-secondary-rgb: 80, 89, 104;
   --bs-secondary-bg-subtle: var(--pl-color-bg-subtle);
   --bs-secondary-border-subtle: var(--pl-color-fg-subtle);
   --bs-secondary-text-emphasis: var(--pl-color-fg-default);
@@ -85,11 +85,11 @@ body {
   --bs-danger-border-subtle: var(--pl-color-fg-attention);
   --bs-danger-text-emphasis: var(--pl-color-fg-attention);
 
-  /* Theme colors - Light (#F5F5F6) / Dark (#2D3545) */
+  /* Theme colors - Light (#F5F5F7) / Dark (#243149) */
   --bs-light: var(--pl-color-bg-subtle);
-  --bs-light-rgb: 245, 245, 246;
+  --bs-light-rgb: 245, 245, 247;
   --bs-dark: var(--pl-color-fg-default);
-  --bs-dark-rgb: 45, 53, 69;
+  --bs-dark-rgb: 36, 49, 73;
 }
 
 .dropdown-menu {

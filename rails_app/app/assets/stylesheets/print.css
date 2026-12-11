@@ -54,9 +54,9 @@ body {
 }
 
 /* Availability */
-[class*="holding"],
-[class*="inventory-item"] {
-  --holding-accent-color: var(--print-text-color);
+[class*="fi-option"],
+[class*="fi-inventory__"] {
+  --option-accent-color: var(--print-text-color);
 }
 
 /* Typography */
@@ -93,19 +93,13 @@ h6, .h6 {
   font-weight: bold;
 }
 
-.page__heading {
+.fi-page-heading {
   font-size: var(--font-size-h1);
   font-weight: normal;
 }
 
-.page__lede {
-  font-size: var(--font-size);
-  margin-bottom: 1rem !important;
-}
-
 a,
 a:visited,
-a.inventory-item--hathitrust,
 a:hover {
   color: var(--print-text-color);
   text-decoration-color: var(--print-text-color);
@@ -127,7 +121,6 @@ dt {
   break-after: avoid;
 }
 
-.callout,
 .card,
 dd {
   break-inside: avoid;
@@ -147,9 +140,8 @@ dd {
 }
 
 /* Site-wide components */
-.navbar-search,
-#sidebar,
-.site-feedback {
+.fi-header-search,
+#sidebar {
   display: none;
 }
 
@@ -169,11 +161,6 @@ dd {
   font-weight: normal;
 }
 
-/* Homepage */
-.home-content {
-  margin-left: 0 !important;
-}
-
 /* Results list */
 .blacklight-catalog-index .constraints-container a.btn,
 .blacklight-bookmarks-index .constraints-container a.btn {
@@ -181,11 +168,9 @@ dd {
 }
 
 .blacklight-catalog-index .paginate-section,
-.blacklight-catalog-index .sort-pagination .search-widgets,
-.blacklight-catalog-index .sort-pagination a.btn,
-.blacklight-bookmarks-index .paginate-section,
-.blacklight-bookmarks-index .sort-pagination .search-widgets,
-.blacklight-bookmarks-index .sort-pagination a.btn {
+.blacklight-catalog-index .fi-sort,
+.blacklight-catalog-index .fi-aside-toggle,
+.blacklight-bookmarks-index .fi-toolbar {
   display: none;
 }
 
@@ -206,9 +191,9 @@ dd {
 }
 
 .blacklight-catalog-index .document .blacklight-score,
-.blacklight-catalog-index .document .checkbox.toggle-bookmark,
+.blacklight-catalog-index .document .bookmark-toggle,
 .blacklight-bookmarks-index .document .blacklight-score,
-.blacklight-bookmarks-index .document .checkbox.toggle-bookmark {
+.blacklight-bookmarks-index .document .bookmark-toggle {
   display: none;
 }
 
@@ -224,50 +209,16 @@ dd {
   display: block;
 }
 
-.blacklight-catalog-show .pagination-bar {
+.blacklight-catalog-show .fi-record__actions {
   display: none;
 }
 
 /* Inventory (sidebar) */
-.blacklight-catalog-show .document__inventory .search-list {
+.blacklight-catalog-show .fi-inventory .fi-search-list {
   display: none;
 }
 
-.blacklight-catalog-show .document__inventory .document__inventory-heading {
-  font-size: var(--font-size);
-}
-
-/* We want the locations to display above the record in as compact a grid as possible */
-.blacklight-catalog-show .document__inventory .document__inventory-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: calc(var(--bs-gutter-x) * 0.5);
-  width: 100%;
-}
-
-/* Item within grid */
-.blacklight-catalog-show .document__inventory .inventory-item,
-.blacklight-catalog-show .document__inventory .inventory-item.active {
-  background: transparent;
-  border: solid 1px var(--bs-border-color);
-  box-shadow: none;
-  color: var(--print-text-color);
-  margin: 0;
-  padding: calc(var(--bs-gutter-x) * 0.5);
-  display: flex;
-  flex-direction: column;
-}
-
-.blacklight-catalog-show .document__inventory #hathi_frame .inventory-item {
-  border: none;
-}
-
-.blacklight-catalog-show .document__inventory .inventory-item.active {
-  clip-path: none;
-  border-color: var(--print-text-color);
-}
-
-.blacklight-catalog-show .document__inventory [class*="inventory-item"] {
+.blacklight-catalog-show .fi-inventory [class*="fi-inventory__"] {
   color: var(--print-text-color);
   font-size: var(--font-size-sm) !important;
   line-height: var(--line-height);
@@ -283,16 +234,16 @@ dd {
   margin: 0;
 }
 
-.blacklight-catalog-show .document .location-details__content {
+.blacklight-catalog-show .document .fi-location-details {
   background: transparent;
 }
 
-.blacklight-catalog-show .document .location-details__content .library-hours a,
-.blacklight-catalog-show .document .location-details__content .library-url {
+.blacklight-catalog-show .document .fi-location-details .fi-library-hours a,
+.blacklight-catalog-show .document .fi-location-details .fi-library-url {
   display: none;
 }
 
-.blacklight-catalog-show .document .fulfillment,
+.blacklight-catalog-show .document .fi-fulfillment,
 .blacklight-catalog-show .document a.btn {
   display: none;
 }
@@ -308,8 +259,7 @@ dd {
   margin-top: 0.25rem;
 }
 
-.blacklight-catalog-show .document document-inventory,
-.blacklight-catalog-show .document [class*="inventory-item"] {
+.blacklight-catalog-show .document [class*="fi-inventory__"] {
   color: var(--print-text-color);
   font-size: var(--font-size);
   line-height: var(--line-height);
@@ -318,11 +268,11 @@ dd {
 /* Account */
 
 /* Shelf */
-.blacklight-requests-index .shelf-listing-filters {
+.blacklight-requests-index .fi-shelf__filters {
   display: none;
 }
 
-.blacklight-requests-index .shelf-listing {
+.blacklight-requests-index .fi-shelf__listing {
   width: 100%;
 }
 

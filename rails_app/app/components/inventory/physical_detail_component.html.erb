@@ -1,5 +1,24 @@
 <turbo-frame id="physical_detail_<%= holding.id %>">
+  <%# One label for each kind of statement, followed by all statements of that kind %>
+  <% if statements.any? %>
+    <% statements.group_by { |statement| statement[:kind] }.each do |kind, group| %>
+      <dt><%= t("inventory.detail.#{kind}") %></dt>
+      <% group.each do |statement| %>
+        <% if statement[:text].present? %>
+          <dd><%= statement[:text] %></dd>
+        <% end %>
+        <% if statement[:note] %>
+          <dd><%= statement[:note] %></dd>
+        <% end %>
+      <% end %>
+    <% end %>
+  <% elsif coverage.present? %>
+    <dt><%= t('inventory.detail.holdings') %></dt>
+    <dd><%= coverage %></dd>
+  <% end %>
+
   <% if notes.any? %>
-  <p class="inventory-item__notes"><%= formatted_notes %></p>
+    <dt><%= t('inventory.detail.notes') %></dt>
+    <dd><%= sanitize(notes.join(' ')) %></dd>
   <% end %>
 </turbo-frame>

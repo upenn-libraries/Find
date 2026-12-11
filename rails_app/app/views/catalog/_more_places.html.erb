@@ -1,0 +1,18 @@
+<%# "More places to search": a card per search tool. Shown on the home page and when a search has no results
+    (Catalog::ZeroResultsComponent). Catalog::PartnerSearchComponent links to the #more-places heading. %>
+<% tools = %w[articles digital_collections philly_archives research_guides worldcat hathi borrowdirect easyborrow ill
+              scholarlycommons search_center jstor openn] %>
+<% tools -= %w[ill] if current_user&.courtesy_borrower? %>
+<% tool_url = ->(key) { key == 'ill' ? ill_new_request_path : t("urls.external_services.#{key == 'articles' ? 'summon' : key}") } %>
+
+<h2 id="more-places"><%= t('home.resources.heading') %></h2>
+<p class="pl-line-length"><%= t('home.resources.lede') %></p>
+
+<ul class="pl-cards">
+  <% tools.each do |key| %>
+    <li class="pl-card">
+      <h3 class="pl-card__heading"><%= link_to t("home.resources.items.#{key}.heading"), tool_url.call(key), class: 'pl-card__link' %></h3>
+      <p class="pl-card__description"><%= t("home.resources.items.#{key}.description") %></p>
+    </li>
+  <% end %>
+</ul>

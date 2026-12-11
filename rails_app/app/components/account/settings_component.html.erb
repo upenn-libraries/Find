@@ -1,6 +1,5 @@
-
-<h2 class="mt-4 mb-3"><%= t('account.settings.information.heading') %></h2>
-<dl class="pl-dl pl-margin-y-xl">
+<%# The addresses are set with the delivery services, not here, so the callouts after the list say where %>
+<dl class="pl-dl pl-margin-b-0">
   <dt><%= t('account.settings.information.name') %></dt>
   <dd><%= full_name %></dd>
 
@@ -9,32 +8,29 @@
 
   <dt><%= t('account.settings.information.user_group') %></dt>
   <dd><%= ils_group_name %></dd>
+
+  <dt><%= t('account.settings.bbm.heading') %></dt>
+  <% if bbm_delivery_address.present? %>
+    <dd><%= safe_join(bbm_delivery_address, tag.br) %></dd>
+  <% else %>
+    <dd><%= t('account.settings.bbm.empty_address') %></dd>
+  <% end %>
+
+  <% if user.faculty_express? %>
+    <dt><%= t('account.settings.faculty_express.heading') %></dt>
+    <% if office_delivery_address.present? %>
+      <dd><%= office_delivery_address %></dd>
+    <% else %>
+      <dd><%= t('account.settings.faculty_express.empty_address') %></dd>
+    <% end %>
+  <% end %>
 </dl>
 
-<h2 class="mt-5 mb-3"><%= t('account.settings.bbm.heading') %></h2>
-<% if bbm_delivery_address.present? %>
-  <p><%= bbm_delivery_address.join('<br />').html_safe %></p>
-<% else %>
-  <div class="alert alert-light">
-    <p class="mb-0"><%= t('account.settings.bbm.empty_address') %></p>
-  </div>
-<% end %>
-
-<p class="pl-callout pl-line-length">
-  <strong><%= t('account.guide_callout') %></strong> <%= t('account.settings.bbm.set_your_address_html', url: t('urls.guides.bbm') ) %>
+<p class="pl-callout pl-line-length pl-margin-t-xl pl-margin-b-0">
+  <strong><%= t('account.guide_callout') %></strong> <%= t('account.settings.bbm.set_your_address_html', url: t('urls.guides.bbm')) %>
 </p>
-
 <% if user.faculty_express? %>
-<h2 class="mt-5 mb-3"><%= t('account.settings.faculty_express.heading') %></h2>
-<% if office_delivery_address.present? %>
-  <p><%= office_delivery_address %></p>
-<% else %>
-  <div class="alert alert-light">
-    <p class="mb-0"><%= t('account.settings.faculty_express.empty_address') %></p>
-  </div>
-<% end %>
-
-<p class="pl-callout pl-line-length">
-  <strong><%= t('account.guide_callout') %></strong> <%= t('account.settings.faculty_express.set_your_address_html', url: t('urls.guides.office') ) %>
-</p>
+  <p class="pl-callout pl-line-length pl-margin-t-m pl-margin-b-0">
+    <strong><%= t('account.guide_callout') %></strong> <%= t('account.settings.faculty_express.set_your_address_html', url: t('urls.guides.office')) %>
+  </p>
 <% end %>

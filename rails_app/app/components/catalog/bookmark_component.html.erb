@@ -1,23 +1,13 @@
-<%# Copied template from Blacklight v9.2.1 to add class names that support integration into a Bootstrap button group %>
-
-<%- # we don't use the per-form csrf token -%>
-<%= form_tag(bookmark_path,
-             authenticity_token: false,
-             method: bookmarked? ? :delete : :put,
-             class: "bookmark-toggle",
-             data: {
-               present: t('blacklight.search.bookmarks.present'),
-               absent: t('blacklight.search.bookmarks.absent'),
-               inprogress: t('blacklight.search.bookmarks.inprogress')
-             }) do %>
-  <div class="toggle-bookmark">
-    <%= tag.label(**bookmark_label_options) do %>
-      <input type="checkbox" class="toggle-bookmark-input <%= bookmark_icon ? 'visually-hidden' : '' %>" data-checkboxsubmit-target="checkbox" <%= 'checked="checked"' if bookmarked? %>>
-      <%= bookmark_icon %>
-      <span class="visually-hidden" data-checkboxsubmit-target="span"><%= bookmark_label %></span>
-    <% end %>
-  </div>
-
-  <%= submit_tag(t(bookmarked? ? 'remove.button' : 'add.button', scope: 'blacklight.bookmarks'),
-                 class: "bookmark-#{bookmarked? ? 'remove' : 'add'} btn btn-light") %>
+<%# Replaces template from Blacklight v9.2.1 to render a toggle button, saved by the bookmark Stimulus controller, in
+    place of the checkbox. Without JavaScript the button submits the form. %>
+<%= form_tag(bookmark_path, method: bookmarked? ? :delete : :put, class: 'bookmark-toggle',
+                            data: { controller: 'bookmark',
+                                    action: 'submit->bookmark#toggle bookmark:changed@window->bookmark#sync',
+                                    bookmark_error_value: t('bookmarks.error'),
+                                    bookmark_present_value: t('blacklight.search.bookmarks.present'),
+                                    bookmark_absent_value: t('blacklight.search.bookmarks.absent') }) do %>
+  <%= tag.button(type: 'submit', class: button_classes, aria: { pressed: bookmarked? }, data: button_data) do %>
+    <%= bookmark_icon %>
+    <span class="<%= 'visually-hidden' unless in_menu? %>"><%= t('blacklight.search.bookmarks.absent') %></span>
+  <% end %>
 <% end %>

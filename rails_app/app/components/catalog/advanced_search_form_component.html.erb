@@ -1,8 +1,10 @@
-<%# Copied template from Blacklight v9.2.1 to add stimulus controller that supports range search fields %>
+<%# Copied template from Blacklight v9.2.1 to add stimulus controller that supports range search fields, and to
+    replace the Bootstrap columns and spacing with fi-advanced and design system classes %>
 
 <% if constraints? %>
   <div class="constraints well search_history pl-margin-b-l">
     <h2 class="pl-h3"><%= t 'blacklight.advanced_search.form.search_context' %></h2>
+    <p class="pl-margin-b-s"><%= t 'blacklight.advanced_search.form.search_context_hint' %></p>
     <% constraints.each do |constraint| %>
       <%= constraint %>
     <% end %>
@@ -16,8 +18,8 @@
   <%= render Blacklight::HiddenSearchStateComponent.new(params: hidden_search_state_params) %>
 
   <div class="input-criteria">
-    <div class="query-criteria mb-4">
-      <h2 class="query-criteria-heading pl-h3 mb-4">
+    <div class="query-criteria pl-margin-b-l">
+      <h2 class="query-criteria-heading pl-h3 pl-margin-b-l">
         <%= t('blacklight.advanced_search.form.query_criteria_heading_html', select_menu: default_operator_menu) %>
       </h2>
 
@@ -29,11 +31,11 @@
     </div>
 
     <% if search_filter_controls? %>
-      <div class="limit-criteria mb-4">
-        <h2 class="limit-criteria-heading pl-h2"><%= t('blacklight.advanced_search.form.limit_criteria_heading_html')%></h2>
+      <div class="limit-criteria pl-margin-b-l">
+        <h2 class="limit-criteria-heading pl-h3"><%= t('blacklight.advanced_search.form.limit_criteria_heading_html')%></h2>
 
-        <div id="advanced_search_facets" class="facets limit_input row">
-          <div class="advanced-facet-limits accordion col-md-9 offset-md-3">
+        <div id="advanced_search_facets" class="facets limit_input fi-advanced__row">
+          <div class="advanced-facet-limits accordion fi-advanced__control">
             <% search_filter_controls.each do |control| %>
               <%= control %>
             <% end %>
@@ -44,16 +46,16 @@
   </div>
 
   <% if sort_fields_select %>
-    <div class="row mb-4">
-      <%= content_tag :h2, t('blacklight.advanced_search.form.sort_label'), id: 'advanced-search-sort-label', class: 'col-md-3 text-md-right' %>
-      <div class="col-md-9">
+    <div class="fi-advanced__row pl-margin-b-l">
+      <%= content_tag :h2, t('blacklight.advanced_search.form.sort_label'), id: 'advanced-search-sort-label', class: 'fi-advanced__label' %>
+      <div class="fi-advanced__control">
         <%= sort_fields_select %>
       </div>
     </div>
   <% end %>
 
-  <div class="row">
-    <div class="submit-buttons col-md-9 offset-md-3">
+  <div class="fi-advanced__row">
+    <div class="submit-buttons fi-advanced__control">
       <%= submit_tag t('blacklight.advanced_search.form.search_btn_html'), class: 'pl-button pl-button--accent', id: "advanced-search-submit" %>
       <%= link_to t('blacklight.advanced_search.form.start_over_html'), request.path, class: "btn btn-link advanced-search-start-over" %>
     </div>

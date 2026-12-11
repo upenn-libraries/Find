@@ -4,7 +4,8 @@ module Account
   # Controller for submitting new Alma/ILL requests and displaying the "shelf" (containing Alma requests &
   # Illiad transactions & Alma loans).
   class RequestsController < AccountController
-    before_action :authenticate_user!
+    # The record action fills a Turbo frame, which can't follow a redirect to the login page; it renders empty instead.
+    before_action :authenticate_user!, except: :record
     before_action :block_ineligible_users, only: :ill
 
     rescue_from Shelf::Service::AlmaRequestError, Shelf::Service::IlliadRequestError do |e|
@@ -30,10 +31,11 @@ module Account
     def create
       outcome = Fulfillment::Service.submit(requester: current_user, **raw_params)
       if outcome.success?
-        flash[:notice] = 'Your request has been successfully submitted.'
+        key, words = outcome.notice
+        flash[:notice] = t("fulfillment.outcome.flash.#{key}", **words)
         contextual_outcome_redirect(outcome)
       else
-        flash[:alert] = "We could not submit your request due to the following: #{outcome.error_message}"
+        flash[:alert] = t('fulfillment.outcome.flash.failed', errors: outcome.error_message)
         redirect_back_or_to root_path
       end
     end
@@ -44,18 +46,34 @@ module Account
       @listing = shelf_service.find_all(**filtering_and_sorting_params)
     end
 
+    # Entries on the shelf for one catalog record, loaded into a frame on the record page.
+    # GET /account/requests/record/:mms_id
+    def record
+      mms_id = params[:mms_id]
+      entries = current_user ? shelf_service.find_all.select { |entry| entry.mms_id == mms_id } : []
+      render Account::ShelfRecordComponent.new(entries: entries, mms_id: mms_id), layout: false
+    rescue StandardError => e
+      # An error page in the frame would break the record page, so the frame comes back empty.
+      Honeybadger.notify(e)
+      render Account::ShelfRecordComponent.new(entries: [], mms_id: mms_id), layout: false
+    end
+
     # GET /account/requests/:system/:type/:id
     def show
       @entry = shelf_service.find(params[:system], params[:type], params[:id])
     end
 
-    # Renew an Alma loan. Displaying the messages returned by the Alma gem.
+    # Renew an Alma loan. Alma's renewal response gives no reason for a refusal, so the failure message names the
+    # next step only.
     # POST /account/requests/ils/loan/:id/renew
     def renew
       response = shelf_service.renew_loan(params[:id])
 
-      flash_type = response.renewed? ? :notice : :alert
-      flash[flash_type] = response.message
+      if response.renewed?
+        flash[:notice] = t('account.shelf.renew.success', date: renewal_due_date(response))
+      else
+        flash[:alert] = t('account.shelf.renew.failure')
+      end
 
       redirect_to request_path(:ils, :loan, params[:id])
     end
@@ -101,6 +119,15 @@ module Account
       @shelf_service ||= Shelf::Service.new(current_user.uid)
     end
 
+    # The new due date in the Shelf's date format, or Alma's raw value if it can't be parsed.
+    # @param response [Alma::RenewalResponse]
+    # @return [String]
+    def renewal_due_date(response)
+      Time.zone.parse(response.due_date).strftime('%m/%d/%y')
+    rescue ArgumentError, TypeError
+      response.due_date
+    end
+
     # Redirect to the shelf only for request types that create an entry on the shelf
     # @param outcome [Fulfillment::Service::Outcome]
     def contextual_outcome_redirect(outcome)
@@ -133,9 +160,7 @@ module Account
                         t('account.ill.blocked_html', ill_guide_url: I18n.t('urls.guides.ill'))
                       end
 
-      return if block_message.blank?
-
-      redirect_to root_path, alert: block_message
+      redirect_to root_path, alert: block_message if block_message.present?
     end
   end
 end

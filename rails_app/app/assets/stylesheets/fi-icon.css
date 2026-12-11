@@ -1,0 +1,26 @@
+/*
+* Find icon styles (IconHelper#untitled_icon). The svg in the selectors beats the design system's reset, which makes
+* every svg display: block.
+*/
+
+svg.fi-icon {
+  display: inline-block;
+  width: 1.25em;
+  height: 1.25em;
+  vertical-align: -0.25em;
+}
+
+/* The external link icon after a label */
+svg.fi-icon--leaving {
+  width: 1em;
+  height: 1em;
+  margin-inline-start: var(--pl-space-xs);
+  vertical-align: -0.125em;
+  /* A heavier stroke, to match semi-bold label text */
+  stroke-width: 2.5;
+}
+
+/* An icon after a button's label */
+svg.fi-icon--trailing {
+  margin-inline-start: var(--pl-space-2xs);
+}

@@ -5,7 +5,7 @@ module Catalog
   # constraints in catalog views
   class SearchHistoryConstraintLayoutComponent < Blacklight::ConstraintLayoutComponent
     def call
-      label = tag.span(@label, class: 'filter-name')
+      label = tag.span(@label, class: 'filter-name pl-caps--subtle')
       value = tag.span(@value, class: 'filter-value', title: strip_tags(@value))
 
       constraint = tag.span(class: 'constraint-value btn btn-outline-secondary') do

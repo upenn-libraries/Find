@@ -2,42 +2,158 @@
 * Find fulfillment form styles
 */
 
-:is(.fulfillment) .btn-success:hover {
-  text-decoration: underline;
-  text-underline-offset: var(--pl-link-text-underline-offset);
-}
-
-.fulfillment-form .form-select {
+.fi-fulfillment-form .form-select {
   border-color: var(--pl-color-fg-subtle);
 }
 
-.fulfillment__summary {
-  display: list-item;
-  width: max-content;
+/* The request button is a details summary. Replace the browser's marker with the design system's chevron. */
+.fi-fulfillment__summary {
+  list-style: none;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  &::after {
+    content: "" / "";
+    width: 1.25rem;
+    height: 1.25rem;
+    flex-shrink: 0;
+    background: currentColor;
+    mask: var(--pl-icon-chevron) no-repeat center;
+    transition: transform 0.2s ease;
+  }
 }
 
-.fulfillment__container {
-  border-bottom: solid 1px var(--bs-border-color);
-  border-top: solid 1px var(--bs-border-color);
-  padding: 1rem 0;
-  margin: 1rem 0;
+details[open] > .fi-fulfillment__summary::after {
+  transform: rotate(180deg);
 }
 
-/* Make the entire list-group-item clickable to select the radio button */
-/* Uses the pseudo-content trick: https://inclusive-components.design/cards/ */
-.fulfillment-form .list-group-item {
+/*
+* A list of radio button choices, each in its own outlined box (delivery options, interlibrary loan request type).
+* The whole box selects the radio button using the pseudo-content trick: https://inclusive-components.design/cards/
+* The radio button, label and select inside each item are Bootstrap form markup.
+*/
+.fi-choices {
+  --bs-list-group-border-color: var(--pl-color-fg-subtle);
+  --bs-list-group-border-radius: var(--pl-border-radius);
+  --fi-choice-gutter: var(--pl-space-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-s);
+}
+
+/* With .list-group-item to undo the joining Bootstrap does between items */
+.fi-choices__item.list-group-item {
   position: relative;
+  cursor: pointer;
+  padding: var(--pl-space-s) var(--pl-space-m);
+  border-width: 1px;
+  border-radius: var(--pl-border-radius);
+}
 
-  .form-check-label::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-  }
+/* Selected choice, and hovered choice unless the pointer is on a link or select inside it */
+.fi-choices__item:has(.form-check-input:checked),
+.fi-choices__item:hover:not(:has(.form-check-input:disabled)):not(:has(:is(a, .form-select):hover)) {
+  border-color: var(--pl-color-fg-success);
+  box-shadow: inset 0 0 0 3px var(--pl-color-bg-success);
+}
 
-  /* Raise interactive elements above the pseudo-element overlay */
-  .form-select,
-  a,
-  .alert {
-    position: relative;
-  }
+/* Keyboard focus on the radio button shows the focus ring on the whole box */
+.fi-choices__item:has(.form-check-input:focus-visible) {
+  box-shadow: var(--pl-focus-box-shadow);
+}
+
+.fi-choices__item:has(.form-check-input:disabled) {
+  cursor: not-allowed;
+}
+
+.fi-choices__item .form-check {
+  padding-left: var(--fi-choice-gutter);
+}
+
+.fi-choices__item .form-check-input {
+  margin-left: calc(-1 * var(--fi-choice-gutter));
+  cursor: pointer;
+}
+
+/* Same green as the submit button, not the accent colour of other radio buttons (bs-form.css) */
+.fi-choices__item .form-check-input:checked {
+  background-color: var(--pl-color-fg-success);
+  border-color: var(--pl-color-fg-success);
+}
+
+.fi-choices__item .form-check-input:disabled {
+  cursor: not-allowed;
+}
+
+.fi-choices__item .form-check-label {
+  cursor: pointer;
+}
+
+.fi-choices__item .form-check-label::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+/* Hovering anywhere on the box underlines the label, unless the pointer is on a link or select inside it */
+.fi-choices__item:hover .form-check-label {
+  text-decoration: underline;
+  text-underline-offset: var(--pl-link-text-underline-offset);
+  text-decoration-thickness: var(--pl-link-text-decoration-thickness);
+}
+
+.fi-choices__item:has(:is(a, .form-select):hover) .form-check-label {
+  text-decoration: none;
+}
+
+/* Disabled choice: not clickable, but its text is not dimmed since it says how to enable the choice */
+.fi-choices__item .form-check-input:disabled ~ .form-check-label {
+  cursor: not-allowed;
+  opacity: 1;
+  text-decoration: none;
+}
+
+.fi-choices__item .form-check-input:disabled ~ .form-check-label::after {
+  content: none;
+}
+
+.fi-choices__item:has(.form-check-input:disabled) a {
+  cursor: pointer;
+}
+
+/* Raise interactive elements above the pseudo-element overlay */
+.fi-choices__item .form-select,
+.fi-choices__item a {
+  position: relative;
+}
+
+/* A delivery address under a choice */
+.fi-address {
+  font-style: normal;
+  line-height: 1.4;
+}
+
+/* Loading skeleton of the form: placeholders the size of a radio button, a select and the submit button */
+.fi-skeleton__radio {
+  width: 1em;
+  height: 1em;
+  margin-left: calc(-1 * var(--fi-choice-gutter));
+  margin-right: 0.5em;
+  vertical-align: middle;
+}
+
+.fi-skeleton__select {
+  display: block;
+  width: 100%;
+  height: calc(1.5em + 0.75rem + 2px); /* Bootstrap's .form-select */
+  border-radius: var(--pl-border-radius-subtle);
+}
+
+.fi-skeleton__button {
+  display: inline-block;
+  width: 10rem;
+  height: calc(var(--pl-space-xs) * 2 + 1.5rem);
+  border-radius: var(--pl-border-radius);
 }

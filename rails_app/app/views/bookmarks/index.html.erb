@@ -1,16 +1,16 @@
-<%# Copied template from Blacklight v9.2.1 to add breadcrumbs navigation %>
+<%# Copied template from Blacklight v9.2.1 to:
+     - add breadcrumbs and move the heading into the page intro
+     - lay out the tools, sort, pagination and per page widgets as toolbars
+     - confirm before clearing bookmarks %>
 
 <%= page_title t('account.bookmarks.page_heading') %>
 
-<%= render BreadcrumbsComponent.new do |component|%>
-  <% component.with_breadcrumb(href: root_path) { t('account.breadcrumbs.root') } %>
-  <% component.with_breadcrumb(href: account_path) { t('account.breadcrumbs.base') } %>
-  <% component.with_breadcrumb(active: true) { t('account.bookmarks.page_heading') } %>
-<% end %>
+<% breadcrumb t('account.breadcrumbs.base'), href: account_path %>
+<% breadcrumb t('account.bookmarks.page_heading') %>
 
-<div id="content" class="col-md-12">
-  <h1 class='page__heading'><%= t('account.bookmarks.page_heading') %></h1>
-  <p class="page__lede mb-4"><%= t('account.bookmarks.page_lede') %></p>
+<% page_intro t('account.bookmarks.page_heading'), t('account.bookmarks.page_lede') %>
+
+<div id="content">
 
   <%- if current_or_guest_user.blank? -%>
 
@@ -20,10 +20,39 @@
 
     <p class='pl-callout pl-line-length'><%= t('blacklight.bookmarks.no_bookmarks_html', url: search_catalog_path) %></p>
   <% else %>
-    <%= render 'sort_and_per_page' %>
-    <%= render partial: 'tools', locals: { document_list: @response.documents } %>
+    <div class="fi-toolbar pl-margin-b-l">
+      <div class="fi-record__tools pl-flex pl-gap-s">
+        <%= render partial: 'tools', locals: { document_list: @response.documents } %>
+        <button type="button" class="pl-button pl-button--attention" data-bs-toggle="modal" data-bs-target="#clear-bookmarks-modal">
+          <%= t('account.bookmarks.clear.button') %>
+        </button>
+      </div>
+      <%= render 'sort_widget' %>
+    </div>
+
+    <div class="modal" id="clear-bookmarks-modal" tabindex="-1" aria-labelledby="clear-bookmarks-modal-title" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title pl-h3" id="clear-bookmarks-modal-title"><%= t('account.bookmarks.clear.confirm.title') %></h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<%= t('blacklight.modal.close') %>"></button>
+          </div>
+          <div class="modal-body">
+            <p class="pl-margin-b-0"><%= t('account.bookmarks.clear.confirm.body') %></p>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="pl-button" data-bs-dismiss="modal"><%= t('account.bookmarks.clear.confirm.cancel') %></button>
+            <%= button_to t('account.bookmarks.clear.confirm.submit'), clear_bookmarks_path, method: :delete,
+                          class: 'pl-button pl-button--attention', form: { data: { turbo: false } } %>
+          </div>
+        </div>
+      </div>
+    </div>
     <h2 class='section-heading visually-hidden'><%= t('blacklight.bookmarks.list_title') %></h2>
     <%= render_document_index @response.documents %>
-    <%= render 'results_pagination' %>
+    <div class="fi-toolbar pl-margin-t-xl">
+      <%= render 'results_pagination' %>
+      <%= render 'per_page_widget' %>
+    </div>
   <% end %>
 </div>

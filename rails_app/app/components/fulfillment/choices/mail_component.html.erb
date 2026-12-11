@@ -1,4 +1,4 @@
-<li class="list-group-item">
+<li class="list-group-item fi-choices__item">
   <div class="form-check">
     <%= radio_button_component %>
     <% if bbm_address.present? %>
@@ -8,18 +8,12 @@
         </small>
       </div>
 
-      <p class="alert alert-info my-2">
-        <%= bbm_address.join('<br />').html_safe %>
-      </p>
-      <small class="text-muted mt-2">
+      <address class="fi-address pl-margin-t-xs pl-margin-b-xs"><%= safe_join(bbm_address, tag.br) %></address>
+      <small class="text-muted pl-margin-t-s">
         <%= t('requests.form.options.mail.info_html', url: t('urls.guides.bbm')) %>
       </small>
     <% else %>
-      <div>
-        <small class="text-muted">
-            <%= t('requests.form.options.mail.warning_html', url: t('urls.forms.bbm')) %>
-        </small>
-      </div>
+      <small class="pl-block pl-margin-t-xs text-muted"><%= t('requests.form.options.mail.warning_html', url: t('urls.forms.bbm')) %></small>
     <% end %>
   </div>
 </li>

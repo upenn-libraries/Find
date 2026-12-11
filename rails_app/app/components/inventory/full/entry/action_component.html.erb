@@ -1,0 +1,26 @@
+<% if entry.physical? %>
+  <% if location_policy.hsp? %>
+    <%= hsp_link %>
+  <% elsif require_authentication_for_requesting? %>
+    <%= link_to t('requests.form.log_in_to_request_item'), login_path, class: button_classes,
+                data: { controller: 'request-button', action: 'click->request-button#addRequestQueryToUrl' } %>
+    <% if physical_unavailable? %>
+      <p class="pl-font-size-s pl-margin-t-s pl-margin-b-0"><%= t('requests.form.log_in_route') %></p>
+    <% end %>
+  <% elsif location_policy.aeon? %>
+    <%= render Fulfillment::FrameComponent.new(form_params: fulfillment_form_params, button_label: t('requests.form.buttons.aeon')) %>
+  <% elsif entry.in_person_only? %>
+    <%# At most a scan can be requested, so the form is not hidden behind a button %>
+    <%= render Fulfillment::FrameComponent.new(form_params: fulfillment_form_params, items: entry.count) %>
+  <% else %>
+    <details class="fi-fulfillment" data-controller="request-button" data-request-button-target="requestButton">
+      <summary id="request_item_<%= entry.id %>" class="<%= button_classes %> fi-fulfillment__summary"
+               data-action="mouseenter->request-button#prefetch"><%= t('requests.form.request_item') %></summary>
+      <%= render Fulfillment::FrameComponent.new(form_params: fulfillment_form_params, items: entry.count) %>
+    </details>
+  <% end %>
+<% elsif electronic_unavailable? %>
+  <%= link_to t('requests.form.request_item'), ill_new_request_path, class: button_classes %>
+<% elsif entry.href.present? %>
+  <%= render Inventory::Full::Entry::OnlineCtaComponent.new(href: entry.href) %>
+<% end %>

@@ -2,81 +2,82 @@
   <%= render 'hidden_fields' %>
   <%= render 'proxy_fields' %>
 
-  <div class="row">
-    <div class="col-md-7">
-      <div class="form-group mt-2">
-        <%= label_tag :title do %>
-          <%= t('account.ill.form.loan.title.label') %> <small class="text-muted"><%= t('account.ill.form.required') %></small>
-        <% end %>
-        <p class="error-message d-none"><%= t('account.ill.form.loan.title.help_text') %></p>
-        <%= text_field_tag :title, @request.params.book_title, class: 'form-control mt-1', required: true %>
-      </div>
-      <div class="form-group mt-3">
-        <%= label_tag :author do %>
-          <%= t('account.ill.form.loan.author.label') %> <small class="text-muted"><%= t('account.ill.form.required') %></small>
-        <% end %>
-        <p class="error-message d-none"><%= t('account.ill.form.loan.author.help_text') %></p>
-        <%= text_field_tag :author, @request.params.author, class: 'form-control mt-1', required: true%>
-      </div>
-      <div class="form-group mt-3">
-        <%= label_tag :year do %>
-          <%= t('account.ill.form.loan.publication_year.label') %> <small class="text-muted"><%= t('account.ill.form.required') %></small>
-        <% end %>
-        <p class="error-message d-none"><%= t('account.ill.form.loan.publication_year.help_text') %></p>
-        <%= text_field_tag :year, @request.params.year, class: 'form-control mt-1', required: true %>
-      </div>
-      <div class="form-group mt-3">
-        <%= label_tag :edition, t('account.ill.form.loan.edition') %>
-        <%= text_field_tag :edition, @request.params.edition, class: 'form-control mt-1' %>
-      </div>
-      <div class="form-group mt-3">
-        <%= label_tag :publisher, t('account.ill.form.loan.publisher') %>
-        <%= text_field_tag :publisher, @request.params.publisher, class: 'form-control mt-1' %>
-      </div>
-      <div class="form-group mt-3">
-        <%= label_tag :place, t('account.ill.form.loan.place_of_publication') %>
-        <%= text_field_tag :place, @request.params.place, class: 'form-control mt-1' %>
-      </div>
-      <div class="form-group mt-3">
-        <%= label_tag :isbn,  t('account.ill.form.loan.isbn') %>
-        <%= text_field_tag :isbn, @request.params.isbn, class: 'form-control mt-1' %>
-      </div>
-      <div class="form-group mt-3">
-        <%= label_tag :comments do %>
-          <%= t('account.ill.form.loan.comments.label') %>
-          <br>
-          <small id="comments-help" class="form-text text-muted">
-            <%= t('account.ill.form.loan.comments.help_text') %>
-          </small>
-        <% end %>
-        <%= text_area_tag :comments, @request.params.comments, class: 'form-control mt-1', aria: { describedby: 'comments-help' }, rows: 4 %>
-      </div>
-
-      <fieldset>
-        <legend class="pl-h2 mt-4"><%= t('account.ill.form.loan.delivery.label') %></legend>
-        <p><%= t('account.ill.form.loan.delivery.help_text_html', pickup_url: t('urls.guides.pickup'), bbm_url: t('urls.guides.bbm')) %></p>
-
-        <ul class="list-group">
-          <% if @request.patron.faculty_express? %>
-            <%= render(Fulfillment::Choices::OfficeComponent.new(user: @request.patron, checked: true)) %>
-          <% end %>
-
-          <%= render(Fulfillment::Choices::IllPickupComponent.new(user: @request.patron,
-                                                               checked: !@request.patron.faculty_express?)) %>
-
-          <%= render(Fulfillment::Choices::MailComponent.new(user: @request.patron)) %>
-        </ul>
-      </fieldset>
-
-      <p class="mt-4 mb-1"><%= t('account.ill.form.loan.delivery_msg') %></p>
-      <p><%= t('requests.form.options.email_notification_message_html',
-               email: @request.patron.email,
-               account_link: link_to('your account', account_url, target: '_blank', rel: :noopener)
-             ) %></p>
-
-      <%= button_tag t('account.ill.form.loan.submit'),
-                     class: 'btn btn-success btn-lg',
-                     data: { action: 'form-validation#displayErrors' } %>
+  <div class="pl-line-length">
+    <div class="form-group pl-margin-t-xs">
+      <%= label_tag :title do %>
+        <%= t('account.ill.form.loan.title.label') %> <small class="text-muted"><%= t('account.ill.form.required') %></small>
+      <% end %>
+      <p class="fi-error-message d-none"><%= t('account.ill.form.loan.title.help_text') %></p>
+      <%= text_field_tag :title, @request.params.book_title, class: 'form-control pl-margin-t-2xs', required: true %>
     </div>
+    <div class="form-group pl-margin-t-m">
+      <%= label_tag :author do %>
+        <%= t('account.ill.form.loan.author.label') %> <small class="text-muted"><%= t('account.ill.form.required') %></small>
+      <% end %>
+      <p class="fi-error-message d-none"><%= t('account.ill.form.loan.author.help_text') %></p>
+      <%= text_field_tag :author, @request.params.author, class: 'form-control pl-margin-t-2xs', required: true%>
+    </div>
+    <div class="form-group pl-margin-t-m">
+      <%= label_tag :year do %>
+        <%= t('account.ill.form.loan.publication_year.label') %> <small class="text-muted"><%= t('account.ill.form.required') %></small>
+      <% end %>
+      <p class="fi-error-message d-none"><%= t('account.ill.form.loan.publication_year.help_text') %></p>
+      <%= text_field_tag :year, @request.params.year, class: 'form-control pl-margin-t-2xs', required: true %>
+    </div>
+    <div class="form-group pl-margin-t-m">
+      <%= label_tag :edition, t('account.ill.form.loan.edition') %>
+      <%= text_field_tag :edition, @request.params.edition, class: 'form-control pl-margin-t-2xs' %>
+    </div>
+    <div class="form-group pl-margin-t-m">
+      <%= label_tag :publisher, t('account.ill.form.loan.publisher') %>
+      <%= text_field_tag :publisher, @request.params.publisher, class: 'form-control pl-margin-t-2xs' %>
+    </div>
+    <div class="form-group pl-margin-t-m">
+      <%= label_tag :place, t('account.ill.form.loan.place_of_publication') %>
+      <%= text_field_tag :place, @request.params.place, class: 'form-control pl-margin-t-2xs' %>
+    </div>
+    <div class="form-group pl-margin-t-m">
+      <%= label_tag :isbn,  t('account.ill.form.loan.isbn') %>
+      <%= text_field_tag :isbn, @request.params.isbn, class: 'form-control pl-margin-t-2xs' %>
+    </div>
+    <div class="form-group pl-margin-t-m">
+      <%= label_tag :comments do %>
+        <%= t('account.ill.form.loan.comments.label') %>
+        <br>
+        <small id="comments-help" class="form-text text-muted">
+          <%= t('account.ill.form.loan.comments.help_text') %>
+        </small>
+      <% end %>
+      <%= text_area_tag :comments, @request.params.comments, class: 'form-control pl-margin-t-2xs', aria: { describedby: 'comments-help' }, rows: 4 %>
+    </div>
+
+    <%# The same choices as the record page's request form (Fulfillment::DeliverableComponent) %>
+    <fieldset class="pl-margin-t-l">
+      <legend class="pl-h3 pl-margin-b-s"><%= t('account.ill.form.loan.delivery.label') %></legend>
+      <p><%= t('account.ill.form.loan.delivery.help_text_html', pickup_url: t('urls.guides.pickup'), bbm_url: t('urls.guides.bbm')) %></p>
+
+      <ul class="list-group fi-choices">
+        <%# Office delivery is chosen for FacultyEXPRESS members with an office address on file; otherwise pickup is %>
+        <% office = @request.patron.faculty_express? && @request.patron.office_delivery_address.present? %>
+        <% if @request.patron.faculty_express? %>
+          <%= render(Fulfillment::Choices::OfficeComponent.new(user: @request.patron, checked: office)) %>
+        <% end %>
+
+        <%= render(Fulfillment::Choices::IllPickupComponent.new(user: @request.patron, checked: !office)) %>
+
+        <%= render(Fulfillment::Choices::MailComponent.new(user: @request.patron)) %>
+      </ul>
+    </fieldset>
+
+    <p class="pl-margin-t-l pl-margin-b-2xs"><%= t('account.ill.form.loan.delivery_msg', turnaround: t('turnaround.partner_loan')) %></p>
+    <p><%= t('requests.form.options.email_notification_message_html',
+             email: @request.patron.email,
+             account_link: link_to('your account', account_url, target: '_blank', rel: :noopener)
+           ) %></p>
+
+    <%# The Shelf's hold icon, since that is what this becomes there %>
+    <%= button_tag class: 'pl-button pl-button--success', data: { action: 'form-validation#displayErrors' } do %>
+      <%= t('account.ill.form.loan.submit') %> <%= untitled_icon(t('account.shelf.kind_icons.hold'), css_class: 'fi-icon--trailing') %>
+    <% end %>
   </div>
 <% end %>

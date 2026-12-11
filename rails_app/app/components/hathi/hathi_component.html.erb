@@ -1,6 +1,9 @@
 <%= turbo_frame_tag 'hathi_frame' do %>
-  <a href="<%= link %>" class="inventory-item inventory-item--hathitrust link-prevent-default" target="_blank">
-    <span class="inventory-item__header"><%= header %></span>
-    <span class="inventory-item__main"><%= I18n.t('inventory.hathi.main') %></span>
+  <a href="<%= link %>" class="fi-hathi pl-flex pl-gap-s pl-padding-y-xs pl-padding-x-m pl-border-radius pl-bg-subtle link-prevent-default" target="_blank" rel="noopener">
+    <span>
+      <span class="fi-hathi__name pl-block"><%= I18n.t('inventory.hathi.main') %></span>
+      <span class="pl-font-size-s"><%= header %></span>
+    </span>
+    <%= helpers.untitled_icon(:link_external, css_class: 'fi-hathi__icon') %>
   </a>
 <% end %>

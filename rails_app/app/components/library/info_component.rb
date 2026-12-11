@@ -41,7 +41,7 @@ module Library
     # @return [Array<String>, nil]
     def address_display
       address_content&.map do |line|
-        content_tag :p, line
+        content_tag :p, line, class: 'fi-location-details__line'
       end
     end
 

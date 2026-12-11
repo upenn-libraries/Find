@@ -18,7 +18,6 @@ detectors:
       - Hathi::HathiComponent#hathi_record
       - Inventory::Brief::EntryComponent#entry
       - Inventory::ElectronicDetailComponent#detail
-      - Inventory::Full::ContentComponent#user
       - Inventory::PhysicalDetailComponent#holding
       - Discover::Source::Blacklight#source
       - Inventory::Electronic#collection_id
@@ -29,7 +28,6 @@ detectors:
       - Inventory::List::Entry::Physical::Status#status
   BooleanParameter:
     exclude:
-      - BreadcrumbComponent#initialize
       - Catalog::ConstraintsComponent#initialize
       - Discover::ResultsSkeletonComponent#initialize
       - Fulfillment::Choices::BaseComponent#initialize
@@ -37,7 +35,8 @@ detectors:
       - Inventory::List::Response#initialize
   ControlParameter:
     exclude:
-      - BreadcrumbComponent#initialize
+      - Catalog::ServerItemPaginationComponent#link_to_next_document
+      - Catalog::ServerItemPaginationComponent#link_to_previous_document
       - Catalog::AdvancedSearch::MultiSelectFacetComponent#initialize
       - Catalog::SearchBarComponent#initialize
       - Discover::MainPageComponent#initialize
@@ -47,18 +46,18 @@ detectors:
       - Inventory::Location#override_matching?
   DataClump:
     exclude:
+      - Catalog::ServerItemPaginationComponent
       - Fulfillment::Endpoint::Illiad
       - Inventory::Item::Finders
       - Inventory::List
   DuplicateMethodCall:
     exclude:
+      - CatalogHelper#copies_label
       - Account::FinesTableComponent#fine_set
       - Account::FinesTableComponent#total_fines
-      - Account::ShelfStatusComponent#classes
       - AdditionalResults::Sources::SummonComponent#availability_display
       - AdditionalResults::Sources::SummonComponent#publication_title_display
       - AdditionalResults::Sources::SummonComponent#render_facet_counts?
-      - BreadcrumbComponent#initialize
       - Catalog::AdvancedSearch::MultiSelectFacetComponent#presenters
       - Catalog::AdvancedSearch::MultiSelectFacetComponent#select_attributes
       - Catalog::AdvancedSearchFormComponent#initialize_constraints
@@ -72,9 +71,6 @@ detectors:
       - Catalog::ZeroResultsComponent#query
       - Fulfillment::DeliverableComponent#determine_preselected_option
       - Inventory::Brief::EntryComponent#classes
-      - Inventory::Full::Entry::PhysicalComponent#availability_class
-      - Inventory::Full::Entry::PhysicalComponent#require_authentication_for_requesting?
-      - Inventory::Full::NavigationComponent#classes
       - Account::DownloadController#scan
       - Account::RequestsController#block_ineligible_users
       - Account::RequestsController#ill
@@ -150,6 +146,8 @@ detectors:
       - Suggester::Engines::Titles#actions_from
   FeatureEnvy:
     exclude:
+      - AdditionalResults::Sources::SummonComponent#info
+      - CatalogHelper#copies_label
       - AdditionalResults::Sources::SummonComponent#availability_display
       - AdditionalResults::Sources::SummonComponent#info_display
       - AdditionalResults::Sources::SummonComponent#publication_title_display
@@ -178,6 +176,8 @@ detectors:
       - Library::Info::FloorPlanUrl#location_codes_by_floor
   InstanceVariableAssumption:
     exclude:
+      - Catalog::ServerItemPaginationComponent
+      - Catalog::SortDropdownComponent
       - Catalog::AdvancedSearchFormComponent
       - Catalog::ConstraintsComponent
       - Catalog::FacetLinkComponent
@@ -234,7 +234,6 @@ detectors:
   NilCheck:
     exclude:
       - Catalog::SearchBarComponent#autofocus
-      - Inventory::Full::Entry::PhysicalComponent#require_authentication_for_requesting?
       - ApplicationController#store_referer
       - Discover::Harvester::PennMuseum#harvest
       - Inventory::List::Entry::Physical#format
@@ -242,10 +241,12 @@ detectors:
       - Shelf::Entry::IlsLoan#renewable?
   RepeatedConditional:
     exclude:
+      - Shelf::Entry::IllTransaction
       - Inventory::Item
       - SolrTools
   TooManyConstants:
     exclude:
+      - Shelf::Step
       - Discover::Configuration::Blacklight::Find
       - Discover::Configuration::Blacklight::FindingAids
       - Fulfillment::Endpoint::Illiad
@@ -256,6 +257,7 @@ detectors:
       - Shelf::Service
   TooManyInstanceVariables:
     exclude:
+      - Shelf::Listing
       - Catalog::ConstraintsComponent
       - Catalog::SearchBarComponent
       - Discover::ResultsSkeletonComponent
@@ -264,6 +266,10 @@ detectors:
       - Fulfillment::Request
   TooManyMethods:
     exclude:
+      - Shelf::Entry::Base
+      - Shelf::Entry::IlsHold
+      - Shelf::Entry::IlsLoan
+      - Shelf::Service
       - Fulfillment::Endpoint::Docdel::Params
       - Fulfillment::Endpoint::Illiad::Params
       - Fulfillment::OptionsSet
@@ -273,6 +279,8 @@ detectors:
       - Shelf::Entry::IllTransaction
   TooManyStatements:
     exclude:
+      - Account::RequestsController#create
+      - Account::RequestsController#record
       - initialize
       - Catalog::ConstraintsComponent#constraint_presenters
       - Inventory::BriefSkeletonComponent#resource_link_entries
@@ -389,7 +397,6 @@ detectors:
       - Catalog::FlashMessageComponent#alert_class
       - Catalog::ZeroResultsComponent#ask_url
       - Discover::RecordComponent#create_presenter
-      - Inventory::Full::NavigationComponent#classes
       - ApplicationHelper#render_clarity_script?
       - CleanupGuestUsersJob#perform
       - CleanupSearchesJob#perform

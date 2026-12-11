@@ -1,8 +1,12 @@
 <%# Up to date with Blacklight v9.2.1
-     - removed JS iin head for dark mode support
+     - removed JS in head for dark mode support
      - adds head content for analytics and design system assets
      - adds head content to improve SEO and page appearance in search results
      - adds support for "off canvas" content
+     - replaces the Bootstrap row with the design system's page layout: a hero, or the header, breadcrumb and page
+       intro in a band (https://designsystem.library.upenn.edu/patterns/page-layout/)
+     - moves flash messages above the main container
+     - adds content areas for the search results page (:search_aside, :results_footer)
 %>
 <!DOCTYPE html>
 <%= content_tag :html, class: 'no-js', **html_tag_attributes do %>
@@ -26,6 +30,14 @@
     <%= stylesheet_link_tag "print", media: "print", "data-turbo-track": "reload" %>
 
     <%= javascript_importmap_tags %>
+    <%# Define the components at the top of every page up front, so they render without waiting for the lazy loader %>
+    <% components_url = "https://cdn.jsdelivr.net/npm/@penn-libraries/web@#{Settings.pennlibs_web_version}/dist/components" %>
+    <script type="module">
+      import { defineCustomElement as defineHeader } from "<%= components_url %>/pennlibs-header.js/+esm";
+      import { defineCustomElement as defineExpandText } from "<%= components_url %>/pennlibs-expand-text.js/+esm";
+      defineHeader();
+      defineExpandText();
+    </script>
     <%= javascript_import_module_tag "https://cdn.jsdelivr.net/npm/@penn-libraries/web@#{Settings.pennlibs_web_version}/dist/web/web.esm.js" %>
 
     <%= csrf_meta_tags %>
@@ -37,16 +49,38 @@
   <%= render blacklight_config.skip_link_component.new do %>
     <%= content_for(:skip_links) %>
   <% end %>
-  <%= render blacklight_config.header_component.new(blacklight_config: blacklight_config, user: current_user) %>
+  <%# A landing page provides a :hero, which holds the header. Other pages add crumbs with the breadcrumb helper and
+      can put a heading and lede in the band with :page_intro. %>
+  <% if content_for?(:hero) %>
+    <%= yield :hero %>
+  <% else %>
+    <div class="pl-bg-subtle-fade">
+      <%= render blacklight_config.header_component.new(blacklight_config: blacklight_config, user: current_user, name: session[:full_name]) %>
+      <%= render BreadcrumbsComponent.new do |trail| %>
+        <% page_breadcrumbs.each do |crumb| %>
+          <% trail.with_breadcrumb(href: crumb[:href]) { crumb[:label] } %>
+        <% end %>
+      <% end %>
+      <% if content_for?(:page_intro) %>
+        <div class="fi-page-intro pl-viewport-margins pl-padding-t-xl pl-padding-b-2xl">
+          <%= yield :page_intro %>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+
+  <% if flash.any? %>
+    <div class="pl-viewport-margins">
+      <%= render 'shared/flash_msg' %>
+    </div>
+  <% end %>
 
   <main id="main-container" class="<%= container_classes %>" aria-label="<%= t('blacklight.main.aria.main_container') %>">
     <%= content_for(:container_header) %>
 
-    <%= render 'shared/flash_msg' if flash.any? %>
-
-    <div class="row">
-      <%= content_for?(:content) ? yield(:content) : yield %>
-    </div>
+    <%= content_for?(:content) ? yield(:content) : yield %>
+    <%= content_for(:search_aside) %>
+    <%= content_for(:results_footer) %>
   </main>
 
   <%= render partial: 'shared/footer' %>

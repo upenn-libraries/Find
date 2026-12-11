@@ -1,0 +1,20 @@
+<details class="<%= classes.join(' ') %>" <%= 'open' if open %>
+         id="option_<%= entry.id %>"
+         data-entry-id="<%= entry.id %>"
+         data-search-list-target="entry"
+         data-inventory-list-target="option"
+         data-action="toggle->inventory-list#optionToggled">
+  <summary class="pl-details__summary">
+    <span>
+      <h3 class="pl-font-size-m pl-margin-0"><%= heading %></h3>
+      <span class="pl-line-clamp pl-font-size-s" style="--pl-line-clamp: 1">
+        <span class="fi-inventory__status"><%= entry.human_readable_status %></span>
+        <% if detail_line %> · <%= detail_line %><% end %>
+      </span>
+    </span>
+  </summary>
+  <div class="pl-details__content">
+    <%= render entry_component %>
+    <div class="pl-margin-t-m"><%= render action_component %></div>
+  </div>
+</details>

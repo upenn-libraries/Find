@@ -1,0 +1,10 @@
+en:
+  # The search aside: results from other sources, beside the catalog results (shared/_search_aside)
+  search_aside:
+    heading: 'Beyond the catalog'
+    articles:
+      heading: 'Try Articles+'
+      all_results: 'More results'
+      about_label: 'About Articles+'
+      about: 'Articles+ searches our ebooks, scholarly journals, newspaper articles, conference proceedings, and more, all at once. You can search without logging in; off campus, log in to read full text beyond open access publications.'
+      about_guide: 'Articles+ guide'

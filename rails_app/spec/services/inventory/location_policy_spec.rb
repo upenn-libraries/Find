@@ -75,7 +75,12 @@ describe Inventory::LocationPolicy do
       expect(policy.unavailable_status_key).to eq :appointment
     end
 
-    it 'returns nil for a non-Aeon location' do
+    it 'returns :unrequestable for an Archives location' do
+      policy = described_class.new(create(:location, :archives))
+      expect(policy.unavailable_status_key).to eq :unrequestable
+    end
+
+    it 'returns nil for a standard location' do
       policy = described_class.new(create(:location))
       expect(policy.unavailable_status_key).to be_nil
     end

@@ -2,41 +2,36 @@
 * Find facet customizations
 */
 
-.facet-page-info {
-  padding: var(--pl-space-xs) var(--pl-space-s);
+.fi-facet-nav__page {
   color: var(--pl-color-fg-muted);
 }
 
-.facet-nav-btn {
+.fi-facet-nav__button {
   display: flex;
   align-items: center;
   justify-content: center;
   padding: var(--pl-space-xs);
 }
 
-.facet-nav-icon {
+.fi-facet-nav__icon {
   display: flex;
   width: 1.25rem;
   height: 1.25rem;
 }
 
-.facet-multi-select {
-  margin: var(--pl-space-s) var(--pl-space-m);
-}
-
 .facet-extended-list {
   margin-top: var(--pl-space-m);
-  
-  ul {
-    padding: 0;
-  }
+}
 
-  & li {
-    padding: var(--pl-space-xs) var(--pl-space-m);
-    border-radius: var(--pl-border-radius-subtle);
-  }
+.facet-extended-list ul {
+  padding: 0;
+}
 
-  & li:nth-child(odd) {
-    background: var(--pl-color-bg-subtle);
-  }
+.facet-extended-list li {
+  padding: var(--pl-space-xs) var(--pl-space-m);
+  border-radius: var(--pl-border-radius-subtle);
+}
+
+.facet-extended-list li:nth-child(odd) {
+  background: var(--pl-color-bg-subtle);
 }

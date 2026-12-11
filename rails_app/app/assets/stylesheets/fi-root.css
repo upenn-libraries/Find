@@ -4,31 +4,18 @@
 */
 
 :root {
-  /* Penn institution colors (reference values) */
-  --fi-penn-blue: #011F5B;
-  --fi-penn-red: #990000;
+  --pl-viewport-margins-max-width: 1568px;
 
-  /* Application color palette */
-  --fi-blue-medium: #0E5696;
-  --fi-blue-light: #D4E4F2;
-  --fi-gray-dark: #2D3545;
-  --fi-gray-medium: #595F6A;
-  --fi-gray-light: #F5F5F6;
-  --fi-green-medium: #267434;
-  --fi-green-light: #F1F7E1;
-  --fi-purple-medium: #80317F;
-  --fi-purple-light: #F2DFED;
-  --fi-orange-medium: #BD4718;
-  --fi-orange-light: #FEEDDD;
+  /* The design system's light gray as of 1.9.0. Remove once Find loads a 1.9.0 release. */
+  --pl-color-gray-light: #F4F4F7;
 }
 
-.fi-link--subtle {
-  color: var(--pl-color-fg-default);
-  text-decoration-style: dotted;
-  font-weight: 400;
+/* A long crumb, such as a record's title, stays on one line */
+.pl-breadcrumb .pl-line-clamp {
+  --pl-line-clamp: 1;
+}
 
-  &:hover {
-    text-decoration-style: solid;
-    text-decoration-thickness: 2px;
-  }
+/* Leave space above the target of an in-page anchor */
+:target {
+  scroll-margin-top: var(--pl-space-2xl);
 }

@@ -8,19 +8,28 @@ module Catalog
       component.new(blacklight_config: blacklight_config)
     }
 
-    attr_reader :blacklight_config, :user
+    attr_reader :blacklight_config, :user, :name, :theme
 
     # @param blacklight_config [Blacklight::Configuration]
     # @param user [User]
-    def initialize(blacklight_config:, user:)
+    # @param name [String, nil] the person's name, remembered in the session at login
+    # @param theme [Symbol] :light, or :dark when the header sits on a hero's picture
+    def initialize(blacklight_config:, user:, name: nil, theme: :light)
       @blacklight_config = blacklight_config
       @user = user
+      @name = name
+      @theme = theme
     end
 
     # Hack from Blacklight::HeaderComponent so that the default lambdas are triggered
     # so that we don't have to do c.with_search_bar() in the call.
     def before_render
       with_search_bar unless search_bar
+    end
+
+    # @return [String] the menu's log out description, naming the user when we know their name
+    def log_out_description
+      name.present? ? t('menu.log_out_description_named', name: name) : t('menu.log_out_description')
     end
 
     # Memoize alerts to prevent doubling database queries

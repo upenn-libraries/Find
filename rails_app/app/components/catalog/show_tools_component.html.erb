@@ -1,19 +1,24 @@
-<%# Custom layout for Show Tools with drop-down tools menu. Wholly different from BL template. %>
-<div class="btn-toolbar" role="toolbar">
-  <div class="btn-group me-2">
-    <%= render bookmark_action.component.new(document: @document, action: bookmark_action) %>
-  </div>
-  <div class="btn-group" role="group">
-    <button id="document-tools-dropdown" type="button" class="btn btn-light dropdown-toggle" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-      <%= t('blacklight.tools.title') %>
+<%# Replaces template from Blacklight v9.2.1 to render the tools as a row of design system buttons or, for narrow
+    screens, as a dropdown menu. The record renders both and fi-document.css shows one at a time. %>
+<% if menu? %>
+  <div class="fi-record__tools--menu dropdown">
+    <button type="button" class="pl-button fi-button--icon" data-bs-toggle="dropdown" aria-expanded="false"
+            aria-label="<%= t('blacklight.tools.title') %>">
+      <%= helpers.untitled_icon(:dots_vertical) %>
     </button>
-    <div class="dropdown-menu" aria-labelledby="document-tools-dropdown">
-      <% other_actions.each do |action| %>
-        <%= render Blacklight::Document::ActionComponent.new(document: @document,
-                                                             action: action,
-                                                             url_opts: Blacklight::Parameters.sanitize(params.to_unsafe_h),
-                                                             link_classes: 'dropdown-item') %>
+    <ul class="dropdown-menu dropdown-menu-end">
+      <% if (bookmark_item = bookmark) %>
+        <li><%= bookmark_item %></li>
       <% end %>
-    </div>
+      <% tools.each do |action| %>
+        <li><%= render tool(action, link_classes: 'dropdown-item', id: "#{action.name}MenuLink") %></li>
+      <% end %>
+    </ul>
   </div>
-</div>
+<% else %>
+  <div class="fi-record__tools fi-record__tools--row pl-flex pl-gap-s" role="toolbar" aria-label="<%= t('blacklight.tools.title') %>">
+    <% tools.each do |action| %>
+      <%= render tool(action, link_classes: 'pl-button') %>
+    <% end %>
+  </div>
+<% end %>

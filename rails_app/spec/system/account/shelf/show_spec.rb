@@ -5,13 +5,14 @@ require 'system_helper'
 describe 'Account Shelf show page' do
   let(:user) { create(:user) }
   let(:shelf) { instance_double(Shelf::Service) }
+  let(:javascript) { false }
 
   before do
     login_as user
     # Stub creation of shelf instance, transaction find
     allow(Shelf::Service).to receive(:new).with(user.uid).and_return(shelf)
     allow(shelf).to receive(:find).with(entry.system.to_s, entry.type.to_s, entry.id.to_s).and_return(entry)
-    page.driver.browser.disable_javascript
+    page.driver.browser.disable_javascript unless javascript
     visit request_path(entry.system, entry.type, entry.id)
   end
 
@@ -20,7 +21,7 @@ describe 'Account Shelf show page' do
 
     it 'displays all expected information' do
       expect(page).to have_text "#{entry.title} #{entry.author}"
-      expect(page).to have_text entry.status
+      expect(page).to have_text I18n.t('account.shelf.steps.received')
     end
 
     it 'does not display buttons' do
@@ -36,9 +37,16 @@ describe 'Account Shelf show page' do
   context 'when displaying ils hold' do
     let(:entry) { create(:ils_hold) }
 
+    # The pickup library's hours and directions load lazily, so stub the lookup before the page is visited.
+    prepend_before do
+      stub_library_info_api_request_success(library_code: entry.pickup_library_code,
+                                            response_body: build(:library_info_api_request_response))
+    end
+
     it 'displays all expected information' do
       expect(page).to have_text "#{entry.title} #{entry.author}"
-      expect(page).to have_text entry.status
+      # The step indicator sets its labels in capitals
+      expect(page).to have_text(/#{I18n.t('account.shelf.steps.in_progress')}/i)
     end
 
     context 'when not a resource sharing hold' do
@@ -57,12 +65,21 @@ describe 'Account Shelf show page' do
         expect(page).to have_link I18n.t('account.shelf.bib_record_link')
       end
 
-      it 'redirects to shelf index after canceling hold' do
-        click_button I18n.t('account.shelf.cancel.button')
-        within('.alert') do
-          expect(page).to have_text I18n.t('account.shelf.cancel.success')
+      # The confirmation is a modal, which needs JavaScript
+      context 'when cancelling' do
+        let(:javascript) { true }
+
+        before do
+          click_button I18n.t('account.shelf.cancel.button')
+          within('.modal', text: I18n.t('account.shelf.cancel.confirm.title')) do
+            click_button I18n.t('account.shelf.cancel.confirm.submit')
+          end
         end
-        expect(page).to have_current_path(requests_path)
+
+        it 'redirects to shelf index after confirming cancellation' do
+          expect(page).to have_text I18n.t('account.shelf.cancel.success')
+          expect(page).to have_current_path(requests_path)
+        end
       end
     end
 

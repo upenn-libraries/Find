@@ -6,13 +6,13 @@ export default class extends Controller {
     // previously invalid but are now valid.
     check(input) {
         const formGroup = input.parentElement;
-        const errorMessage = formGroup.querySelector('.error-message');
+        const errorMessage = formGroup.querySelector('.fi-error-message');
 
         if (input.validity.valid) {
-            formGroup.classList.remove('form-group--error');
+            formGroup.classList.remove('fi-form-group--error');
             errorMessage?.classList.add('d-none');
         } else {
-            formGroup.classList.add('form-group--error');
+            formGroup.classList.add('fi-form-group--error');
             errorMessage?.classList.remove('d-none');
         }
     }

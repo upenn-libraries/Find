@@ -1,20 +1,11 @@
-<% if @listing.count.zero? %>
-  <p class="pl-callout pl-line-length"><%= t('account.shelf.no_items') %></p>
+<% if @listing.empty_shelf? %>
+  <p class="pl-callout pl-line-length"><%= t('account.shelf.no_items_html', url: search_catalog_path(q: '', search_field: 'all_fields')) %></p>
+<% elsif @listing.count.zero? %>
+  <p class="pl-callout pl-line-length"><%= t('account.shelf.none_of_kind', kind: selected_kinds) %></p>
 <% else %>
-<div class="table-responsive">
-  <table class="table table-bordered">
-    <thead>
-      <tr>
-        <th scope="col"><%= t('account.shelf.table.th.index') %></th>
-        <th scope="col"><%= t('account.shelf.table.th.title') %></th>
-        <th scope="col" nowrap="nowrap"><%= t('account.shelf.table.th.status') %></th>
-      </tr>
-    </thead>
-    <tbody>
-      <% @listing.each_with_index do |entry, index| %>
-        <%= render Account::ShelfListingEntryComponent.new(entry, index + 1) %>
-      <% end %>
-    </tbody>
-  </table>
-</div>
+  <div class="pl-reset pl-flex pl-flex-col pl-gap-xl">
+    <% @listing.each_with_index do |entry, index| %>
+      <%= render Account::ShelfListingEntryComponent.new(entry, index + 1) %>
+    <% end %>
+  </div>
 <% end %>

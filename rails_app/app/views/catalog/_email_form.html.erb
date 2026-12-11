@@ -1,0 +1,34 @@
+<%# Copied template from Blacklight v9.2.1 to stack the fields under their labels, add a cancel button and use
+    design system buttons %>
+<%= form_tag url_for(controller: controller_name, action: "email"),
+             data: { blacklight_modal: 'trigger' },
+             id: 'email_form',
+             class: "modal_form",
+             method: :post do %>
+
+  <div class="modal-body">
+    <%= render '/shared/flash_msg' %>
+    <div>
+      <label class="form-label" for="to"><%= t('blacklight.email.form.to') %></label>
+      <%= email_field_tag :to, params[:to], class: 'form-control', required: true %>
+    </div>
+    <div class="pl-margin-t-m">
+      <label class="form-label" for="message"><%= t('blacklight.email.form.message') %></label>
+      <%= text_area_tag :message, params[:message], class: 'form-control', rows: 3 %>
+    </div>
+
+    <% @documents&.each do |doc| %>
+      <%= hidden_field_tag "id[]", doc.id %>
+    <% end %>
+    <%- if params[:sort] -%>
+      <%= hidden_field_tag "sort", params[:sort] %>
+    <%- end -%>
+    <%- if params[:per_page] -%>
+      <%= hidden_field_tag "per_page", params[:per_page] %>
+    <%- end -%>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="pl-button" data-bl-dismiss="modal"><%= t('blacklight.email.form.cancel') %></button>
+    <button type="submit" class="pl-button pl-button--accent"><%= t('blacklight.email.form.submit') %></button>
+  </div>
+<% end %>

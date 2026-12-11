@@ -157,6 +157,25 @@ describe Inventory::List do
     end
   end
 
+  describe '.resource_link_data' do
+    let(:mms_id) { '9979338417503681' }
+    let(:links) { [{ link_text: 'First', link_url: 'https://example.com/1' }, { link_text: 'Second', link_url: 'https://example.com/2' }] }
+
+    it 'returns an empty array when the document has no links' do
+      expect(described_class.resource_link_data(document)).to eq []
+    end
+
+    it 'parses a single value containing a JSON array' do
+      document = SolrDocument.new({ id: mms_id, full_text_links_ss: [links.to_json] })
+      expect(described_class.resource_link_data(document)).to eq links
+    end
+
+    it 'parses multiple values each containing a JSON object' do
+      document = SolrDocument.new({ id: mms_id, full_text_links_ss: links.map(&:to_json) })
+      expect(described_class.resource_link_data(document)).to eq links
+    end
+  end
+
   describe '.create_entry' do
     let(:inventory_class) do
       described_class.send(:create_entry, '9999999999', **data)

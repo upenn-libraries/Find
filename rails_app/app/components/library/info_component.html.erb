@@ -1,21 +1,21 @@
 <turbo-frame id="library_info_<%= code %>"
              target="_top">
   <% if info.present? %>
-    <ul>
+    <ul class="fi-location-details__list">
       <% if hours_content.present? %>
-        <li class="library-hours">
-          <i class="bi bi-clock-fill"></i>
+        <li class="fi-location-details__item fi-library-hours">
+          <%= helpers.untitled_icon(:clock, css_class: 'fi-icon--location') %>
           <div>
             <% hours_content.each do |line| %>
-              <%= content_tag(:p, line) %>
+              <%= content_tag(:p, line, class: 'fi-location-details__line') %>
             <% end %>
           </div>
         </li>
       <% end %>
 
       <% if address_display.present? %>
-        <li class="library-address">
-          <i class="bi bi-geo-alt-fill"></i>
+        <li class="fi-location-details__item library-address">
+          <%= helpers.untitled_icon(:marker_pin, css_class: 'fi-icon--location') %>
           <div>
             <% if maps_url %>
               <%= link_to safe_join(address_display), maps_url, class: 'maps-link', target: :blank %>
@@ -27,8 +27,8 @@
       <% end %>
 
       <% if phone %>
-        <li class="library-phone">
-          <i class="bi bi-telephone-fill"></i>
+        <li class="fi-location-details__item library-phone">
+          <%= helpers.untitled_icon(:phone, css_class: 'fi-icon--location') %>
           <div>
             <%= link_to phone, "tel:#{phone}" %>
           </div>
@@ -36,8 +36,8 @@
       <% end %>
 
       <% if email %>
-        <li class="library-email">
-          <i class="bi bi-envelope-fill"></i>
+        <li class="fi-location-details__item library-email">
+          <%= helpers.untitled_icon(:mail, css_class: 'fi-icon--location') %>
           <div>
             <%= email %>
           </div>
@@ -45,8 +45,8 @@
       <% end %>
 
       <% if floor_plan_link %>
-        <li class="library-floor-plans">
-          <i class="bi bi-stack"></i>
+        <li class="fi-location-details__item library-floor-plans">
+          <%= helpers.untitled_icon(:layers, css_class: 'fi-icon--location') %>
           <div>
             <%= link_to t('library.info.floor_plans'), floor_plan_link %>
           </div>
@@ -54,7 +54,7 @@
       <% end %>
 
       <% if library_url %>
-        <li class="library-url">
+        <li class="fi-location-details__item fi-library-url">
           <div>
             <%= link_to t('library.info.about'), library_url %>
           </div>
@@ -62,6 +62,6 @@
       <% end %>
     </ul>
   <% else %>
-    <p><%= t('library.info.no_info') %></p>
+    <p class="fi-location-details__line"><%= t('library.info.no_info') %></p>
   <% end %>
 </turbo-frame>

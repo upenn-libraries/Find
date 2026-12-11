@@ -1,0 +1,66 @@
+/*
+* Find advanced search styles
+*/
+
+/* The form with the search tips beside it */
+.fi-advanced {
+  display: grid;
+  gap: var(--pl-space-xl);
+
+  @media (min-width: 768px) {
+    grid-template-columns: 2fr 1fr;
+  }
+}
+
+/* A label and its control. Rows without a label (the filters, the buttons) put their control in the second column
+   so it lines up with the fields above. */
+.fi-advanced__row {
+  --fi-advanced-label: 12rem;
+  display: grid;
+  gap: var(--pl-space-2xs) var(--pl-space-m);
+
+  @media (min-width: 576px) {
+    grid-template-columns: var(--fi-advanced-label) 1fr;
+  }
+}
+
+/* A fieldset's legend can't be a grid item, so on wide screens it floats into the label column instead */
+.fi-advanced__row--fieldset {
+  display: block;
+}
+
+@media (min-width: 576px) {
+  .fi-advanced__control {
+    grid-column: 2;
+  }
+
+  .fi-advanced__row--fieldset > .fi-advanced__label {
+    float: left;
+    width: var(--fi-advanced-label);
+  }
+
+  .fi-advanced__row--fieldset > .fi-advanced__control {
+    clear: none;
+    margin-left: calc(var(--fi-advanced-label) + var(--pl-space-m));
+  }
+}
+
+/* The start and end of a range, side by side */
+.fi-advanced__range {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--pl-space-m);
+}
+
+/* The "all / any" select, inline in its heading at body size */
+.fi-advanced__operator {
+  display: inline-block;
+  width: auto;
+  margin-inline: 0.125em;
+  font-family: var(--pl-font-family);
+  font-size: var(--pl-font-size-m);
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--pl-color-fg-default);
+  vertical-align: middle;
+}

@@ -7,7 +7,7 @@ FactoryBot.define do
     add_attribute(:ProcessType) { 'Borrowing' }
     add_attribute(:RequestType) { Shelf::Entry::IllTransaction::Type::ARTICLE }
     add_attribute(:TransactionStatus) { 'Jim MW Processing' }
-    add_attribute(:TransactionDate) { '2024-03-24T10:06:14.653' }
+    add_attribute(:TransactionDate) { 2.days.ago.strftime('%Y-%m-%dT%H:%M:%S.%2N') }
 
     skip_create
     initialize_with { Illiad::Request.new(**attributes) }

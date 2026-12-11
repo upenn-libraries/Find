@@ -1,7 +1,7 @@
 <%# Override of Blacklight 9.2.1 to add per_page dropdown after pagination %>
 
 <% if show_pagination? and @response.total_pages > 1 %>
-  <div class="d-flex flex-wrap align-items-center gap-3 pl-margin-t-2xl">
+  <div class="pl-flex flex-wrap align-items-center pl-gap-m pl-margin-t-2xl pl-margin-b-2xl">
     <%= render Blacklight::Response::PaginationComponent.new(response: @response, classes: 'paginate-section') %>
     <%= render Blacklight::Search::PerPageComponent.new(blacklight_config: blacklight_config, response: @response, search_state: search_state) %>
   </div>

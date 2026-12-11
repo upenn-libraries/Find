@@ -30,10 +30,6 @@ export default class extends Controller {
       } else {
         node.setAttribute('hidden', true)
       }
-
-      if (node.matches('[aria-selected=true]')) {
-        node.removeAttribute('hidden')
-      }
     })
 
     if (results === 0) {

@@ -15,22 +15,45 @@ module Shelf
       @filters = filters
       @sort = sort
       @order = order
-      @entries = filter_and_sort(entries)
+      @all_entries = remove_duplicate_entries(entries)
+      @entries = filter_and_sort(@all_entries)
     end
 
     def each(&)
       entries.each(&)
     end
 
-    # Returns true if loans are present.
+    # How many entries of each kind there are before filtering, so a filter can show what it would leave.
+    #
+    # @return [Hash{Symbol => Integer}] keyed by filter, e.g. { loans: 2, holds: 3, scans: 1 }
+    def counts
+      @counts ||= Shelf::Service::FILTERS.index_with(0).merge(@all_entries.map(&:filter).tally)
+    end
+
+    # The kinds the listing has been narrowed to. Empty when every kind is shown, since that is the same as no filter.
+    #
+    # @return [Array<Symbol>]
+    def selected_filters
+      filters.to_set == Shelf::Service::FILTERS.to_set ? [] : filters
+    end
+
+    # Nothing on the shelf at all, before any filter.
+    #
+    # @return [Boolean]
+    def empty_shelf?
+      counts.values.sum.zero?
+    end
+
+    # Any loans on the shelf, before filtering.
+    #
+    # @return [Boolean]
     def loans?
-      entries.any?(&:ils_loan?)
+      counts[:loans].positive?
     end
 
     private
 
     def filter_and_sort(entries)
-      entries = remove_duplicate_entries(entries)
       entries = filter(entries)
       entries.sort_by! { |e| sorting_value(e) }
       entries.reverse! if descending_order? # Flip order if descending order requested
@@ -54,14 +77,9 @@ module Shelf
       end
     end
 
-    # valid filters :loans, :requests, :scans
+    # valid filters :loans, :holds, :scans
     def filter(entries)
-      entries.select do |entry|
-        next true if filters.include?(:scans) && entry.ill_transaction? && entry.scan?
-        next true if filters.include?(:loans) && entry.ils_loan?
-        next true if filters.include?(:requests) && entry.ils_hold?
-        next true if filters.include?(:requests) && entry.ill_transaction? && entry.loan?
-      end
+      entries.select { |entry| entry.filter.in?(filters) }
     end
 
     # When sorting by due date, some List Entry types don't have a due date, so we need to ensure they sort to the

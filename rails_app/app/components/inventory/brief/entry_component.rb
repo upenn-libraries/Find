@@ -18,51 +18,67 @@ module Inventory
         entry.status == Inventory::Constants::AVAILABLE
       end
 
-      # @return [String]
-      def header_content
-        return unless physical?
-
-        join_fields entry.human_readable_status
+      # Fields of the one-line summary, in display order. Blank values are dropped.
+      # @return [Array<Hash>] each with :key (used as a CSS modifier) and :value
+      def summary_fields
+        fields_for_entry.reject { |field| field[:value].blank? }
       end
 
-      # @return [String]
-      def main_content
-        join_fields entry.description
-      end
-
-      # @return [String, nil]
-      def public_note_content
-        entry.public_note if entry.electronic?
-      end
-
-      # @return [String]
-      def footer_content
-        fields = [entry.human_readable_location]
-        fields << entry.coverage_statement if entry.electronic?
-        join_fields(*fields)
+      # Public note of an electronic entry, shown in a tooltip.
+      # @return [String, nil] sanitized HTML
+      def note_content
+        entry.public_note.presence
       end
 
       # Classes to use in rendering the inventory entry element
-      # @return [Array<String (frozen)>]
+      # @return [Array<String>]
       def classes
-        classes = ['holding__item']
-        classes << if available? || !physical?
-                     'holding__item--available'
-                   elsif entry.status == Inventory::Constants::UNAVAILABLE
-                     'holding__item--unavailable'
-                   elsif entry.status == Inventory::Constants::CHECK_HOLDINGS
-                     'holding__item--check-holdings'
-                   else
-                     'holding__item--other'
-                   end
+        ['fi-option', ('fi-option--available' if available? || !physical?)].compact
       end
 
       private
 
-      # @param fields [Array]
-      # @return [String]
-      def join_fields(*fields)
-        fields.compact_blank.join(' - ')
+      # @return [Array<Hash>]
+      def fields_for_entry
+        return physical_fields if entry.physical?
+        return resource_link_fields if entry.resource_link?
+
+        electronic_fields
+      end
+
+      # @return [Array<Hash>]
+      def physical_fields
+        [
+          { key: :status,      value: entry.human_readable_status },
+          { key: :location,    value: physical_location_value },
+          { key: :call_number, value: entry.description }
+        ]
+      end
+
+      # @return [Array<Hash>]
+      def resource_link_fields
+        [
+          { key: :status,      value: entry.human_readable_status },
+          { key: :description, value: entry.description }
+        ]
+      end
+
+      # @return [Array<Hash>]
+      def electronic_fields
+        [
+          { key: :status,     value: entry.human_readable_status },
+          { key: :coverage,   value: entry.coverage_statement },
+          { key: :collection, value: entry.description }
+        ]
+      end
+
+      # Location name, with offsite storage (LIBRA) spelled out.
+      # @return [String, nil]
+      def physical_location_value
+        location = entry.human_readable_location
+        return location unless location.present? && entry.location.policy.libra?
+
+        I18n.t('inventory.location_modifiers.offsite', location: location)
       end
     end
   end

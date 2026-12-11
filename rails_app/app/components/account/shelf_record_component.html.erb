@@ -1,0 +1,8 @@
+<%= helpers.turbo_frame_tag frame_id do %>
+  <% if entries.any? %>
+    <p class="pl-callout pl-margin-b-m">
+      <%= message %>
+      <%= link_to t('account.shelf.record.link'), link_path, data: { turbo_frame: '_top' } %>
+    </p>
+  <% end %>
+<% end %>

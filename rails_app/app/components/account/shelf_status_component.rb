@@ -3,26 +3,24 @@
 module Account
   # Component that renders the status for a Shelf::Entry.
   class ShelfStatusComponent < ViewComponent::Base
-    attr_reader :entry
+    attr_reader :entry, :variant
 
     # @param entry [Shelf::Entry]
-    def initialize(entry)
+    # @param variant [Symbol] :sentence for the status in words, :brief for a few words
+    def initialize(entry, variant: :sentence)
       @entry = entry
+      @variant = variant
     end
 
-    # Style classes to add based on the status being displayed
-    def classes
-      if entry.ils_hold? && entry.on_hold_shelf?
-        %w[badge text-bg-success]
-      elsif entry.ils_loan? && (Time.current > entry.due_date)
-        %w[badge text-bg-danger]
-      elsif entry.ils_loan? && (Time.current >= entry.due_date.ago(5.days))
-        %w[badge text-bg-info]
-      end
-    end
-
+    # Entries on the path say what is happening at their step, in green when it is Ready; the rest show their status.
     def call
-      tag.span(entry.status, class: classes)
+      step = entry.step
+      return tag.span(entry.status) unless step
+
+      sentence = render(Account::ShelfStepsComponent.new(entry, variant: variant))
+      return tag.span(sentence, class: 'fi-status--ready') if step == Shelf::Step::READY
+
+      sentence
     end
   end
 end

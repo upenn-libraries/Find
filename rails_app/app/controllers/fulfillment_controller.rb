@@ -2,6 +2,8 @@
 
 # Fulfillment controller used to power turboframes that generate the inline requesting form.
 class FulfillmentController < ApplicationController
+  rescue_from Inventory::Item::Finders::NoHoldingError, with: :no_holding
+
   # Returns form with item select dropdown and sets up turbo frame for displaying options.
   # GET /fulfillment/form?mms_id=XXXX&holding_id=XXXX
   def form
@@ -28,6 +30,15 @@ class FulfillmentController < ApplicationController
                                 alma_user: current_user&.uid)
     options_set = Fulfillment::Service.options(item: item, user: current_user)
 
-    render(Fulfillment::OptionsComponent.new(options_set: options_set), layout: false)
+    render(Fulfillment::OptionsComponent.new(options_set: options_set, single_item: false), layout: false)
+  end
+
+  private
+
+  # Render a message in place of the form when Alma has no items or holdings for the record.
+  # @param exception [Inventory::Item::Finders::NoHoldingError]
+  def no_holding(exception)
+    Honeybadger.notify(exception)
+    render(Fulfillment::NoHoldingComponent.new, layout: false)
   end
 end

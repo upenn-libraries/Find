@@ -1,57 +1,60 @@
 <%# This template was adapted from blacklight-marc %>
 <%# https://github.com/projectblacklight/blacklight-marc/blob/7c27d41abc2fb88c5104bfbaac15622aec1c23b3/app/views/catalog/_marc_view.html.erb %>
-<%= page_title t('staff_view.title'), document_title: document_presenter(@document).html_title %>
+<% presenter = document_presenter(@document) %>
+<%= page_title t('staff_view.title'), document_title: presenter.html_title %>
 
-<div class="pb-2 d-flex justify-content-between align-items-center">
-  <%= link_to sanitize(t('staff_view.back')), solr_document_path(@document) %>
+<% breadcrumb tag.span(presenter.heading, class: 'pl-line-clamp'), href: solr_document_path(@document) %>
+<% breadcrumb t('staff_view.title') %>
 
-  <% if user_signed_in? %>
-    <button
-      type="button"
-      class="btn btn-outline-danger"
-      data-bs-toggle="modal"
-      data-bs-target="#catalogingErrorModal">
-      <%= t("cataloging_errors.form.title") %>
-    </button>
-  <% end %>
-</div>
-
-<h3><%= t('staff_view.title') %></h3>
-
-<% if @document.last_indexed.present? %>
-<p>Last indexed on <%= @document.last_indexed %></p>
+<% content_for(:page_intro) do %>
+  <div class="fi-toolbar fi-toolbar--bottom">
+    <div>
+      <h1><%= t('staff_view.title') %></h1>
+      <p class="pl-line-length pl-font-size-l pl-margin-b-0"><%= presenter.heading %></p>
+    </div>
+    <% if user_signed_in? %>
+      <button type="button" class="pl-button pl-button--attention" data-bs-toggle="modal" data-bs-target="#catalogingErrorModal">
+        <%= t('cataloging_errors.form.title') %>
+      </button>
+    <% end %>
+  </div>
 <% end %>
 
-<div id="marc_view" class="marc_view">
-  <div class="field"><%= t('staff_view.leader', leader: @document.marc_record.leader) %></div>
+<p class="pl-margin-b-xl"><%= link_to t('staff_view.back'), solr_document_path(@document), class: 'pl-button' %></p>
+
+<% if (indexed = @document.last_indexed.presence && Time.zone.parse(@document.last_indexed)) %>
+  <p class="fi-marc__note"><%= t('staff_view.last_indexed', date: indexed.strftime('%B %-d, %Y at %-l:%M %P %Z')) %></p>
+<% end %>
+
+<dl id="marc_view" class="fi-marc">
+  <div class="fi-marc__field">
+    <dt class="fi-marc__tag-ind">
+      <%= link_to t('staff_view.leader'), t('urls.marc.leader'), class: 'fi-marc__tag',
+                  target: '_blank', rel: 'noopener', title: t('marc.leader_name') %>
+    </dt>
+    <dd><%= @document.marc_record.leader %></dd>
+  </div>
   <%- @document.marc_record.each do |field| -%>
-    <div class="field">
+    <div class="fi-marc__field">
       <%- if field.is_a?(MARC::ControlField) -%>
-        <div class="tag_ind">
-          <span class="tag"><%= field.tag %></span>
-        </div>
-        <span class="control_field_values">
-        <%= h(field.value) %>
-      </span>
+        <dt class="fi-marc__tag-ind">
+          <%= marc_tag(field.tag) %>
+        </dt>
+        <dd><%= field.value %></dd>
       <%- else -%>
-        <div class="tag_ind">
-          <span class="tag"><%= field.tag %></span>
-          <div class="ind1">
-            <%= field.try(:indicator1).present? ? field.indicator1 : "&nbsp;".html_safe -%>
-          </div>
-          <div class="ind2">
-            <%= field.try(:indicator2).present? ? field.indicator2 : "&nbsp;".html_safe -%>
-          </div>
-        </div>
-        <div class="subfields">
+        <dt class="fi-marc__tag-ind">
+          <%= marc_tag(field.tag) %>
+          <span class="fi-marc__ind"><%= field.try(:indicator1).present? ? field.indicator1 : "&nbsp;".html_safe -%></span>
+          <span class="fi-marc__ind"><%= field.try(:indicator2).present? ? field.indicator2 : "&nbsp;".html_safe -%></span>
+        </dt>
+        <dd class="fi-marc__subfields">
           <%- field.each do |sub| -%>
-            <span class="sub_code"><%= sub.code %>|</span> <%= sub.value %>
+            <span class="fi-marc__code"><%= sub.code %>|</span> <%= sub.value %>
           <%- end -%>
-        </div>
+        </dd>
       <%- end -%>
     </div>
   <%- end -%>
-</div>
+</dl>
 
-<%= render "cataloging_errors/modal",
-  mms_id: @document.id %>
+<%= render "cataloging_errors/modal", mms_id: @document.id, title: presenter.heading %>

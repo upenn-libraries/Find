@@ -5,19 +5,25 @@ en:
       next: 'Next'
   blacklight:
     application_name: 'Find · Penn Libraries'
-    back_to_search: 'Back to Results'
+    back_to_search: 'Back to results'
+    email:
+      form:
+        title: 'Email this record'
+        to: 'To'
+        message: 'Message'
+        cancel: 'Cancel'
+        submit: 'Send'
     bookmarks:
       no_bookmarks_html: 'You haven''t bookmarked anything yet. <a href="%{url}">Search the catalog</a> and select the bookmark icon on any result to save it here.'
     search:
+      start_over: 'Start over'
+      bookmarks:
+        present: 'Bookmarked'
+      # Nothing matched: a landing page (Catalog::ZeroResultsComponent). The band says what to do with the search; the
+      # home page's More places to search follows.
       zero_results:
-        title: "Your search found no results in the <strong>Catalog</strong>"
-        suggestions:
-          check_your_spelling: 'Please double check your spelling.'
-          try_general_keywords: 'Try more general keywords.'
-          try_different_keywords: 'Try different keywords that mean the same thing.'
-          try_advanced_html: 'Try <a href="/catalog/advanced">advanced search</a> to construct a targeted query.'
-          get_help_html: '<a href="%{url}">Get help from a librarian</a> to find what you are looking for.'
-          external_request_html: 'Borrow from partner libraries with <a href="%{ezborrow_url}">EZBorrow</a>, <a href="%{borrowdirect_url}">BorrowDirect</a>, and our <a href="%{ill_url}">request an item</a> form.'
+        title: 'No catalog results match your search'
+        lede: 'Check your spelling, try other or more general words, or try more places to search.'
       pagination_info:
         single_item_found: '1 %{entry_name} found'
         pages:
@@ -39,19 +45,26 @@ en:
           label: 'Sort by %{sort}'
           index: 'A-Z'
           count: 'Frequency'
-        group:
-          none: 'Your search found no results to limit in the Catalog. Change or start your search over for filters.'
+      # The sort button's text in full at every width: Blacklight's own hides "by <sort>" on small screens
+      sort:
+        label_html: 'Sort by %{field}'
       filters:
         title: 'Searching for'
         all: 'All'
+        # The label over a keyword search's pill: Blacklight gives the default search field none
+        keyword: 'Keyword'
       show:
+        label: '%{label}'
         title: "%{document_title} · %{application_name}"
       page_title:
         title: "%{constraints} · %{application_name}"
     tools:
-      staff_view: 'Staff View'
-      login_for_email: 'Log in to email'
+      ris: 'RIS'
+      staff_view: 'MARC'
+      login_for_email: 'Email'
     advanced_search:
       page_title: "Advanced search · %{application_name}"
       form:
         limit_criteria_heading_html: 'Limit your search'
+        search_context: 'Your current filters'
+        search_context_hint: "They'll stay on for this search. Remove any you don't want."

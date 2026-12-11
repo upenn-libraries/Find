@@ -30,14 +30,17 @@ describe 'Catalog Show Page' do
     before { visit solr_document_path(mms_id) }
 
     context 'when a user is signed in' do
+      let(:user) { create(:user) }
+
       before do
-        login_as create(:user)
+        # The record page loads the user's shelf entries for the record
+        allow(Shelf::Service).to receive(:new).with(user.uid).and_return(instance_double(Shelf::Service, find_all: []))
+        login_as user
         visit solr_document_path(mms_id)
       end
 
       it 'properly sends an email' do
         expect {
-          click_on I18n.t('blacklight.tools.title')
           click_on I18n.t('blacklight.tools.email')
           fill_in :to, with: 'patron@upenn.edu'
           click_on I18n.t('blacklight.email.form.submit')
@@ -46,13 +49,17 @@ describe 'Catalog Show Page' do
     end
   end
 
-  context 'when viewing inventory navigation pane' do
+  context 'when viewing inventory options' do
     include_context 'with print monograph record with 2 physical entries'
 
-    before { visit(solr_document_path(print_monograph_bib)) }
+    before do
+      # The status of an unavailable holding is refined by its first item
+      allow(Alma::BibItem).to receive(:find).and_return(instance_double(Alma::BibItemSet, items: []))
+      visit(solr_document_path(print_monograph_bib))
+    end
 
     it 'applies the correct class when holding is available' do
-      expect(page).to have_button(class: 'inventory-item__availability--easy')
+      expect(page).to have_css('details.fi-inventory__availability--easy')
     end
 
     context 'when holdings have an availability status other than "available"' do
@@ -68,15 +75,11 @@ describe 'Catalog Show Page' do
       end
 
       it 'applies the correct class when availability status is "unavailable"' do
-        within('#inventory-pills-tab') do
-          expect(page).to have_button(class: 'inventory-item__availability--difficult')
-        end
+        expect(page).to have_css('details.fi-inventory__availability--difficult')
       end
 
       it 'applies the correct class when availability status is "check holdings"' do
-        within('#inventory-pills-tab') do
-          expect(page).to have_button(class: 'inventory-item__availability')
-        end
+        expect(page).to have_css('details.fi-inventory__availability')
       end
     end
   end
@@ -178,7 +181,7 @@ describe 'Catalog Show Page' do
     end
 
     it 'displays link to hathi' do
-      expect(page).to have_selector('.inventory-item--hathitrust')
+      expect(page).to have_link I18n.t('inventory.hathi.main')
     end
   end
 end

@@ -19,6 +19,12 @@ describe Inventory::Holding do
     end
   end
 
+  describe '#statements' do
+    it 'returns holdings statements from the parsed MARC' do
+      expect(holding.statements).to eq [{ kind: :volumes, text: '1965-1971', note: nil }]
+    end
+  end
+
   describe '#marc' do
     it 'returns a MARC::Record object' do
       expect(holding.marc).to be_a MARC::Record

@@ -1,52 +1,61 @@
-<div class="document-inventory">
-  <details class="location-details">
-    <summary>
-      <span class="inventory-item__container">
-        <span class="inventory-item__header"><%= entry.human_readable_location %></span>
-        <span class="inventory-item__main"><%= entry.description %></span>
-        <span class="inventory-item__sub-main"><%= entry.coverage_statement %></span>
-      </span>
-    </summary>
-    <div class="location-details__content">
-      <turbo-frame id="library_info_<%= entry.location.library_code %>"
-                   src="<%= library_info_path(
-                              library_code: entry.location.library_code,
-                              location_code: entry.location.code,
-                              call_number: entry.description
-                            ) %>"
-                   loading="lazy"
-                   target="_top"
-                   data-controller="missing-frame"
-                   data-missing-frame-error-value="<%= t('library.info.missing_frame') %>">
-        <%= t('library.info.loading') %>
-      </turbo-frame>
-    </div>
-  </details>
-</div>
-<p class="<%= availability_class %> inventory-item__availability-summary">
-  <span class="inventory-item__availability-main"><%= entry.human_readable_status %></span>
-  <span class="inventory-item__availability-footer"><%= entry.human_readable_status_description %></span>
-</p>
+<dl class="pl-dl pl-margin-b-0">
+  <dt><%= t('inventory.detail.availability') %></dt>
+  <dd>
+    <span class="fi-inventory__status"><%= entry.human_readable_status %></span>
+    <span class="pl-block"><%= entry.human_readable_status_description %></span>
+  </dd>
 
-<% if entry.id.present? %>
-  <turbo-frame id="physical_detail_<%= entry.id %>"
-               src="<%= physical_detail_inventory_path(entry.mms_id, entry.id) %>"
-               loading="lazy"
-               target="_top"
-               data-controller="missing-frame"
-               data-missing-frame-error-value="<%= t('inventory.details_missing_frame') %>">
-  </turbo-frame>
-<% end %>
+  <% if access_note %>
+    <dt><%= t('requests.form.options.access_label') %></dt>
+    <dd><%= access_note %></dd>
+  <% end %>
 
-<% if require_authentication_for_requesting? %>
-  <%= link_to t('requests.form.log_in_to_request_item'), login_path, class: 'btn btn-success',
-              data: { controller: 'request-button', action: 'click->request-button#addRequestQueryToUrl' } %>
-<% elsif location_policy.aeon? %>
-  <%= render Fulfillment::FrameComponent.new(form_params: fulfillment_form_params) %>
-<% else %>
-  <details class="fulfillment" data-controller="request-button" data-request-button-target="requestButton">
-    <summary id="request_item" class="btn btn-success fulfillment__summary"
-             data-action="mouseenter->request-button#prefetch"><%= t('requests.form.request_item') %></summary>
-    <%= render Fulfillment::FrameComponent.new(form_params: fulfillment_form_params) %>
-  </details>
-<% end %>
+  <% if entry.description.present? %>
+    <dt><%= t('inventory.detail.call_number') %></dt>
+    <dd><%= entry.description %></dd>
+  <% end %>
+
+  <% if (copies = helpers.copies_label(entry)) %>
+    <dt><%= t('inventory.detail.copies') %></dt>
+    <dd><%= copies %></dd>
+  <% end %>
+
+  <% if entry.id.present? %>
+    <turbo-frame id="physical_detail_<%= entry.id %>"
+                 src="<%= physical_detail_inventory_path(entry.mms_id, entry.id, coverage: entry.coverage_statement) %>"
+                 loading="lazy"
+                 target="_top"
+                 data-controller="missing-frame"
+                 data-missing-frame-error-value="<%= t('inventory.details_missing_frame') %>">
+      <%# Shown until the holding's own statements load %>
+      <% if entry.coverage_statement.present? %>
+        <dt><%= t('inventory.detail.holdings') %></dt>
+        <dd><%= entry.coverage_statement %></dd>
+      <% end %>
+    </turbo-frame>
+  <% elsif entry.coverage_statement.present? %>
+    <dt><%= t('inventory.detail.holdings') %></dt>
+    <dd><%= entry.coverage_statement %></dd>
+  <% end %>
+
+  <dt><%= t('inventory.detail.location') %></dt>
+  <dd>
+    <details class="pl-details">
+      <summary class="pl-details__summary"><%= entry.human_readable_location %></summary>
+      <div class="pl-details__content fi-location-details">
+        <turbo-frame id="library_info_<%= entry.location.library_code %>"
+                     src="<%= library_info_path(
+                                library_code: entry.location.library_code,
+                                location_code: entry.location.code,
+                                call_number: entry.description
+                              ) %>"
+                     loading="lazy"
+                     target="_top"
+                     data-controller="missing-frame"
+                     data-missing-frame-error-value="<%= t('library.info.missing_frame') %>">
+          <%= t('library.info.loading') %>
+        </turbo-frame>
+      </div>
+    </details>
+  </dd>
+</dl>

@@ -57,13 +57,13 @@ describe 'Advanced Search Page' do
   end
 
   context 'when using a range search field' do
+    let(:date_range) { find(:fieldset, I18n.t('advanced.publication_date_search')) }
+
     context 'when submitting a ranged search with both endpoints' do
       before do
         page.document.synchronize do
-          from = find('legend', text: I18n.t('advanced.publication_date_search'))
-                 .sibling('.col-sm-9').find_field(I18n.t('advanced.range_labels.start'))
-          to = find('legend', text: I18n.t('advanced.publication_date_search'))
-               .sibling('.col-sm-9').find_field(I18n.t('advanced.range_labels.end'))
+          from = date_range.find_field(I18n.t('advanced.range_labels.start'))
+          to = date_range.find_field(I18n.t('advanced.range_labels.end'))
           from.fill_in with: '1865'
           to.fill_in with: '1965'
           click_on 'Search'
@@ -82,8 +82,7 @@ describe 'Advanced Search Page' do
     context 'when submitting a ranged search with only a starting point' do
       before do
         page.document.synchronize do
-          from = find('legend', text: I18n.t('advanced.publication_date_search'))
-                 .sibling('.col-sm-9').find_field(I18n.t('advanced.range_labels.start'))
+          from = date_range.find_field(I18n.t('advanced.range_labels.start'))
           from.fill_in with: '1900'
           click_on 'Search'
         end
@@ -101,8 +100,7 @@ describe 'Advanced Search Page' do
     context 'when submitting a ranged search with only an ending point' do
       before do
         page.document.synchronize do
-          to = find('legend', text: I18n.t('advanced.publication_date_search'))
-               .sibling('.col-sm-9').find_field(I18n.t('advanced.range_labels.end'))
+          to = date_range.find_field(I18n.t('advanced.range_labels.end'))
           to.fill_in with: '1900'
           click_on 'Search'
         end
@@ -134,8 +132,7 @@ describe 'Advanced Search Page' do
 
     context 'with additional search fields' do
       before do
-        from = find('legend', text: I18n.t('advanced.publication_date_search'))
-               .sibling('.col-sm-9').find_field(I18n.t('advanced.range_labels.start'))
+        from = date_range.find_field(I18n.t('advanced.range_labels.start'))
         fill_in 'Subject', with: 'Cats'
         from.fill_in with: '1865'
         click_on 'Search'
@@ -153,9 +150,8 @@ describe 'Advanced Search Page' do
     context 'with an invalid pattern' do
       it 'does not submit the form' do
         page.document.synchronize do
-          find('legend', text: I18n.t('advanced.publication_date_search'))
-            .sibling('.col-sm-9').find_field(I18n.t('advanced.range_labels.start'))
-            .fill_in with: 'abcd'
+          date_range.find_field(I18n.t('advanced.range_labels.start'))
+                    .fill_in with: 'abcd'
           click_on 'Search'
         end
         expect(page).to have_current_path advanced_search_catalog_path

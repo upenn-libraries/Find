@@ -1,38 +1,45 @@
-<%# Copied template from Blacklight v9.2.1 (document_component.html.erb) to add inventory information, etc. %>
-<div class="row">
-  <%= inventory_navigation %>
+<%# Copied template from Blacklight v9.2.1 (document_component.html.erb) to:
+     - move the title, with the bookmark and tools menu, into the page intro
+     - add the search context and tools above the record
+     - add inventory information, first in the markup so that it leads on small screens
+     - add the harmful language statement %>
+<% helpers.content_for(:page_intro, page_intro) %>
+<div class="fi-record__actions fi-record__tools pl-flex pl-gap-s pl-margin-b-xl">
+  <%= search_context %>
+  <%= tools %>
+</div>
+
+<div class="fi-record pl-flex pl-flex-col">
+  <aside class="fi-record__options">
+    <%= inventory_options %>
+  </aside>
   <%= content_tag @component,
-                  id: @id,
-                  data: {
-                    'document-id': document.id.to_s.parameterize,
-                    'document-counter': counter,
-                  },
-                  itemscope: true,
-                  itemtype: document.itemtype,
-                  class: classes.flatten.join(' ') do %>
-    <%= header %>
-    <% if body.present? %>
-      <%= body %>
-    <% else %>
-      <div class="document-main-section show-document-container">
-        <%= title %>
-        <%= inventory_content %>
-        <%= embed %>
-        <%= content %>
-        <%= metadata %>
-        <% metadata_sections.each do |section| %>
-          <%= section %>
-        <% end %>
-        <% partials.each do |partial| %>
-          <%= partial %>
-        <% end %>
-        <div class="mt-4">
-          <hr />
-          <p class="pl-font-size-s mb-0"><%= t('statements.harmful_language_html').html_safe %></p>
-        </div>
-      </div>
-      <%= thumbnail %>
-    <% end %>
-    <%= footer %>
+                id: @id,
+                data: {
+                  'document-id': document.id.to_s.parameterize,
+                  'document-counter': counter,
+                },
+                itemscope: true,
+                itemtype: document.itemtype,
+                class: classes.flatten.join(' ') do %>
+  <%= header %>
+  <% if body.present? %>
+    <%= body %>
+  <% else %>
+    <div class="document-main-section show-document-container">
+      <%= embed %>
+      <%= content %>
+      <%= metadata %>
+      <% metadata_sections.each do |section| %>
+        <%= section %>
+      <% end %>
+      <% partials.each do |partial| %>
+        <%= partial %>
+      <% end %>
+      <p class="fi-record__statement pl-line-length pl-font-size-s pl-margin-t-s pl-padding-t-s pl-margin-b-0"><%= t('statements.harmful_language_html').html_safe %></p>
+    </div>
+    <%= thumbnail %>
   <% end %>
+  <%= footer %>
+<% end %>
 </div>

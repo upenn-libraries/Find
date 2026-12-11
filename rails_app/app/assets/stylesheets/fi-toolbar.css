@@ -1,0 +1,20 @@
+/*
+* Find toolbar styles: a row with a heading, text or links on the left and actions on the right
+*/
+
+.fi-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--pl-space-s) var(--pl-space-m);
+
+  /* As tall as a design system button, so the row keeps one height whether or not a button is in it */
+  min-height: calc(var(--pl-space-xs) * 2 + 1.5rem);
+}
+
+/* Items sit on the row's bottom edge, and the row is only as tall as its contents */
+.fi-toolbar--bottom {
+  align-items: end;
+  min-height: 0;
+}

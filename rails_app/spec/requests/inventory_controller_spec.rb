@@ -13,6 +13,10 @@ describe 'Inventory requests' do
       it 'returns expected entries' do
         expect(response.body).to include entries.first.description
       end
+
+      it 'allows the browser to cache the response' do
+        expect(response.headers['Cache-Control']).to eq 'max-age=120, private'
+      end
     end
 
     context 'when retrieving electronic detail' do
@@ -32,6 +36,10 @@ describe 'Inventory requests' do
 
       it 'returns expected note' do
         expect(response.body).to include 'First note Second note Third note 2-First note 2-Second note'
+      end
+
+      it 'returns expected holdings statement' do
+        expect(response.body).to include '1965-1971'
       end
     end
   end

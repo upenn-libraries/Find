@@ -33,37 +33,25 @@ pennlibs-footer {
   display: block;
 }
 
-label.toggle-bookmark {
-  min-width: auto;
-}
-
-.page__heading {
+.fi-page-heading {
   display: block;
   margin-bottom: 0;
-  margin-top: 2rem;
-}
-
-.page__lede {
-  font-size: 1.2rem;
-  margin-bottom: 1rem;
-  max-width: 52ch;
-  margin-top: 1rem;
-  padding-bottom: 0.5rem;
+  margin-top: 0;
 }
 
 /* Form error states */
-.form-group--error {
+.fi-form-group--error {
   padding-left: 0.75rem;
   border-left: solid 0.25rem var(--pl-color-fg-attention);
 }
 
-.form-group--error .error-message {
+.fi-form-group--error .fi-error-message {
   color: var(--pl-color-fg-attention);
   font-weight: 600;
   margin-bottom: 0;
 }
 
-.form-group--error input {
+.fi-form-group--error input {
   border-color: var(--pl-color-fg-attention);
   border-width: 2px;
   line-height: 1.2;
@@ -71,18 +59,8 @@ label.toggle-bookmark {
   margin-bottom: 0.25rem;
 }
 
-/* Search widgets */
-.sort-pagination {
-  justify-content: baseline;
-}
-
-.applied-filter,
-.search-widgets > * {
+.applied-filter {
   margin: 0 !important;
-}
-
-.search-widgets {
-  gap: 0.5rem;
 }
 
 .constraints-container {

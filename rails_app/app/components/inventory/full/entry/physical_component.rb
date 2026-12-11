@@ -5,47 +5,20 @@ module Inventory
     module Entry
       # Component rendering the full view of a Physical entry.
       class PhysicalComponent < ViewComponent::Base
-        attr_reader :entry, :user
+        attr_reader :entry
 
         # @param entry [Inventory::Entry]
-        # @param user [User] user is necessary to show `Log in to request item`
-        # @param location_policy [Inventory::LocationPolicy, nil]
-        def initialize(entry:, user: nil, location_policy: nil)
+        def initialize(entry:)
           @entry = entry
-          @user = user
-          @location_policy = location_policy
         end
 
-        # Class to use when rendering the availability summary
-        # @return [String]
-        def availability_class
-          if entry.status == Inventory::Constants::AVAILABLE
-            'inventory-item__availability--easy'
-          elsif entry.status == Inventory::Constants::UNAVAILABLE
-            'inventory-item__availability--difficult'
-          else
-            'inventory-item__availability'
-          end
-        end
+        # Links for planning a visit to the University Archives, which cannot be requested.
+        # @return [String, nil]
+        def access_note
+          return unless entry.location.policy.archives?
 
-        # @return [Inventory::LocationPolicy]
-        def location_policy
-          @location_policy || entry.location.policy
-        end
-
-        # Return true if request options are only available after login
-        def require_authentication_for_requesting?
-          user.nil? && location_policy.requires_authentication?
-        end
-
-        # @return [Hash] parameters for the fulfillment form
-        def fulfillment_form_params
-          {
-            mms_id: entry.mms_id,
-            holding_id: entry.id,
-            host_record_id: entry.host_record_id,
-            location_code: entry.location.code
-          }
+          t('requests.form.options.archives.info_html', visit_url: t('urls.requesting_info.archives_visit'),
+                                                        contact_url: t('urls.requesting_info.archives_contact'))
         end
       end
     end

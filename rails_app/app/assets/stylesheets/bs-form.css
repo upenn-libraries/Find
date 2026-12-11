@@ -13,6 +13,11 @@
   box-shadow: var(--pl-focus-box-shadow);
 }
 
+/* Radios and checkboxes take the design system's outline color */
+.form-check-input {
+  border-color: var(--pl-color-fg-subtle);
+}
+
 .form-check-input:focus {
   border-color: var(--pl-color-fg-accent);
   box-shadow: var(--pl-focus-box-shadow);

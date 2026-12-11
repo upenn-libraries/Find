@@ -1,14 +1,13 @@
-<%# Copied from Blacklight v9.2.1 %>
+<%# Copied from Blacklight v9.2.1 to size the title with the design system and make it focusable %>
 <div data-blacklight-modal="container">
   <%= prefix %>
 
   <div class="modal-header">
     <%= header || (capture do %>
-      <h1 class="modal-title pl-h2" tabindex="-1"><%= title %></h1>
+      <h1 class="modal-title pl-h3" tabindex="-1"><%= title %></h1>
     <% end) %>
 
-    <button type="button" class="blacklight-modal-close btn btn-light" data-bl-dismiss="modal" aria-label="<%= t('blacklight.modal.close') %>">
-      <%= render 'shared/svgs/close' %>
+    <button type="button" class="blacklight-modal-close btn-close" data-bl-dismiss="modal" aria-label="<%= t('blacklight.modal.close') %>">
     </button>
   </div>
 

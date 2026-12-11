@@ -1,8 +1,14 @@
 en:
   advanced_search:
-    lede: 'Search multiple fields at once to find exactly what you need.'
+    lede: 'Search multiple fields to find what you need.'
+    help:
+      heading: 'Search tips'
+      guide: 'Guide:'
   breadcrumbs:
+    aria: 'Breadcrumb'
+    home: 'Penn Libraries'
     root: 'Find'
+    results: 'Results'
   feedback:
     heading: 'Feedback'
     description: '<a href="%{url}" target="_blank">Share your feedback</a> to help us improve, or <a href="%{contact_url}" target="_blank">contact us</a> if you need help.'
@@ -15,64 +21,99 @@ en:
       description:
         record: Access '%{title}' through the Penn Libraries catalog.
   home:
-    info:
-      heading: 'Search our catalog'
-      description: '<strong>The definitive place to find materials held by Penn Libraries</strong>. Your results will include books, ebooks, articles, journals, digital media, and more.'
-      guide_cta_html: 'For search tips, %{link}.'
-      guide_link_text: 'visit our catalog guide'
-      manage:
-        heading: 'Manage your account'
-        description: 'Manage item requests, renew checked out items, view bookmarked items, review fines, and check on your mailing address.'
-        cta_html: 'Go to %{link}.'
+    heading_html: 'Search our <a href="https://www.library.upenn.edu/collections">collections</a>'
+    intro_art:
+      # Captions are credit lines in Chicago style: an optional `credit` (maker and title), then the volume and its
+      # year. Yearbook art ends with the collection.
+      yearbooks_html: '%{year}, from our %{collection}.'
+      yearbooks: 'student yearbooks'
+      procession:
+        alt: 'A painting of graduates in caps and gowns processing down the steps beneath a stone arch on campus, from the Class Record of 1926'
+        credit: '“The Campus,” in'
+        volume: 'The Class Record'
+        imprint: '1926'
+      traveller:
+        alt: 'A stained glass window of a walker with a staff passing through a stone arch hung with autumn leaves, toward a city of towers, from The Record, 1917'
+        volume: 'The Record'
+        imprint: '1917'
+      reading:
+        alt: 'A painting of a woman in a blue robe seated on a stone bench, reading a book, beneath a round window onto golden mountains, from The Record, 1917'
+        volume: 'The Record'
+        imprint: '1917'
+      campus:
+        alt: 'A watercolour of the campus gate and the towers behind it, painted for The Record, 1917'
+        credit: 'Lancelot Suckert, “The Campus,” in'
+        volume: 'The Record'
+        imprint: '1917'
+      weightman:
+        alt: 'A pencil sketch of Weightman Hall, then the Gymnasium, its tower rising among trees, drawn in 1923'
+        caption: 'Weightman Hall, 1923'
+    lede_html: 'Our catalog of what we have, on our shelves and online, for your research, teaching, and curiosity.'
+    browse:
+      heading: 'Start with a filter'
+      by_facet: 'Or filter by'
+      databases:
+        heading: 'Databases'
+        description: 'Search only our databases and reference tools.'
+      access:
+        at_the_library:
+          heading: 'Available at the library'
+          description: 'Search only what you can request or use in person.'
+        online:
+          heading: 'Available online'
+          description: 'Search only what you can view online now.'
+    account:
+      heading: 'Manage your account'
+      lede: 'Your shelf, bookmarks, fines, and settings.'
     resources:
-      heading: 'More tools for your research'
-      lede: 'No single search tool covers everything. Expand your research with these popular specialized tools.'
-      research:
+      heading: 'More places to search'
+      lede: 'No single search tool covers everything. Widen your search with these popular specialized tools.'
+      items:
         articles:
           heading: 'Articles+'
-          description: 'Full-text articles and book chapters'
-        borrow:
-          heading:
-            borrowdirect: 'BorrowDirect'
-            easyborrow: 'EZBorrow'
-          description: 'Find and borrow materials from partner libraries'
-        scholarlycommons:
-          heading: 'ScholarlyCommons'
-          description: 'Penn dissertations, Penn research papers and datasets, and Penn Libraries publications'
-        search_center:
-          heading: 'Search Center'
-          description: 'Biddle Law Library catalog'
-        worldcat:
-          heading: 'WorldCat'
-          description: 'Union catalog listing 540 million records held by member institutions'
-        research_guides:
-          heading: 'Research Guides'
-          description: 'Find resources on a variety of research topics, specially curated by our librarians'
-      archival:
+          description: 'Full-text articles and book chapters.'
         digital_collections:
           heading: 'Digital Collections'
-          description: 'A selection of digitized originals from across our libraries, archives, and partners'
-        finding_aids:
-          heading: 'Finding Aids'
-          description: 'Penn special collections and archival material as well as collections at repositories in the greater Philadelphia region'
-        philly_archives:
-          heading: 'Philadelphia Area Archives'
+          description: 'Digitized originals from our libraries, archives, and partners.'
+        research_guides:
+          heading: 'Research Guides'
+          description: 'Resources on research topics, curated by our librarians.'
+        worldcat:
+          heading: 'WorldCat'
+          description: 'Discover items held in libraries worldwide.'
         hathi:
           heading: 'HathiTrust'
-          description: 'A partnership of academic and research institutions offering millions of digitized titles from libraries around the world'
+          description: 'Read millions of digitized books and journals online.'
+        borrowdirect:
+          heading: 'BorrowDirect'
+          description: 'Books from the Ivy Plus university libraries, delivered to Penn.'
+        easyborrow:
+          heading: 'EZBorrow'
+          description: 'Books from nearby libraries, delivered to Penn.'
+        ill:
+          heading: 'Request an item'
+          description: "Describe an item and we'll try to get it delivered to you."
+        philly_archives:
+          heading: 'Philadelphia Area Archives'
+          description: 'Guides to archives at Penn and across the region.'
+        scholarlycommons:
+          heading: 'ScholarlyCommons'
+          description: 'Penn dissertations, research papers, datasets, and publications.'
+        search_center:
+          heading: 'Search Center'
+          description: 'The Biddle Law Library catalog.'
         jstor:
           heading: 'JSTOR Images'
-          description: 'Image collections from Penn and other institutions'
+          description: 'Image collections from Penn and other institutions.'
         openn:
           heading: 'OPenn'
-          description: 'Images of cultural heritage material, along with descriptive metadata, from the collections of contributing institutions'
+          description: 'Images and metadata for cultural heritage material.'
   account:
     breadcrumbs:
-      root: 'Find'
       base: 'Account'
     guide_callout: 'Guide:'
     show:
-      page_heading: 'My Account'
+      page_heading: 'Account'
       page_lede: 'View and renew items on your shelf, create citations and email bookmarked items, view fines, and check on your mailing address.'
       cards:
         request:
@@ -80,10 +121,10 @@ en:
           description: "Describe what you need and we'll get it to you."
         shelf:
           title: 'Shelf'
-          description: "Renew items you've borrowed and see when they're due."
+          description: 'Check on your holds, loans, and scans.'
         settings:
           title: 'Settings'
-          description: 'Your account details and request item delivery address.'
+          description: 'Account details and request item delivery address.'
         bookmarks:
             title: 'Bookmarks'
             description: 'Create citations and email bookmarked items.'
@@ -91,10 +132,10 @@ en:
           title: 'Fines and fees'
           description: 'View fines for overdue, lost, or damaged items.'
     ill:
-      restricted_user_html: 'Your user type is not allowed to use ILL services. Visit our <a href="%{ill_guide_url}">Interlibrary Loan guide</a> for more information.'
-      blocked_html: 'You are blocked from making ILL requests. Visit our <a href="%{ill_guide_url}">Interlibrary Loan guide</a> for more information.'
+      restricted_user_html: 'We can''t request items from other libraries for your account type. <a href="%{ill_guide_url}">See who can use the service and what to do instead</a>.'
+      blocked_html: 'There''s a block on your account, so we can''t take requests for items from other libraries right now. <a href="%{ill_guide_url}">See how to clear it</a>.'
       page_heading: 'Request an item'
-      page_lede: "Describe an article, book, chapter, or other item — whether or not it's in our collection — and we'll get it delivered to you."
+      page_lede: "Describe an article, book, chapter, or other item, whether or not it's in our collection, and we'll get it delivered to you."
       staff_only: 'This option is only visible to staff'
       proxy_alert_html: 'You are proxying a request for <strong>%{name} (%{group})</strong>'
       request_type:
@@ -124,10 +165,10 @@ en:
           pages: 'Pages'
           isxn: 'ISSN/ISBN'
           comments:
-            label: 'Comments'
-            help_text: 'Describe the item further to help us find it.'
-          submit: 'Place request'
-          delivery_msg: 'Articles and chapters are delivered electronically as a PDF and are often ready in 2-3 business days.'
+            label: 'Note for staff'
+            help_text: 'Anything that helps us find the right one, like a volume or edition. The staff who request it will see it.'
+          submit: 'Request a PDF scan'
+          delivery_msg: "We'll email you a PDF, %{turnaround}. It stays on your shelf for 21 days."
         loan:
           title:
             label: 'Title'
@@ -143,17 +184,24 @@ en:
           place_of_publication: 'Place of publication'
           isbn: 'ISBN'
           comments:
-            label: 'Comments'
-            help_text: 'Describe the item further to help us find it.'
+            label: 'Note for staff'
+            help_text: 'Anything that helps us get the right one, like a volume or edition. The staff who request it will see it.'
           delivery:
-            label: 'How would you like this item delivered?'
-            help_text_html: 'Books or other items are available for <a href="%{pickup_url}" target="_blank">pick up</a> or <a href="%{bbm_url}" target="_blank">mail delivery</a>.'
-          delivery_msg: 'Processing time can vary widely depending on the nature and availability of the item.'
-          submit: 'Place request'
+            label: 'How should we get it to you?'
+            help_text_html: 'We can <a href="%{pickup_url}" target="_blank">hold it at a library for pickup</a> or <a href="%{bbm_url}" target="_blank">mail it to you</a>.'
+          delivery_msg: "A partner library sends it to us, %{turnaround}. We'll email you when it's ready, or if we can't get it."
+          submit: 'Place hold'
         required: '(required)'
     bookmarks:
       page_heading: 'Bookmarks'
       page_lede: 'Create citations and email bookmarked items.'
+      clear:
+        button: 'Clear'
+        confirm:
+          title: 'Clear all your bookmarks?'
+          body: "This removes every bookmark here. You'll need to bookmark them again if you change your mind."
+          cancel: 'Keep them'
+          submit: 'Clear all'
     fines_and_fees:
       page_heading: 'Fines and Fees'
       page_lede: 'Your fines and fees for lost or damaged items.'
@@ -173,78 +221,221 @@ en:
       page_heading: 'Settings'
       page_lede: 'Your account information and item delivery address.'
       information:
-        heading: 'Account information'
         name: 'Name'
         email: 'Email'
         user_group: 'Patron group'
       bbm:
-        heading: 'Delivery address for Books by Mail'
+        heading: 'Delivery address'
         empty_address: "You don't have a delivery address set."
         set_your_address_html: '<a href="%{url}" target=_blank>Set your address with Books by Mail</a>'
       faculty_express:
-        heading: 'Delivery address for FacultyExpress'
+        heading: 'Office delivery address'
         empty_address: "You don't have a delivery address set."
         set_your_address_html: '<a href="%{url}" target=_blank>Set your address with FacultyExpress</a>'
     shelf:
       page_heading: 'Shelf'
-      page_lede: "View and renew items you've borrowed or requested from the library."
-      no_items: "Your shelf is empty. Items you've borrowed or requested will show up here."
-      identifier: '%{system} %{type} ID: %{id}'
-      boundwith_notice: 'This title is not representative of the title requested because it is bound together with other works.'
+      page_lede: 'Loans to renew, holds to pick up, and scans to download.'
+      no_items_html: 'Nothing on your shelf yet. Anything you borrow or request shows up here. <a href="%{url}">Start searching</a>.'
+      technical_details: 'Technical details'
+      ago:
+        today: 'Today'
+        yesterday: 'Yesterday'
+        days:
+          one: '1 day ago'
+          other: '%{count} days ago'
+        weeks:
+          one: '1 week ago'
+          other: '%{count} weeks ago'
+        months:
+          one: '1 month ago'
+          other: '%{count} months ago'
+        years:
+          one: '1 year ago'
+          other: '%{count} years ago'
+      kinds:
+        loan: 'Loan'
+        hold: 'Hold'
+        scan: 'Scan'
+      kind_icons:
+        loan: 'backpack'
+        hold: 'calendar_check'
+        scan: 'file_download'
+      record:
+        requested: "You've already requested this, so a second request would be cancelled."
+        borrowed: "You've already borrowed this."
+        link: 'View it on your shelf'
+      detail:
+        where: 'Pick-up location'
+        due_by: 'Due by'
+        return_to: 'Return to'
+        renewable: 'Renewable'
+        return_to_html: 'View our <a href="%{url}">libraries and locations</a>'
+      headings:
+        status: 'Status'
+        details: 'Details'
+      deadline:
+        return:
+          today: 'Today'
+          tomorrow: 'Tomorrow'
+          days_left: '%{count} days left'
+          passed:
+            one: 'Overdue by 1 day'
+            other: 'Overdue by %{count} days'
+        pick_up:
+          today: 'Today'
+          tomorrow: 'Tomorrow'
+          days_left: '%{count} days left'
+          passed:
+            one: 'Pickup date passed 1 day ago; it may be back on the shelf'
+            other: 'Pickup date passed %{count} days ago; it may be back on the shelf'
+        download:
+          today: 'Today'
+          tomorrow: 'Tomorrow'
+          days_left: '%{count} days left'
+          passed:
+            one: 'Expired 1 day ago'
+            other: 'Expired %{count} days ago'
+      boundwith_notice: 'This item is bound with other works, so the title shown may not be the one you requested.'
+      filters:
+        heading: 'Filter'
+        showing: 'Showing'
+        kind: 'Type'
+        loans: 'Loans'
+        holds: 'Holds'
+        scans: 'Scans'
+      count:
+        one: '1 item'
+        other: '%{count} items'
+      none_of_kind: 'No %{kind} on your shelf right now.'
       refine:
-        title: 'Refine your shelf'
-        filters: 'Type'
         sort:
-          title: 'Sort by'
           options:
             title:
               desc: 'Title Z to A'
               asc: 'Title A to Z'
             last_updated_at:
-              desc: 'Most recently updated'
-              asc: 'Least recently updated'
+              desc: 'Newest first'
+              asc: 'Oldest first'
             due_date:
-              desc: 'Due Date (Latest)'
-              asc: 'Due Date (Soonest)'
-        submit: 'Refine'
+              desc: 'Due latest first'
+              asc: 'Due soonest first'
       table:
         th:
-          index: '#'
-          title: 'Title'
-          status: 'Due date / Status'
+          type: 'Type'
+          status: 'Status'
+          due_date: 'Due date'
           barcode: 'Barcode'
-          renewable: 'Renewable?'
-          expires: 'Expires On'
-          pickup: 'Pick up'
-          transaction_number: 'Transaction Number'
+          expires: 'Download by'
+          pickup: 'Pick-up location'
+          transaction_number: 'Request number'
+          pickup_by: 'Pick up by'
+          system_status: 'Status in %{system}'
+      systems:
+        ill: 'ILLiad'
+        ils: 'Alma'
+      steps:
+        aria_label: 'Request progress'
+        received: 'Requested'
+        in_progress: 'Getting it'
+        ready: 'Ready'
+        checked_out: 'Borrowed'
+        returned: 'Returned'
+        ended: 'Ended'
+        description:
+          default:
+            received: "We've got your request. We'll email you when it's ready."
+            in_progress: "We're getting it for you."
+            ready: "It's ready for you."
+            # Penn recalls only for course reserves, at an instructor's request, with a new due date by email
+            checked_out: "Return it or renew it by the due date. If an instructor needs this for a course, we may ask for it back early. We'll email you a new due date."
+            returned: "You've returned it."
+            ended: "No library could lend this one. Ask us if you still need it and we'll try another way."
+          ils:
+            received: "We've got your request and will pull it from the shelf. We'll email you when it's ready to pick up, %{turnaround}."
+            # Alma marks a hold as on the shelf when staff scan it in, before it is shelved and the email goes out
+            ready: "We'll email you when it's on the shelf at %{location}."
+            ended: "This hold has ended. If you picked it up, it's under Loans. If you didn't, request it again and we'll pull it for you."
+          ill:
+            ready: 'Ready at %{location}. Pick it up soon; partner libraries set the date it has to go back.'
+          scan:
+            received: "Nothing to do yet. We'll email you when the PDF is ready, %{turnaround}."
+            in_progress: "We're scanning it."
+            ready: 'Your PDF scan is ready to download.'
+        detail:
+          from_shelves: "We've pulled it from the shelf and it's on its way to the pickup desk. We'll email you when it's ready."
+          asked_library: 'Coming from another library.'
+          on_its_way: 'On its way to us.'
+          mailed: 'On its way to your address.'
+          cancelled: 'We cancelled this request. Ask us if you still need it.'
+          unfilled: "No library could lend this one. Ask us if you still need it and we'll try another way."
+          expired: 'This PDF has expired. Request it again if you still need it.'
       renew_all:
         button: 'Renew all eligible'
-        mass_renewal: 'We attempted to renew all your items. Examine your shelf below to see the new due dates for each item.'
-        mass_renewal_with_issues: 'We attempted to renew all your items, but not all renewals were successful. Examine your shelf below to see the new due dates for each item.'
-        alerts: '<ul>%{alerts}</ul>'
-        alert: '<li>%{alert}</li>'
-      bib_record_link: 'View title record page'
+        # Tooltip on the button when it can't do anything
+        unavailable: "You have no loans to renew right now."
+        mass_renewal: 'Renewed everything we could. The new due dates are below.'
+        mass_renewal_with_issues: "We renewed what we could. Anything we couldn't renew keeps its old due date; check the dates below."
+      dates:
+        requested: 'Requested'
+        borrowed: 'Borrowed'
+        renewed: 'Renewed'
+      renewal:
+        'yes': 'Yes, until the due date'
+        'no': 'No. Return it by the due date, or request a copy from a partner library.'
+      bib_record_link: 'View full record'
       renew:
-        button: 'Renew this title'
+        button: 'Renew loan'
+        success: "Renewed. It's now due %{date}."
+        failure: "We couldn't renew this one. Return it by the due date, or request a copy from a partner library."
       download:
-        button: 'Download'
+        button: 'Download PDF'
       cancel:
-        button: 'Cancel'
-        success: 'Hold cancelled.'
+        button: 'Cancel hold'
+        success: 'Hold cancelled. Request it again any time.'
+        confirm:
+          title: 'Cancel this hold?'
+          body: "We'll stop getting it for you, and anyone waiting behind you moves up. You can request it again any time."
+          cancel: 'Keep it'
+          submit: 'Cancel hold'
       delete:
-        button: 'Delete'
-        success: 'Scan request deleted.'
+        button: 'Remove from shelf'
+        success: 'Removed from your shelf.'
+        confirm:
+          title: 'Remove this scan from your shelf?'
+          title_ended: 'Remove this request from your shelf?'
+          body: "You won't be able to download the PDF after it's removed."
+          body_ended: 'This takes it off your shelf. The request itself stays closed.'
+          cancel: 'Keep it'
+          submit: 'Remove from shelf'
+  # Header menu, modeled on the design system's docs menu
+  menu:
+    new_search:
+      heading: 'Start a new search'
+      description: 'Get started with what the catalog offers.'
+    log_in_description: 'Request items and see your shelf.'
+    log_out_description_named: "You're logged in as %{name}."
+    log_out_description: "End your session when you're finished."
   header:
     shelf: 'Shelf'
     bookmarks: 'Bookmarks'
     login: 'Log in'
-    service_lede: 'books, articles, and more'
     service_name: 'Find'
     sign_out: 'Log out'
-    account: 'My Account'
+    account: 'Account'
+  search_context:
+    aria: 'Your search'
+    previous: 'Previous result'
+    next: 'Next result'
+    # Tooltips, with the keyboard shortcut (record_keys_controller.js)
+    previous_with_key: 'Previous result · ⇧ ←'
+    next_with_key: 'Next result · ⇧ →'
+    # The keycaps that show beside the buttons while Shift is held
+    keys:
+      previous: '⇧ ←'
+      next: '⇧ →'
   footer:
     account:
-      heading: 'My Account'
+      heading: 'Account'
       request: "Request an item"
       shelf: 'Shelf'
       bookmarks: 'Bookmarks'
@@ -279,45 +470,70 @@ en:
       end: 'End'
   inventory:
     show:
-      navigation:
-        header: 'option'
+      filter_list: 'Filter this list'
+      expand_all: 'Compare options'
+      collapse_all: 'Hide details'
+      heading:
+        one: '1 option'
+        other: '%{count} options'
+    location_modifiers:
+      offsite: 'In storage at %{location}'
+    copies:
+      one: '1 copy'
+      other: '%{count} copies'
+    copies_available: '%{available} of %{count} copies available'
+    detail:
+      availability: 'Status'
+      copies: 'Copies'
+      collection: 'Provider'
+      resource: 'Link'
+      coverage: 'Coverage'
+      location: 'Location'
+      call_number: 'Call number'
+      holdings: 'We have'
+      volumes: 'We have'
+      supplements: 'Supplements'
+      indexes: 'Indexes'
+      notes: 'Notes'
     entries:
       loading: 'Loading option...'
-    see_all: 'See %{count} more %{options}'
-    res_share_location_label: 'Loaned to Another Library'
+      note_label: 'See note for this holding'
+      note_trigger: 'Note'
+    see_all: 'Compare all %{count} %{options}'
+    res_share_location_label: 'Lent to another library'
     fallback_electronic_access_button_label: 'Online'
     online_cta: 'View online'
-    incomplete_inventory: 'We are having trouble retrieving some holdings at the moment. Refresh the page to try again.'
-    physical_missing_frame: "We're having trouble getting the availability for this item. Please try again."
-    details_missing_frame: "We're having trouble getting additional details for this resource. Please try again."
+    incomplete_inventory: "We couldn't load every option. Reload the page to try again."
+    physical_missing_frame: "We couldn't load the availability for this item. Reload the page to try again."
+    details_missing_frame: "We couldn't load more details for this option. Reload the page to try again."
     hathi:
       header:
-        full: 'Full viewability at'
-        partial: 'More viewability at'
-        limited: 'Limited (search-only) viewability at'
+        full: 'Full view'
+        partial: 'Full view and Limited (search-only)'
+        limited: 'Limited (search-only)'
       main: 'HathiTrust Digital Library'
-      missing_frame: "We're having trouble getting the HathiTrust link for this record. Please try again."
+      missing_frame: "We couldn't load the HathiTrust link for this record. Reload the page to try again."
   facets:
     access: 'Access'
     classification: 'Classification'
-    creator: 'Author/Creator'
+    creator: 'Author/creator'
     databases:
-      subject: 'Database Subject'
-      type: 'Database Type'
-      category: 'Database Subject Group'
+      subject: 'Database subject'
+      type: 'Database type'
+      category: 'Database subject group'
     format: 'Format'
     genre: 'Genre'
     language: 'Language'
     library: 'Library'
-    location: 'Specific Location'
+    location: 'Specific location'
     recently_added:
-      label: 'Recently Added'
+      label: 'Recently added'
       15_days: 'Within 15 days'
       30_days: 'Within 30 days'
       60_days: 'Within 60 days'
       90_days: 'Within 90 days'
     recently_published:
-      label: 'Recently Published'
+      label: 'Recently published'
       5_years: 'Within 5 years'
       10_years: 'Within 10 years'
       15_years: 'Within 15 years'
@@ -332,11 +548,10 @@ en:
       view_hours: 'View hours'
       view_more_hours: 'View more hours'
       loading: 'Loading location information...'
-      missing_frame: "We're having trouble getting additional information for this library location. Please try again."
+      missing_frame: "We couldn't load more about this location. Reload the page to try again."
       no_info: 'No additional information is available for this location.'
   login:
     breadcrumbs:
-      root: 'Find'
       base: 'Log in'
       alma: 'Courtesy borrower'
     alma:
@@ -349,9 +564,14 @@ en:
     developer: 'Developer'
     help: 'Your library account'
     pennkey: 'Continue with PennKey'
+    heading: 'Log in'
+    lede: 'Access your library account and Find.'
+    or: 'Or'
+    # How to get a courtesy borrowing card (feedback #75, #87, #150)
+    card_html: "If you're not affiliated with Penn, you can buy a <a href=\"%{url}\">courtesy borrowing card</a> for one year of borrowing privileges."
   results:
     singular: 'result'
-    none: 'No results'
+    none: '0 results'
     alternate_title: 'Parallel title'
     creator: 'Author/Creator'
     edition: 'Edition'
@@ -371,85 +591,107 @@ en:
       issn: 'ISSN'
       oclc_id: 'OCLC ID'
       library: 'Library'
+  # Service-level turnaround phrases, one per service, interpolated as %{turnaround} (and %{hold_shelf}) in every
+  # sentence that promises a time: the scan choice and the scan form, the loan form, the Shelf's scan step, the
+  # request flashes and the confirmation email. Each is a phrase that follows a comma, as in "we'll email you when
+  # it's ready, usually within a week".
+  # UNVERIFIED PLACEHOLDERS: best guesses to be replaced from ILLiad and Alma data (Libby spec, question 5).
+  turnaround:
+    scan: 'usually within 2 to 3 business days'
+    partner_loan: 'usually within 2 weeks'
+    pickup: 'usually within 2 business days'
+    mail: 'usually within a week'
+    office: 'usually within 2 business days'
+    hold_shelf: 'about a week'
   requests:
     form:
-      heading: 'Access options'
+      no_holding_html: "We can't request this copy online right now. <a href=\"%{ask_url}\">Ask us</a> about it and we'll find it for you."
       item_label: 'What item are you requesting?'
       item_placeholder: 'Choose an item...'
       buttons:
-        scan: 'Continue to request a scan'
-        office: 'Place delivery request'
-        pickup: 'Place pickup request'
-        ill_pickup: 'Place ILL pickup request'
-        mail: 'Place mail request'
-        aeon: 'Schedule visit'
-        placeholder: 'Request item'
-        hsp: 'Schedule visit'
-        docdel: 'Place DocDel request'
+        scan: 'Request a PDF scan'
+        office: 'Place hold for office delivery'
+        pickup: 'Place hold for pickup'
+        ill_pickup: 'Place hold for pickup'
+        mail: 'Place hold for mail delivery'
+        aeon: 'Request an appointment'
+        hsp: 'Request an appointment'
+        docdel: 'Request a PDF scan'
       options:
-        label: 'How would you like it delivered?'
-        boundwith: 'The item is bound together with other titles, but can still be requested.'
-        email_notification_message_html: "We'll email a notification to <strong>%{email}</strong> when your request is ready. Review email settings in %{account_link}."
+        label: 'How should we get it to you?'
+        boundwith: 'This is bound with other titles in one volume. You can still request it; you''ll get the whole volume.'
+        email_notification_message_html: "We'll email <strong>%{email}</strong> when it's ready. Change the address in %{account_link}."
         electronic:
-          info_html: '<a href="%{url}" target=_blank>About this service</a>'
-          label_html: 'Email me a chapter or section'
+          info_html: '<a href="%{url}" target="_blank">More about scan requests</a>'
+          label_html: 'Scan a chapter or section for me · PDF'
         office:
-          label_html: 'Office Delivery via <strong>FacultyEXPRESS</strong>'
+          label_html: 'Deliver it to my office · FacultyEXPRESS'
           info_html: '<a href="%{url}" target="_blank">Change your delivery address and contact Faculty Express</a>'
-          warning_html: 'You do not have a preferred Faculty Express delivery address. Set one up by contacting <a href="%{url}" target="_blank">Faculty Express</a>.'
+          warning_html: '<a href="%{url}" target="_blank">Sign up to start</a>'
         pickup:
-          label_html: 'Pick up'
-          info_html: '<a href="%{url}" target="_blank">How to Pickup @ Penn</a>'
+          label_html: 'Pick it up at a library · PickUp@Penn'
+          info_html: '<a href="%{url}" target="_blank">More about PickUp@Penn</a>'
         ill_pickup:
-          label_html: 'ILL Pick up'
-          info_html: '<a href="%{url}" target="_blank">How to Pickup @ Penn</a>'
+          label_html: 'Pick it up at a library · PickUp@Penn'
+          info_html: '<a href="%{url}" target="_blank">More about PickUp@Penn</a>'
         mail:
-          label_html: 'Mail it via Books by Mail'
-          restriction_message: 'Your address must be more than 50 miles from campus and in the U.S. to use this service.'
+          label_html: 'Mail it to my address · Books by Mail'
+          restriction_message: 'We mail to U.S. addresses more than 50 miles from campus.'
           info_html: '<a href="%{url}" target="_blank">Change your delivery address and contact Books by Mail</a>'
-          warning_html: 'Registration with <a href="%{url}" target="_blank">Books by Mail</a> is required.'
+          warning_html: 'Register with <a href="%{url}" target="_blank">Books by Mail</a> first, then come back and we''ll mail it.'
         docdel:
-          label_html: "Request it through Wharton's Document Delivery service"
+          label_html: 'Have Lippincott Library staff deliver it · Wharton document delivery'
           info_html: '<a href="%{url}" target="_blank">About Lippincott Library services</a>'
-        aeon:
-          info: 'Special collections materials are available to anyone who wishes to consult them in the reading room.'
+        access_label: 'Access'
         archives:
-          info_html: 'Accessing this item requires <a href="%{visit_url}">visiting</a> the <a href="%{contact_url}">Penn University Archives & Records Center</a>.'
-        hsp:
-          info_html: 'Materials kept by the <a href="%{url}" target="_blank">Historical Society of Pennsylvania</a> are <strong>accessed by appointment</strong>.'
+          info_html: '<a href="%{visit_url}">Plan a visit</a> or <a href="%{contact_url}">contact the Archives</a>.'
         reserve:
-          info_html: 'This item cannot be requested because it is being held in <a href="%{reserves_url}" target="_blank">reserves</a> at the %{library}.'
+          info_html: 'It''s on <a href="%{reserves_url}" target="_blank">course reserve</a> at %{library}. Borrow it at the desk for a short loan; we don''t deliver reserves.'
         reference:
-          info: 'This item can be consulted for a limited time by visiting the reference desk at %{library}'
+          info: 'Use it at the %{library} reference desk. It stays in the building.'
         onsite:
-          info: 'This item can be consulted by visiting %{library}.'
+          info: 'Use it in %{library}. It stays in the building.'
         none:
-          info: 'This item is currently unavailable from the Penn Libraries.'
-      request_item: 'Request an item'
-      log_in_to_request_item: 'Log in to request item'
-      add_comments: 'Add comments'
-      comments_label: 'Comments'
-      only_ill_requestable: 'This item is currently unavailable from the Penn Libraries. If you request this item, we will attempt to get it from another lending institution by submitting an InterLibrary loan request.'
-      missing_frame: "We're having trouble getting the requesting options for this item. Please try again."
+          info: "We can't request this one online right now. Ask us and we'll see what we can do."
+          restricted_group_html: 'Our copy is out, and we can''t request one from another library for your account type. <a href="%{ask_url}">Ask us</a> and we''ll see what we can do, or search other libraries with <a href="%{worldcat_url}">WorldCat</a>.'
+          blocked_html: 'There''s a block on your account, so we can''t request a copy right now. <a href="%{ask_url}">Ask us</a> to clear it.'
+          material_excluded_html: 'We can''t request this kind of item from another library. <a href="%{ask_url}">Ask us</a> and we''ll check when ours is back.'
+      request_item: 'Request it'
+      log_in_to_request_item: 'Log in to request'
+      log_in_route: "Log in with your PennKey and we'll get you a copy from a partner library."
+      add_comments: 'Add a note for staff'
+      comments_label: 'Note for staff'
+      comments_help: 'Read by the staff who fill your request.'
+      missing_frame: "We couldn't load the request options. Reload the page to try again."
   fulfillment:
-    public_error_message: 'An internal error occurred.'
+    public_error_message: 'Something went wrong on our side and nothing was placed. Try again, or ask us.'
     outcome:
+      flash:
+        hold: "Hold placed. We'll email %{email} when it's ready to pick up at %{location}."
+        hold_delivery: "Hold placed. We'll email you when it's on its way."
+        failed: "We couldn't send your request: %{errors}. Nothing was placed; try again or ask us."
+        scan: "Scan requested. We'll email you when the PDF is ready, %{turnaround}, and it'll stay on your shelf for 21 days."
+        docdel: 'Scan requested. Lippincott Library staff will send it to you.'
       email:
-        confirmation_subject: 'Find Request Confirmation'
-        docdel: 'This request will be delivered by Lippincott Library staff.'
-        pickup: 'This request will be available to pickup at %{pickup_location}.'
-        electronic: 'This request will be made electronically available in your library account.'
-        mail: 'This request will be delivered to your Books by Mail address.'
-        office: 'This request will be delivered to your FacultyExpress office location.'
+        confirmation_subject: "We've received your request"
+        placed:
+          hold: "We've placed a hold for %{item}."
+          scan: "We've requested a scan of %{item}."
+        docdel: 'Lippincott Library staff will send it to you.'
+        pickup: "We'll hold it for you at %{pickup_location} and email you when it's ready, %{turnaround}. Then you'll have %{hold_shelf} to collect it before it goes back."
+        electronic: "We'll email you when the PDF is ready to download from your shelf, %{turnaround}. It stays there for 21 days."
+        mail: "We'll mail it to your Books by Mail address and email you when it's on its way, %{turnaround}."
+        office: "We'll deliver it to your FacultyEXPRESS office address, %{turnaround}."
     validation:
-      no_pickup_location: 'No pickup location provided'
-      no_mms_id: 'No record identifier provided'
-      no_holding_id: 'No holding identifier provided'
-      no_user_id: 'No user identifier provided'
-      no_proxy_requests: 'Proxied request are not allowed'
-      ineligible_user_group: 'Your user group is not allowed to make ILL requests'
-      blocked: 'Your account is blocked from making ILL requests'
-      proxy_invalid: 'Proxy user not found in Alma'
+      # Lowercase fragments: Outcome#error_message joins them after "We couldn't send your request:"
+      no_pickup_location: 'no pickup location was given'
+      no_mms_id: 'no record identifier was given'
+      no_holding_id: 'no holding identifier was given'
+      no_user_id: 'no user identifier was given'
+      no_proxy_requests: "proxied requests aren't allowed"
+      ineligible_user_group: 'we can''t request items from other libraries for your account type'
+      blocked: 'there''s a block on your account'
+      proxy_invalid: "we couldn't find that proxy user in Alma"
     illiad:
       comment: '%{comment} - comments submitted by %{user_id}'
       proxy_comment: 'Proxied by %{requester_id}'
@@ -461,7 +703,7 @@ en:
   cataloging_errors:
     form:
       title: "Report a cataloging error"
-      record_info: "Record information"
+      record_title: "Title"
       mms_id: "MMS ID"
       message_label: "Describe the issue"
       instructions: "Please provide details about the error"
@@ -479,12 +721,19 @@ en:
     no_unstem: 'All Fields (No Unstemmed)'
     button:
       label: "Find it"
-    advanced:
-      label: "Advanced"
-    databases: "Databases"
-    more_options: "Advanced search & Databases"
+    placeholder: 'Search the catalog'
     edit:
-      label: 'Edit Search'
+      label: 'Open in advanced search'
+    partner_search:
+      heading: 'Widen your search'
+      button: 'Find it with BorrowDirect'
+      # %{libraries} is the phrase below, linked to the Ivy Plus Libraries Confederation's BorrowDirect page, so the partnership can be checked
+      body_html: 'Search the catalogs of Harvard, Yale, Columbia, more %{libraries}, and beyond with %{borrowdirect}, and have it delivered to Penn.'
+      borrowdirect: 'BorrowDirect'
+      libraries: 'Ivy Plus libraries'
+      # After the button, as small caps; then a plain button whose label is the home page section it jumps to
+      or: 'or'
+      more_link: 'More places to search'
   show:
     citation:
       cited_as: 'Cited as'
@@ -558,21 +807,120 @@ en:
       other: 'Other Title'
     web_links:
       main: 'Online'
+  marc:
+    leader_name: 'Leader, the fixed-length header of the record'
+    fields:
+      '001': 'Control number'
+      '003': 'Control number identifier'
+      '005': 'Date and time of latest transaction'
+      '006': 'Additional material characteristics'
+      '007': 'Physical description fixed field'
+      '008': 'Fixed-length data elements'
+      '010': 'Library of Congress control number'
+      '015': 'National bibliography number'
+      '016': 'National bibliographic agency control number'
+      '020': 'ISBN'
+      '022': 'ISSN'
+      '024': 'Other standard identifier'
+      '028': 'Publisher or distributor number'
+      '035': 'System control number'
+      '040': 'Cataloging source'
+      '041': 'Language code'
+      '042': 'Authentication code'
+      '043': 'Geographic area code'
+      '050': 'Library of Congress call number'
+      '060': 'National Library of Medicine call number'
+      '082': 'Dewey Decimal call number'
+      '100': 'Main entry, personal name'
+      '110': 'Main entry, corporate name'
+      '111': 'Main entry, meeting name'
+      '130': 'Main entry, uniform title'
+      '210': 'Abbreviated title'
+      '222': 'Key title'
+      '240': 'Uniform title'
+      '245': 'Title statement'
+      '246': 'Varying form of title'
+      '247': 'Former title'
+      '250': 'Edition statement'
+      '255': 'Cartographic mathematical data'
+      '260': 'Publication, distribution, etc.'
+      '264': 'Production, publication, distribution, manufacture, and copyright notice'
+      '300': 'Physical description'
+      '310': 'Current publication frequency'
+      '321': 'Former publication frequency'
+      '336': 'Content type'
+      '337': 'Media type'
+      '338': 'Carrier type'
+      '340': 'Physical medium'
+      '362': 'Dates of publication and sequential designation'
+      '490': 'Series statement'
+      '500': 'General note'
+      '501': 'With note'
+      '502': 'Dissertation note'
+      '504': 'Bibliography note'
+      '505': 'Formatted contents note'
+      '506': 'Restrictions on access note'
+      '508': 'Creation and production credits note'
+      '510': 'Citation and references note'
+      '511': 'Participant or performer note'
+      '515': 'Numbering peculiarities note'
+      '520': 'Summary'
+      '521': 'Target audience note'
+      '530': 'Additional physical form available note'
+      '533': 'Reproduction note'
+      '538': 'System details note'
+      '541': 'Immediate source of acquisition note'
+      '546': 'Language note'
+      '550': 'Issuing body note'
+      '555': 'Cumulative index or finding aids note'
+      '561': 'Ownership and custodial history'
+      '580': 'Linking entry complexity note'
+      '583': 'Action note'
+      '588': 'Source of description note'
+      '590': 'Local note'
+      '600': 'Subject added entry, personal name'
+      '610': 'Subject added entry, corporate name'
+      '611': 'Subject added entry, meeting name'
+      '630': 'Subject added entry, uniform title'
+      '648': 'Subject added entry, chronological term'
+      '650': 'Subject added entry, topical term'
+      '651': 'Subject added entry, geographic name'
+      '655': 'Index term, genre or form'
+      '700': 'Added entry, personal name'
+      '710': 'Added entry, corporate name'
+      '711': 'Added entry, meeting name'
+      '730': 'Added entry, uniform title'
+      '740': 'Added entry, uncontrolled related or analytical title'
+      '773': 'Host item entry'
+      '776': 'Additional physical form entry'
+      '780': 'Preceding entry'
+      '785': 'Succeeding entry'
+      '787': 'Other relationship entry'
+      '800': 'Series added entry, personal name'
+      '810': 'Series added entry, corporate name'
+      '830': 'Series added entry, uniform title'
+      '856': 'Electronic location and access'
+      '880': 'Alternate graphic representation'
   staff_view:
-    title: 'Staff View'
-    leader: 'LEADER %{leader}'
-    back: '&laquo; Back to Record'
+    title: 'MARC'
+    last_indexed: 'Indexed for Find on %{date}'
+    leader: 'Leader'
+    back: 'View full record'
   statements:
     harmful_language_html: 'The Penn Libraries is committed to describing library materials using current, accurate, and responsible language. If you discover outdated or inaccurate language, please fill out this <a href="https://faq.library.upenn.edu/ask" target="_blank">feedback form</a> to report it and suggest alternative language.'
+  # The sort options, worded as Digital Collections words its own: the field, then the order after a comma. Short
+  # enough to fit the sidebar's button on one line; the publication date is the date, so it goes unnamed as it does there
   sort:
-    added_date_asc: 'Date Added (old-new)'
-    added_date_desc: 'Date Added (new-old)'
-    creator_asc: 'Author/Creator (a-z)'
-    creator_desc: 'Author/Creator (z-a)'
-    call_num_asc: 'Call Number (a-z)'
-    call_num_desc: 'Call Number (z-a)'
-    publication_date_asc: 'Publication date (old-new)'
-    publication_date_desc: 'Publication date (new-old)'
+    added_date_asc: 'Added, oldest first'
+    added_date_desc: 'Added, newest first'
+    creator_asc: 'Author, A to Z'
+    creator_desc: 'Author, Z to A'
+    call_num_asc: 'Call number, A to Z'
+    call_num_desc: 'Call number, Z to A'
+    publication_date_asc: 'Oldest first'
+    publication_date_desc: 'Newest first'
     relevance: 'Relevance'
-    title_asc: 'Title (a-z)'
-    title_desc: 'Title (z-a)'
+    title_asc: 'Title, A to Z'
+    title_desc: 'Title, Z to A'
+  bookmarks:
+    error: "We couldn't save your bookmark. Please try again."

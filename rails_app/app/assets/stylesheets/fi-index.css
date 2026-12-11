@@ -1,108 +1,87 @@
-#main-container {
-  margin-top: var(--pl-space-l);
+/* Space between the breadcrumb band and the page's content. The home page's first section sets its own. */
+#main-container:not(.fi-home) {
+  margin-top: var(--pl-space-xl);
 }
 
-.blacklight-catalog-index {
-  & #main-container {
-    display: flex;
-    gap: var(--pl-space-l) var(--pl-space-xl);
-    flex-direction: column;
-
-    width: 100%;
-    padding: 0 var(--pl-viewport-margins-gutter, 1em);
-
-    @media (min-width: 820px) {
-      display: grid;
-      grid-template-columns: 18rem 1fr;
-      align-items: start;
-    }
-
-    & h1 {
-      grid-column: 1;
-      grid-row: 1;
-    }
-
-    & #sidebar {
-      width: 100%;
-      grid-column: 1;
-    }
-
-    &:not(.fi-home) #sidebar {
-      grid-row: 2;
-    }
-
-    & #content {
-      grid-column: 2;
-      width: 100%;
-    }
-
-    &:not(.fi-home) #content {
-      grid-row: 2;
-    }
-
-    & .sort-pagination {
-      border-bottom: none;
-    }
-  }
-  
-  & .row:has(#content) {
-    display: contents;
-  }
-
-  & .row:has(#main-flashes) {
-    display: contents;
-
-    & > * {
-      display: contents;
-    }
-  }
-
-  & #sidebar,
-  & #content,
-  & .sort-pagination,
-  & #content > .container {
-    padding: 0 !important;
-    margin: 0 !important;
-  }
+/* More space when the band holds the page's title, to match the space above the footer */
+body:has(.fi-page-intro) #main-container {
+  margin-top: var(--pl-space-2xl);
 }
 
-.fi-constraints-and-sort {
+/* List pages (the shelf, bookmarks) start with a toolbar, which sits closer to the band, as on search results */
+body:is(.blacklight-requests-index, .blacklight-bookmarks-index):has(.fi-page-intro) #main-container {
+  margin-top: var(--pl-space-xl);
+}
+
+/* The results page lays out the sidebar and results as a grid: the count and toolbar on the first row, the sidebar
+   and results on the second, the partner search on the third. fi-search-aside.css adds a third column. */
+.blacklight-catalog-index #main-container:not(.fi-home) {
   display: flex;
-  justify-content: space-between;
+  gap: var(--pl-space-l) var(--pl-space-xl);
+  flex-direction: column;
+  width: 100%;
+  padding: 0 var(--pl-viewport-margins-gutter, 1em);
+}
+
+@media (min-width: 820px) {
+  .blacklight-catalog-index #main-container:not(.fi-home) {
+    display: grid;
+    grid-template-columns: 18rem 1fr;
+    align-items: start;
+  }
+}
+
+.blacklight-catalog-index #main-container h1 {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.blacklight-catalog-index #sidebar {
+  grid-column: 1;
+  grid-row: 2;
+  width: 100%;
+}
+
+.blacklight-catalog-index #content {
+  grid-column: 2;
+  grid-row: 2;
+  width: 100%;
+}
+
+/* Catalog::PartnerSearchComponent */
+.blacklight-catalog-index .fi-deep-search {
+  grid-column: 1 / -1;
+  grid-row: 3;
+}
+
+.blacklight-catalog-index #sidebar,
+.blacklight-catalog-index #content,
+.blacklight-catalog-index #content > .container {
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* No results: a landing page with no sidebar, so no grid */
+.blacklight-catalog-index #main-container.fi-no-results {
+  display: block;
+}
+
+.fi-no-results__search {
+  margin-bottom: var(--pl-space-2xl);
+}
+
+/* Toolbar above the results (Catalog::SearchHeaderComponent): the constraints, then buttons pushed to the right */
+.fi-constraints {
+  display: flex;
   gap: var(--pl-space-m);
   align-self: end;
   flex-wrap: wrap;
   width: 100%;
   align-items: center;
-
-  & .sort-pagination {
-    display: flex;
-    gap: var(--pl-space-xs);
-
-    @media (min-width: 819px) {
-      margin-left: auto !important;
-    }
-
-    & .paginate-section,
-    & .per_page-dropdown {
-      display: none;
-    }
-  }
-
-  & .view-type-group .btn.active {
-    --bs-btn-active-bg: var(--pl-color-bg-accent-emphasis);
-    --bs-btn-active-border-color: var(--pl-color-bg-accent-emphasis);
-    --bs-btn-active-color: var(--pl-color-fg-on-emphasis);
-  }
 }
 
-.sort-dropdown {
-  margin: 0 !important;
-}
-
-.search-widgets {
-  gap: var(--pl-space-s);
-  align-items: center;
+.fi-filter-btn {
+  margin-left: auto;
 }
 
 .document:first-child {
@@ -111,17 +90,12 @@
 }
 
 @media (max-width: 819px) {
-  .blacklight-catalog-index #main-container:not(.fi-home) #sidebar {
+  .blacklight-catalog-index #main-container #sidebar {
     display: none;
   }
+}
 
-  .fi-home {
-    & #content {
-      order: 1 !important;
-    }
-
-    & #sidebar {
-      order: 2 !important;
-    }
-  }
+/* The results count is the page's h1, at the size of the design system's h2 to fit above the sidebar */
+.fi-results__heading {
+  font-size: clamp(var(--pl-font-size-3xl), 1.5cqi + 1.25rem, var(--pl-font-size-4xl));
 }

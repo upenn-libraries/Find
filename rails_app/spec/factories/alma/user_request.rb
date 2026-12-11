@@ -34,6 +34,11 @@ FactoryBot.define do
       request_status { 'ON_HOLD_SHELF' }
     end
 
+    trait :waiting do
+      request_status { 'NOT_STARTED' }
+      place_in_queue { 3 }
+    end
+
     trait :resource_sharing do
       resource_sharing do
         {

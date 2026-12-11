@@ -5,6 +5,9 @@ module Inventory
     module Entry
       # Physical holding class
       class Physical < Base
+        # Call number in Alma availability data for a holding without one
+        NO_CALL_NUMBER = '-'
+
         # @return [String, nil]
         def status
           return Constants::UNAVAILABLE if only_item_requested?
@@ -22,8 +25,15 @@ module Inventory
         # what the status indicates
         # @return [String, nil]
         def human_readable_status_description
-          refined_status.description
+          if status_key == :circulates && description.blank?
+            I18n.t('alma.availability.physical.available.circulates.description_no_call_number')
+          else
+            refined_status.description
+          end
         end
+
+        delegate :key, to: :refined_status, prefix: :status
+        delegate :reserve?, :in_person_only?, to: :refined_status
 
         # @return [String, nil]
         def policy
@@ -34,7 +44,7 @@ module Inventory
 
         # @return [String, nil]
         def description
-          data[:call_number]
+          [data[:call_number]].without(NO_CALL_NUMBER).first.presence
         end
 
         # @return [String, nil]
@@ -93,6 +103,13 @@ module Inventory
           data[:total_items]
         end
 
+        # Number of those items that are available.
+        #
+        # @return [Integer]
+        def available_count
+          count.to_i - data[:non_available_items].to_i
+        end
+
         def physical?
           true
         end
@@ -110,20 +127,16 @@ module Inventory
           first_item.item_data.fetch('requested', false)
         end
 
-        def loaned_via_resource_sharing?
-          !location_policy.resource_sharing_library?
-        end
-
-        # @return [Inventory::LocationPolicy]
-        def location_policy
-          @location_policy ||= location.policy
-        end
-
-        # User-friendly availability status.
+        # User-friendly availability status. The first item is only looked up (an Alma API call) when the status
+        # depends on it: when the holding is unavailable or has a single item.
         #
         # @return [Inventory::List::Entry::Physical::Status]
         def refined_status
-          @refined_status ||= Status.new(status: status, location: location)
+          @refined_status ||= begin
+            single_item = count.to_i == 1
+            item = first_item if single_item || status == Constants::UNAVAILABLE
+            Status.new(status: status, location: location, item: item, single_item: single_item)
+          end
         end
 
         def first_item

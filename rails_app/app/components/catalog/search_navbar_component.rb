@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module Catalog
-  # Overrides component from Blacklight 9.2.1 to pass in local class to search bar component
+  # Overrides component from Blacklight v9.2.1 to pass in local class to search bar component
   class SearchNavbarComponent < Blacklight::SearchNavbarComponent
     def search_bar_component
       search_bar_component_class.new(

@@ -1,35 +1,33 @@
 # frozen_string_literal: true
 
 module Catalog
-  # Extend Blacklight v9.2.1 BookmarkComponent to allow us to customize the markup for usage on the show page
+  # Extends Blacklight v9.2.1 component to render the bookmark as a toggle button, with a custom template
   class BookmarkComponent < Blacklight::Document::BookmarkComponent
-    TOOLTIP_CONTENT_SELECTOR = "[data-checkboxsubmit-target='span']"
-    TOOLTIP_REFRESH_ACTION = 'bookmark.blacklight@document->tooltip#refresh'
-
-    def bookmark_label
-      I18n.t(bookmarked? ? 'blacklight.search.bookmarks.present' : 'blacklight.search.bookmarks.absent')
+    # @param variant [Symbol] :button, or :menu_item for the record's tools menu, with a visible label and no tooltip
+    def initialize(variant: :button, **)
+      super(**)
+      @variant = variant
     end
 
-    def bookmark_label_options
-      options = {
-        class: 'toggle-bookmark-label',
-        data: bookmark_label_data,
-        aria: { label: bookmark_label }
-      }
-      options[:tabindex] = '0' if bookmark_icon
-      options
+    # @return [Boolean]
+    def in_menu?
+      @variant == :menu_item
     end
 
     private
 
-    def bookmark_label_data
-      {
-        checkboxsubmit_target: 'label',
-        controller: 'tooltip',
-        action: TOOLTIP_REFRESH_ACTION,
-        tooltip_content_selector_value: TOOLTIP_CONTENT_SELECTOR,
-        bs_title: bookmark_label
-      }
+    # @return [String]
+    def button_classes
+      in_menu? ? 'fi-bookmark dropdown-item' : 'fi-bookmark btn btn-light'
+    end
+
+    # @return [Hash]
+    def button_data
+      data = { bookmark_target: 'button' }
+      return data if in_menu?
+
+      data.merge(controller: 'tooltip',
+                 bs_title: t(bookmarked? ? 'present' : 'absent', scope: 'blacklight.search.bookmarks'))
     end
   end
 end

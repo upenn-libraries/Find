@@ -1,20 +1,24 @@
-<div class="documents-list <%= @classes %>">
-  <div class="pl-callout pl-callout--success">
-    <% results_sources.each_with_index do |component, i| %>
-      <% source = component.source %>
-      <% if valid?(source) %>
-        <div class="<%= i > 0 ? 'border-top' : '' %>">
-          <%= turbo_frame_tag turbo_id(source),
-                              src: results_path(source: source, query: @query),
-                              data: { controller: 'missing-frame',
-                                      missing_frame_error_value: t('additional_results.missing_frame',
-                                                                   source: source) } do %>
-            <h2 class="pl-h3 mb-0">
-              <%= t('additional_results.header_text.loading_html', source: display_name(source)) %>
-            </h2>
-          <% end %>
-        </div>
-      <% end %>
+<%# Each source loads in a turbo frame, which shows placeholder cards until its results arrive %>
+<div class="fi-additional-results <%= @classes %>">
+  <% results_sources.each_with_index do |component, i| %>
+    <% source = component.source %>
+    <% if valid?(source) %>
+      <div class="<%= i > 0 ? 'pl-margin-t-l' : '' %>">
+        <%= turbo_frame_tag turbo_id(source),
+                            src: results_path(source: source, query: @query),
+                            data: { controller: 'missing-frame',
+                                    missing_frame_error_value: t('additional_results.missing_frame',
+                                                                 source: source) } do %>
+          <ul class="pl-cards pl-reset" aria-hidden="true">
+            <% 3.times do %>
+              <li class="pl-card">
+                <p class="pl-card__heading pl-margin-b-xs"><span class="placeholder placeholder-wave col-9">&nbsp;</span></p>
+                <p class="pl-card__description pl-margin-b-0"><span class="placeholder placeholder-wave col-6">&nbsp;</span></p>
+              </li>
+            <% end %>
+          </ul>
+        <% end %>
+      </div>
     <% end %>
-  </div>
+  <% end %>
 </div>

@@ -1,24 +1,22 @@
-<%= render BreadcrumbsComponent.new do |component| %>
-  <% component.with_breadcrumb(href: root_path) { t('login.breadcrumbs.root') } %>
-  <% component.with_breadcrumb(href: login_path) { t('login.breadcrumbs.base') } %>
-  <% component.with_breadcrumb(active: true) { t('login.breadcrumbs.alma') } %>
-<% end %>
+<% breadcrumb t('login.breadcrumbs.base'), href: login_path %>
+<% breadcrumb t('login.breadcrumbs.alma') %>
 
-<div class="login__container">
-  <h1 class="page__heading"><%= t('login.alma.heading') %></h1>
-  <div class="login__options courtesy-borrower">
+<% page_intro t('login.alma.heading'), t('login.card_html', url: t('urls.help.courtesy_borrowing')) %>
+
+<div class="pl-margin-b-xl">
+  <div class="fi-login__options fi-login__courtesy-borrower pl-margin-y-l">
     <%= form_with(url: user_alma_omniauth_callback_path, method: :post) do |form| %>
-      <div class="mb-3">
+      <div class="pl-margin-b-m">
         <%= form.label(:email, t('login.alma.credentials.email'), { class: 'form-label' }) %>
         <%= form.email_field(:email, { class: 'form-control' }) %>
       </div>
 
-      <div class="mb-3">
+      <div class="pl-margin-b-m">
         <%= form.label :password, t('login.alma.credentials.password'), { class: 'form-label' }%>
         <%= form.password_field(:password, { class: 'form-control' }) %>
       </div>
 
-      <%= submit_tag(t('login.alma.login'), { class: 'pl-button pl-button--accent mt-4' }) %>
+      <%= submit_tag(t('login.alma.login'), { class: 'pl-button pl-button--accent pl-margin-t-l' }) %>
     <% end %>
   </div>
 </div>

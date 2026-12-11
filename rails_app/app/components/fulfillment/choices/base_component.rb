@@ -22,10 +22,16 @@ module Fulfillment
         raise NotImplementedError
       end
 
+      # Subclasses can disable a choice, for example when there is no delivery address
+      # @return [Boolean]
+      def disabled?
+        false
+      end
+
       # Value for radio_button_component slot, rendered by subclass templates
       def default_radio_button_component
         Fulfillment::Choices::RadioButtonComponent.new(
-          checked: checked, holding_id: holding_id, delivery_value: delivery_value
+          checked: checked && !disabled?, holding_id: holding_id, delivery_value: delivery_value, disabled: disabled?
         )
       end
 

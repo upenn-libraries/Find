@@ -45,6 +45,14 @@ module Users
 
     private
 
+    # Sign in, and store the user's name (from the already loaded Alma record) in the session so it can be displayed
+    # without an Alma API call.
+    # @param [User] user
+    def sign_in_and_remember_name(user)
+      sign_in_and_redirect user, event: :authentication
+      session[:full_name] = user.full_name
+    end
+
     # @param [User] user
     # @param [String] kind
     def handle_user(user:, kind:)
@@ -53,7 +61,7 @@ module Users
       user.ils_group = user.alma_record.user_group['value']
 
       if user.save
-        sign_in_and_redirect user, event: :authentication
+        sign_in_and_remember_name(user)
         set_flash_message(:notice, :success, kind: kind) if is_navigational_format?
       else
         set_flash_message(:notice, :failure, kind: kind, reason: user.errors.to_a.join(', ')) if is_navigational_format?

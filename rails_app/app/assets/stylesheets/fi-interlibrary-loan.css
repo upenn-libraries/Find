@@ -2,14 +2,39 @@
 * Find interlibrary loan styles
 */
 
-.interlibrary-loan__scan-or-loanable {
+/* The request forms with the staff proxy form beside them in equal columns, as the record page sets its
+   availability column; on narrow screens the proxy form follows the forms */
+.fi-interlibrary-loan {
+  display: grid;
+  gap: var(--pl-space-xl);
+
+  @media (min-width: 768px) {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+/* Staff proxy: the PennKey field and its button on one line, the field as wide as a PennKey needs */
+.fi-proxy__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--pl-space-s);
+}
+
+.fi-proxy__row .form-control {
+  flex: 1 1 12rem;
+  max-width: 20rem;
+}
+
+.fi-interlibrary-loan__scan-or-loanable {
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
   gap: 0.5rem;
 }
 
-.interlibrary-loan__scan-or-loanable > .btn {
+.fi-interlibrary-loan__scan-or-loanable > .btn {
   display: flex;
   gap: 0.5rem;
 }

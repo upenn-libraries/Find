@@ -93,6 +93,7 @@ RSpec.configure do |config|
 
   # Global Hathi request mock
   config.include Hathi::ApiMocks::Request
+  config.include Library::Info::ApiMocks::Request
 
   # Clean out Solr core before each test.
   config.before do

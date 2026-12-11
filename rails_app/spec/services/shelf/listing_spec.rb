@@ -63,7 +63,7 @@ describe Shelf::Listing do
     end
 
     context 'when filtering entries' do
-      let(:listing) { create(:shelf_listing, entries: entries, filters: [:requests]) }
+      let(:listing) { create(:shelf_listing, entries: entries, filters: [:holds]) }
 
       it 'filters entries' do
         expect(listing.count).to be 2
@@ -86,6 +86,50 @@ describe Shelf::Listing do
 
       it 'returns false' do
         expect(listing.loans?).to be false
+      end
+    end
+  end
+
+  describe '#counts' do
+    let(:listing) { create(:shelf_listing, entries: entries, filters: [:loans]) }
+
+    let(:entries) { [create(:ils_loan), create(:ils_hold), create(:ill_transaction)] }
+
+    it 'counts every kind before filtering, with interlibrary loan requests as holds' do
+      expect(listing.counts).to eq(loans: 1, holds: 2, scans: 0)
+    end
+  end
+
+  describe '#selected_filters' do
+    context 'when some kinds are chosen' do
+      let(:listing) { create(:shelf_listing, entries: entries, filters: [:holds]) }
+
+      it 'returns them' do
+        expect(listing.selected_filters).to eq [:holds]
+      end
+    end
+
+    context 'when every kind is chosen' do
+      it 'returns none' do
+        expect(listing.selected_filters).to be_empty
+      end
+    end
+  end
+
+  describe '#empty_shelf?' do
+    context 'when a filter leaves nothing' do
+      let(:listing) { create(:shelf_listing, entries: [create(:ils_loan)], filters: [:scans]) }
+
+      it 'returns false' do
+        expect(listing.empty_shelf?).to be false
+      end
+    end
+
+    context 'when there are no entries' do
+      let(:entries) { [] }
+
+      it 'returns true' do
+        expect(listing.empty_shelf?).to be true
       end
     end
   end

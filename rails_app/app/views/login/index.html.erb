@@ -1,18 +1,16 @@
-<%= render BreadcrumbsComponent.new do |component| %>
-  <% component.with_breadcrumb(href: root_path) { t('login.breadcrumbs.root') } %>
-  <% component.with_breadcrumb(active: true) { t('login.breadcrumbs.base') } %>
-<% end %>
+<% breadcrumb t('login.breadcrumbs.base') %>
 
-<div class="login__container">
-  <h1 class="page__heading">Log in</h1>
-  <p class="page__lede">Access your library account and Find.</p>
-  <div class="login__options" data-turbo="false">
-    <%= button_to t('login.pennkey'), user_saml_omniauth_authorize_path, class: 'pl-button pl-button--accent' %>
-    <span>Or</span>
-    <%= button_to t('login.alma.name'), user_alma_omniauth_authorize_path,  class: 'pl-button' %>
-    <% if Rails.env.development? %>
-      <span>Or</span>
-      <%= button_to t('login.developer'), user_developer_omniauth_authorize_path, class: 'pl-button' %>
-    <% end %>
-  </div>
+<% page_intro t('login.heading'), t('login.lede') %>
+
+<div class="fi-login__options" data-turbo="false">
+  <%= button_to user_saml_omniauth_authorize_path, class: 'pl-button pl-button--accent' do %>
+    <span class="fi-penn-shield" aria-hidden="true"></span><%= t('login.pennkey') %>
+  <% end %>
+  <span class="fi-login__or"><%= t('login.or') %></span>
+  <%= button_to t('login.alma.name'), user_alma_omniauth_authorize_path, class: 'pl-button' %>
+  <% if Rails.env.development? %>
+    <span class="fi-login__or"><%= t('login.or') %></span>
+    <%= button_to t('login.developer'), user_developer_omniauth_authorize_path, class: 'pl-button' %>
+  <% end %>
 </div>
+<p class="pl-line-length pl-margin-t-l pl-margin-b-0"><%= t('login.card_html', url: t('urls.help.courtesy_borrowing')) %></p>

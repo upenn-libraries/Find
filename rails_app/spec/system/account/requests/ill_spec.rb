@@ -26,7 +26,7 @@ describe 'Account Request ILL form' do
 
     it 'redirects the user and shows an explanatory message with link to ILL guide' do
       expect(page).not_to have_text I18n.t('account.ill.page_lede')
-      expect(page).to have_link 'Interlibrary Loan guide', href: I18n.t('urls.guides.ill')
+      expect(page).to have_link 'See who can use the service and what to do instead', href: I18n.t('urls.guides.ill')
     end
   end
 

@@ -1,0 +1,4 @@
+/* The design system's details, outlined while its summary is hovered, like the default button */
+.pl-details:has(> .pl-details__summary:hover) {
+  border-color: var(--pl-color-fg-subtle);
+}

@@ -1,0 +1,118 @@
+/*
+* Request steps: where a request is on the path from received to returned, one step per line with a connecting line.
+*/
+
+.fi-stepper {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fi-stepper__step {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--pl-space-s);
+  padding-bottom: var(--pl-space-m);
+}
+
+.fi-stepper__step:last-child {
+  padding-bottom: 0;
+}
+
+/* The line from one marker to the next */
+.fi-stepper__step::before {
+  content: '';
+  position: absolute;
+  top: 1.5rem;
+  bottom: 0;
+  left: calc(0.75rem - 0.5px);
+  width: 1px;
+  background: var(--pl-color-fg-subtle);
+}
+
+.fi-stepper__step:last-child::before {
+  display: none;
+}
+
+.fi-stepper__step--complete::before {
+  background: var(--pl-color-fg-default);
+}
+
+.fi-stepper__marker {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1px solid var(--pl-color-fg-subtle);
+  border-radius: 50%;
+  letter-spacing: 0;
+}
+
+.fi-stepper__step--complete .fi-stepper__marker {
+  border-color: var(--pl-color-fg-default);
+}
+
+.fi-stepper__check {
+  display: block;
+}
+
+.fi-stepper__body {
+  padding-top: var(--pl-space-3xs);
+  line-height: 1.35;
+}
+
+.fi-stepper__label {
+  display: block;
+}
+
+.fi-stepper__description {
+  margin-top: var(--pl-space-3xs);
+}
+
+/* The current step is the only colour on the path. It sits in an outlined callout, pulled up so the label stays level
+   with the marker. */
+.fi-stepper__step--current {
+  color: var(--pl-color-fg-info);
+}
+
+.fi-stepper__step--current .fi-stepper__marker {
+  background: var(--pl-color-fg-info);
+  border-color: var(--pl-color-fg-info);
+  color: var(--pl-color-fg-on-emphasis);
+}
+
+.fi-stepper__step--current .fi-stepper__body {
+  margin-top: calc(var(--pl-space-3xs) - var(--pl-space-xs));
+  margin-bottom: 0;
+  padding: var(--pl-space-xs) var(--pl-space-m);
+  background: none;
+  border-color: var(--pl-color-fg-info);
+}
+
+.fi-stepper__step--current .fi-stepper__description {
+  color: var(--pl-color-fg-default);
+}
+
+/* Ready is the step that needs the person: the success colour, and the only callout with a fill */
+.fi-stepper__step--ready {
+  color: var(--pl-color-fg-success);
+}
+
+.fi-stepper__step--ready .fi-stepper__marker {
+  background: var(--pl-color-fg-success);
+  border-color: var(--pl-color-fg-success);
+}
+
+.fi-stepper__step--ready .fi-stepper__body {
+  background: var(--pl-color-bg-success);
+  border-color: var(--pl-color-fg-success);
+}
+
+.fi-stepper__step--ready .fi-stepper__description {
+  color: inherit;
+}

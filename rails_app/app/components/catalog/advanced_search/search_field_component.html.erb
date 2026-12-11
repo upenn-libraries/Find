@@ -7,9 +7,9 @@
                                                                   query: @query,
                                                                   index: @index)) %>
     <% else %>
-  <%= content_tag(:div, class: 'advanced-search-field row mb-3') do %>
-    <%= f.label(:query, @field.display_label('search'), class: 'col-sm-3 col-form-label text-md-right') %>
-      <%= content_tag(:div, class: 'col-sm-9') do %>
+  <%= content_tag(:div, class: 'advanced-search-field fi-advanced__row pl-margin-b-m') do %>
+    <%= f.label(:query, @field.display_label('search'), class: 'fi-advanced__label col-form-label') %>
+      <%= content_tag(:div, class: 'fi-advanced__control') do %>
         <%= f.hidden_field(:field, value: @field.key) %>
         <%= f.text_field(:query, value: @query, class: 'form-control') %>
       <% end %>

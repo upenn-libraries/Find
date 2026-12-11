@@ -1,5 +1,48 @@
-pennlibs_web_version: '1.8.0'
+pennlibs_web_version: '1.9.0-dev.1'
 app_host: 'localhost:3000'
+# Penn's IIIF image server, used for the home page hero's art
+iiif_image_base_url: 'https://iiif-images.library.upenn.edu/iiif/3'
+# Art for the home page hero: `active` names one of the options. Each is a IIIF image with two crops (`region`, and
+# `narrow_region` for narrow screens) as percentages: left, top, width, height. The alt text and caption are in
+# config/locales under home.intro_art.<name>. `yearbook` adds the yearbooks collection to the caption.
+home_intro_art:
+  active: 'reading'
+  yearbooks_url: 'https://digitalcollections.library.upenn.edu/items?f%5Bcollection_ssim%5D%5B%5D=University+of+Pennsylvania+student+yearbooks'
+  options:
+    # "The Campus", from the Class Record of 1926
+    procession:
+      yearbook: true
+      uuid: 'e2c197ab-c428-48c3-873c-4a9a80bbce18'
+      region: 'pct:0,46,100,27.6'
+      narrow_region: 'pct:18.5,14.5,65,62.9'
+      source_url: 'https://digitalcollections.library.upenn.edu/items/76e166da-6bc0-41ea-860b-68c11f03e2c0?asset-id=e2c197ab-c428-48c3-873c-4a9a80bbce18'
+    # A stained glass window, from The Record, 1917
+    traveller:
+      yearbook: true
+      uuid: 'c66ec1d3-12d9-4aa1-82b0-32c9e301e0f3'
+      region: 'pct:0,47,100,24.6'
+      narrow_region: 'pct:20,20,60,51.7'
+      source_url: 'https://digitalcollections.library.upenn.edu/items/0e4f2a9a-ba89-4e4b-a81f-afc6fe29bae1?asset-id=c66ec1d3-12d9-4aa1-82b0-32c9e301e0f3'
+    # A woman reading beneath a round window, from The Record, 1917
+    reading:
+      yearbook: true
+      uuid: 'b795c7f3-69d8-4ef6-b498-4bd28eb28b7e'
+      region: 'pct:0,43.5,100,24.6'
+      narrow_region: 'pct:20,26,60,51.7'
+      source_url: 'https://digitalcollections.library.upenn.edu/items/0e4f2a9a-ba89-4e4b-a81f-afc6fe29bae1?asset-id=b795c7f3-69d8-4ef6-b498-4bd28eb28b7e'
+    # "The Campus" by Lancelot Suckert, from The Record, 1917
+    campus:
+      yearbook: true
+      uuid: '0ac82fa7-bda0-44f7-911a-a07142c41298'
+      region: 'pct:0,46,100,25'
+      narrow_region: 'pct:15.5,16,70,58'
+      source_url: 'https://digitalcollections.library.upenn.edu/items/0e4f2a9a-ba89-4e4b-a81f-afc6fe29bae1?asset-id=0ac82fa7-bda0-44f7-911a-a07142c41298'
+    # A pencil sketch of Weightman Hall, 1923
+    weightman:
+      uuid: 'd6a839db-1f7f-4d7a-8d54-bcf31edbe794'
+      region: 'pct:17,30.5,56,14.6'
+      narrow_region: 'pct:40,27.5,30.5,28'
+      source_url: '/catalog/991851493503681?hld_id=resource_link_45'
 cleanup:
   searches:
     days_old: 4

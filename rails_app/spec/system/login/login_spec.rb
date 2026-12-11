@@ -36,7 +36,7 @@ describe 'login page' do
     context 'when user is a courtesy borrower' do
       it 'they can navigate to the courtesy borrower login page' do
         click_on(I18n.t('login.alma.name'))
-        expect(page).to have_selector('h1.page__heading', text: I18n.t('login.alma.heading'))
+        expect(page).to have_selector('h1', text: I18n.t('login.alma.heading'))
       end
     end
   end
@@ -50,7 +50,8 @@ describe 'login page' do
       allow(Inventory::Item).to receive(:find_all).and_return([create(:item)])
       page.document.synchronize do
         visit solr_document_path(print_monograph_bib)
-        click_on I18n.t('requests.form.log_in_to_request_item')
+        # The record has two copies, each with the button
+        click_on I18n.t('requests.form.log_in_to_request_item'), match: :first
         click_on I18n.t('login.pennkey')
       end
     end

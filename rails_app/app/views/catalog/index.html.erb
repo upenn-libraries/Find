@@ -6,6 +6,8 @@
 
 <% conf = blacklight_config.view_config(document_index_view_type) %>
 
+<%# No sidebar without results: catalog/_search_results renders a landing page instead %>
+<% if has_search_parameters? && !@response.empty? %>
 <%# Sidebar content for desktop (>= 820px) %>
 <% content_for(:sidebar) do %>
   <%= render conf.sidebar_component.new(blacklight_config: blacklight_config,
@@ -23,9 +25,11 @@
     <div class="offcanvas-body">
       <%= render conf.sidebar_component.new(blacklight_config: blacklight_config,
                                             response: @response,
-                                            view_config: conf) %>
+                                            view_config: conf,
+                                            context: :offcanvas) %>
     </div>
   </div>
+<% end %>
 <% end %>
 
 <% unless has_search_parameters? %>

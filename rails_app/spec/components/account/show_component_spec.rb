@@ -24,6 +24,18 @@ describe Account::ShowComponent, type: :components do
     expect(rendered).to have_link(href: ill_new_request_path)
   end
 
+  it 'renders the log out card' do
+    expect(rendered).to have_button(I18n.t('header.sign_out')).and have_text(I18n.t('menu.log_out_description'))
+  end
+
+  context 'when the name is known' do
+    let(:rendered) { render_inline(described_class.new(user: user, name: 'First Last')) }
+
+    it 'says who is logged in' do
+      expect(rendered).to have_text I18n.t('menu.log_out_description_named', name: 'First Last')
+    end
+  end
+
   context 'when user is a courtesy borrower' do
     let(:user) { create(:user, :courtesy_borrower) }
 

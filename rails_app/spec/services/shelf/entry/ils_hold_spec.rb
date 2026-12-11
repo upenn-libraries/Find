@@ -54,8 +54,8 @@ describe Shelf::Entry::IlsHold do
     end
 
     context 'when not on hold shelf' do
-      it 'returns request status' do
-        expect(hold.status).to match(/^#{alma_hold.request_status.tr('_', ' ')}$/i)
+      it 'says it is a hold rather than showing the Alma status' do
+        expect(hold.status).to eql I18n.t('account.shelf.kinds.hold')
       end
     end
   end
@@ -145,6 +145,44 @@ describe Shelf::Entry::IlsHold do
   describe '#ill_transaction?' do
     it 'returns false' do
       expect(hold.ill_transaction?).to be false
+    end
+  end
+
+  describe '#step' do
+    it 'returns in progress for a hold in process' do
+      expect(hold.step).to eq Shelf::Step::IN_PROGRESS
+    end
+
+    it 'says it is coming from the shelves' do
+      expect(hold.step_detail).to eq :from_shelves
+    end
+
+    context 'when on the hold shelf' do
+      let(:alma_hold) { create(:alma_hold, :on_hold_shelf) }
+
+      it 'returns ready' do
+        expect(hold.step).to eq Shelf::Step::READY
+      end
+    end
+  end
+
+  describe '#pickup_library_code' do
+    it 'returns the Alma library code for the pickup location' do
+      expect(hold.pickup_library_code).to eql 'VanPeltLib'
+    end
+  end
+
+  describe '#pickup_by_at' do
+    it 'returns nil when not on the hold shelf' do
+      expect(hold.pickup_by_at).to be_nil
+    end
+
+    context 'when on the hold shelf' do
+      let(:alma_hold) { create(:alma_hold, :on_hold_shelf) }
+
+      it 'returns the expiry date' do
+        expect(hold.format_date(hold.pickup_by_at)).to eql '04/20/24'
+      end
     end
   end
 end

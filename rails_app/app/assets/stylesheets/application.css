@@ -48,6 +48,7 @@
 @import url('bs-dropdown.css');
 @import url('bs-modal.css');
 @import url('bs-tooltip.css');
+@import url('bs-placeholder.css');
 
 /**
 * Blacklight (prefix: "bl-")
@@ -71,6 +72,9 @@
 @import url('fi-index.css');
 @import url('fi-search-bar.css');
 @import url('fi-document.css');
+@import url('fi-button.css');
+@import url('fi-details.css');
+@import url('fi-advanced-search.css');
 @import url('fi-facet.css');
 @import url('fi-inventory.css');
 @import url('fi-pagination.css');
@@ -79,10 +83,16 @@
 @import url('fi-interlibrary-loan.css');
 @import url('fi-login-page.css');
 @import url('fi-marc-view.css');
+@import url('fi-toolbar.css');
 @import url('fi-callout.css');
-@import url('fi-card.css');
 @import url('fi-web-components.css');
 @import url('fi-search-list-element.css');
 @import url('fi-fixes.css');
-@import url('fi-breadcrumb.css');
+@import url('fi-menu.css');
 @import url('fi-feedback.css');
+@import url('fi-stepper.css');
+@import url('fi-icon.css');
+@import url('fi-shelf.css');
+@import url('fi-search-aside.css');
+@import url('fi-sort.css');
+@import url('fi-popover.css');

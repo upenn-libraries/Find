@@ -11,6 +11,8 @@ class InventoryController < ApplicationController
   # GET /inventory/:id/brief
   # Returns brief inventory information for a record.
   def brief
+    # Let the browser cache availability briefly, to save Alma API calls when returning to a results page.
+    expires_in 2.minutes, public: false
     respond_to do |format|
       format.html { render(Inventory::BriefComponent.new(document: @document), layout: false) }
     end
@@ -38,7 +40,8 @@ class InventoryController < ApplicationController
         render(Inventory::PhysicalDetailComponent.new(
                  holding: Inventory::Holding.find(
                    mms_id: params[:id], holding_id: params[:holding_id]
-                 )
+                 ),
+                 coverage: params[:coverage]
                ), layout: false)
       end
     end

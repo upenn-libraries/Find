@@ -1,0 +1,47 @@
+<div class="fi-inventory" data-controller="search-list inventory-list">
+  <%# The inventory-list controller runs the button, not the accordion's data-pl-accordion-toggle, which reads
+      "collapse" as soon as one option is open. %>
+  <div class="fi-toolbar fi-toolbar--bottom pl-margin-b-s">
+    <h2 class="pl-caps pl-margin-0 pl-padding-x-m"><%= t('inventory.show.heading', count: count) %></h2>
+    <% if count > 1 %>
+      <button type="button" class="pl-button fi-options__compare" aria-expanded="false" aria-controls="inventory-options"
+              data-inventory-list-target="toggle" data-action="inventory-list#toggleAll"
+              data-expand-label="<%= t('inventory.show.expand_all') %>"
+              data-collapse-label="<%= t('inventory.show.collapse_all') %>"><%= t('inventory.show.expand_all') %></button>
+    <% end %>
+  </div>
+  <%= @notice %>
+
+  <div class="fi-search-list pl-margin-b-m d-none" data-search-list-target="search">
+    <input
+      type="text"
+      class="form-control fi-search-list__input"
+      placeholder="<%= t('inventory.show.filter_list') %>"
+      aria-label="<%= t('inventory.show.filter_list') %>"
+      data-action="input->search-list#search"
+      data-search-list-target="input"
+    >
+    <small
+      class="text-muted d-none fi-search-list__description"
+      data-search-list-target="description"
+      aria-live="polite">
+    </small>
+  </div>
+
+  <%# Design system accordion: https://designsystem.library.upenn.edu/patterns/accordion/ %>
+  <pennlibs-accordion id="inventory-options" class="pl-flex pl-flex-col pl-gap-m">
+    <% @inventory.each do |entry| %>
+      <%= render Inventory::Full::OptionComponent.new(entry: entry, user: @user, open: open?(entry)) %>
+    <% end %>
+  </pennlibs-accordion>
+
+  <%= turbo_frame_tag 'hathi_frame', src: hathi_link_inventory_path,
+                      loading: 'lazy',
+                      class: 'pl-block',
+                      data: { controller: 'missing_frame',
+                              missing_frame_error_value: I18n.t('inventory.hathi.missing_frame') } %>
+
+  <% unless complete? %>
+    <p class="pl-callout pl-margin-t-m pl-margin-b-0"><%= t('inventory.incomplete_inventory') %></p>
+  <% end %>
+</div>

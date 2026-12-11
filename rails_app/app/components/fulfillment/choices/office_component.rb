@@ -12,6 +12,11 @@ module Fulfillment
       def office_address
         @office_address ||= user.office_delivery_address
       end
+
+      # @return [Boolean]
+      def disabled?
+        office_address.blank?
+      end
     end
   end
 end

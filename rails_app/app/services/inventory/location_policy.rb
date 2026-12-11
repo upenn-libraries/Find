@@ -25,7 +25,8 @@ module Inventory
       },
       Constants::UNAVAILABLE_KEY => {
         aeon_offsite: :appointment,
-        aeon_onsite: :appointment
+        aeon_onsite: :appointment,
+        restricted_onsite: :unrequestable
       }
     }.freeze
 

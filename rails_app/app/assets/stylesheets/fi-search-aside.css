@@ -1,0 +1,135 @@
+/*
+* Search aside ("Beyond the catalog"): results from other sources beside the catalog results (shared/_search_aside).
+* From 1080px it is a third column of the results grid (fi-index.css). Below that it is a Bootstrap offcanvas.
+*/
+.fi-search-aside {
+  --bs-offcanvas-width: min(90vw, 400px);
+}
+
+@media (min-width: 1080px) {
+  /* The third column, unless the aside has been hidden with the toolbar button */
+  .blacklight-catalog-index #main-container:has(.fi-search-aside:not(.fi-search-aside--hidden)) {
+    grid-template-columns: 18rem 1fr 18rem;
+  }
+
+  /* The toolbar spans the results and the aside, which starts on the row below */
+  .blacklight-catalog-index #main-container:has(.fi-search-aside:not(.fi-search-aside--hidden)) .fi-constraints {
+    grid-column: 2 / -1;
+  }
+
+  /* Bootstrap's responsive offcanvas classes stop at its own breakpoints, so undo the offcanvas here */
+  .fi-search-aside.offcanvas {
+    --bs-offcanvas-border-width: 0;
+    position: static;
+    display: block;
+    grid-column: 3;
+    grid-row: 2;
+    align-self: start;
+    width: auto;
+    max-width: none;
+    z-index: auto;
+    visibility: visible;
+    background-color: transparent;
+    transform: none;
+    transition: none;
+  }
+
+  .fi-search-aside .offcanvas-header {
+    display: none;
+  }
+
+  .fi-search-aside .offcanvas-body {
+    padding: 0;
+    overflow: visible;
+  }
+
+  .fi-search-aside.fi-search-aside--hidden {
+    display: none;
+  }
+}
+
+/* Toolbar button that shows and hides the aside (aside_toggle_controller.js). Same square as the other toolbar
+   icon buttons (bl-constraint.css). */
+.fi-aside-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--fi-control-height);
+  height: var(--fi-control-height);
+  margin-left: auto;
+  padding: 0;
+}
+
+/* One icon for each state */
+.fi-aside-toggle[aria-expanded="true"] .fi-aside-toggle__show,
+.fi-aside-toggle[aria-expanded="false"] .fi-aside-toggle__hide {
+  display: none;
+}
+
+/* On small screens the filters button comes first and takes the auto margin */
+@media (max-width: 819.98px) {
+  .fi-filter-btn + .fi-aside-toggle {
+    margin-left: 0;
+  }
+}
+
+/* One source's results: a details element with the source in its summary and its top results as cards.
+   The summary matches the sort button and the facet headings. */
+.fi-search-aside__summary {
+  line-height: 1.5;
+}
+
+/* pl-h4 does not reset the h2's font, colour and line height */
+.fi-search-aside__heading {
+  align-self: baseline;
+  font-family: var(--pl-font-family);
+  font-size: var(--pl-font-size-m);
+  font-weight: 500;
+  color: var(--pl-color-fg-default);
+  line-height: inherit;
+}
+
+/* The number of results, at the right of the summary. A placeholder shows until it loads. */
+.fi-search-aside__count {
+  align-self: baseline;
+  margin-left: auto;
+}
+
+.fi-search-aside__count .placeholder {
+  display: inline-block;
+  width: 2rem;
+}
+
+/* One card per row, in smaller type than the catalog results */
+.fi-search-aside__tool .pl-cards {
+  --pl-cards-min-width: 100%;
+  gap: var(--pl-space-m);
+}
+
+.fi-search-aside__tool .pl-card__heading {
+  font-size: var(--pl-font-size-m);
+  font-weight: 500;
+}
+
+.fi-search-aside__tool .pl-card__link {
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.fi-search-aside__tool .pl-card__link:hover {
+  text-decoration: underline;
+  text-decoration-thickness: var(--pl-link-hover-text-decoration-thickness);
+}
+
+.fi-search-aside__tool .pl-card__description {
+  font-size: var(--pl-font-size-s);
+}
+
+/* The link to all results on the left, the info button on the right */
+.fi-search-aside__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pl-space-xs);
+  margin-top: var(--pl-space-m);
+}

@@ -14,10 +14,11 @@ module Inventory
       @document = document
     end
 
-    # Determine the number of "skeleton" entries to render
+    # Determine the number of "skeleton" entries to render. At least one, so records with only resource links
+    # (inventory_count of 0) still show a placeholder while the frame loads.
     # @return [Integer]
     def skeleton_entry_count
-      [document.inventory_count, Inventory::List::DEFAULT_LIMIT].min
+      [[document.inventory_count, 1].max, Inventory::List::DEFAULT_LIMIT].min
     end
 
     # Get "full text link" (856 with indicator 0 or 1) values and render them using the

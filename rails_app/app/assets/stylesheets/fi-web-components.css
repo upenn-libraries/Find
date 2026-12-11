@@ -2,18 +2,106 @@
 * Find web components styles
 */
 
+pennlibs-hero {
+  display: block;
+}
+
 pennlibs-header {
   --max-width: calc(1080px - 1.5rem);
+  --pl-header-end-basis: 36rem;
 }
 
-pennlibs-header:not(.hydrated) {
+/*
+ * Until a design system component has rendered (Stencil then adds the `hydrated` class), it holds the size it will
+ * render at, so that the page doesn't jump.
+ */
+
+/* The light header shows its background at its measured heights, which change if the header's contents do. Its
+   search and menu wait for the header to place them. */
+pennlibs-header:not([theme="dark"]):not(.hydrated) {
   display: block;
-  height: 87.5px;
-  opacity: 0;
+  visibility: visible;
+  height: 175px;
+  overflow: hidden;
+
+  @media (min-width: 621px) {
+    height: 150px;
+  }
+
+  @media (min-width: 1140px) {
+    height: 88px;
+  }
 }
 
-@media (max-width: 920px) {
-  pennlibs-header:not(.hydrated) {
-    height: 70px;
+pennlibs-header:not([theme="dark"]):not(.hydrated) > [slot] {
+  display: none;
+}
+
+/* A copy of the header's logo row (Catalog::HeaderComponent), shown over the header until it has rendered */
+.fi-header-fallback {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--pl-space-xs) var(--pl-space-m);
+  max-width: var(--pl-viewport-margins-max-width);
+  margin: 0 auto;
+  padding: 1em var(--pl-viewport-margins-gutter, 1em);
+
+  @media (max-width: 620px) {
+    row-gap: var(--pl-space-s);
+  }
+
+  &:has(+ pennlibs-header.hydrated) {
+    display: none;
+  }
+}
+
+.fi-header-fallback__home {
+  line-height: 0;
+}
+
+.fi-header-fallback__logo {
+  width: 260px;
+  height: auto;
+
+  @media (max-width: 620px) {
+    width: 220px;
+  }
+}
+
+.fi-header-fallback__name.fi-header-fallback__name {
+  color: var(--pl-color-penn-blue);
+  font-family: var(--pl-font-family);
+  font-size: clamp(1.5rem, 1.5vw + 1.25rem, 1.65rem);
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+
+  @media (max-width: 620px) {
+    flex-basis: 100%;
+  }
+}
+
+/* The hero's default height */
+pennlibs-hero:not(.hydrated) {
+  height: 32rem;
+  overflow: hidden;
+}
+
+/* Expand text shows its text before it renders. It clamps only text that runs two lines past its limit (3 lines by
+   default), so hold it to two lines more than its limit. */
+pennlibs-expand-text:not(.hydrated) {
+  visibility: visible;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+  overflow: hidden;
+
+  &[lines="2"] {
+    -webkit-line-clamp: 4;
   }
 }

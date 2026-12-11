@@ -115,12 +115,12 @@ describe Shelf::Entry::IllTransaction do
     end
   end
 
-  describe '#expiry_date' do
+  describe '#expires_at' do
     context 'when pdf scan available' do
       let(:illiad_transaction) { create(:illiad_request, :scan_with_pdf_available) }
 
-      it 'returns expected date' do
-        expect(transaction.expiry_date).to eql '04/14/24'
+      it 'returns the last day of the download window' do
+        expect(transaction.expires_at).to eql(transaction.date + described_class::DOWNLOAD_WINDOW)
       end
     end
 
@@ -128,7 +128,7 @@ describe Shelf::Entry::IllTransaction do
       let(:illiad_transaction) { create(:illiad_request, :scan) }
 
       it 'returns nil' do
-        expect(transaction.expiry_date).to be_nil
+        expect(transaction.expires_at).to be_nil
       end
     end
   end
@@ -166,6 +166,118 @@ describe Shelf::Entry::IllTransaction do
         transaction.pdf
         expect(stub).to have_been_requested
       end
+    end
+  end
+
+  describe '#pdf_size' do
+    let(:pdf_url) { "#{Shelf::Entry::IllTransaction::PDF_SCAN_LOCATION}#{transaction.id}.pdf" }
+
+    context 'when pdf is not available for download' do
+      it 'returns nil without contacting Illiad' do
+        stub = stub_request(:head, pdf_url)
+        expect(transaction.pdf_size).to be_nil
+        expect(stub).not_to have_been_requested
+      end
+    end
+
+    context 'when pdf is available' do
+      let(:illiad_transaction) { create(:illiad_request, :scan_with_pdf_available) }
+
+      it 'returns size reported by Illiad server' do
+        stub_request(:head, pdf_url).to_return(headers: { 'Content-Length' => '148545' })
+        expect(transaction.pdf_size).to be 148_545
+      end
+
+      it 'returns nil when Illiad server does not respond' do
+        stub_request(:head, pdf_url).to_timeout
+        expect(transaction.pdf_size).to be_nil
+      end
+    end
+  end
+
+  describe '#step' do
+    context 'when a scan is being made' do
+      let(:illiad_transaction) { create(:illiad_request, :scan, TransactionStatus: 'Awaiting Copyright Clearance') }
+
+      it 'returns received' do
+        expect(transaction.step).to eq Shelf::Step::RECEIVED
+      end
+    end
+
+    context 'when a scan has been delivered' do
+      let(:illiad_transaction) { create(:illiad_request, :scan, TransactionStatus: 'Delivered to Web') }
+
+      it 'returns ready' do
+        expect(transaction.step).to eq Shelf::Step::READY
+      end
+    end
+
+    context 'when a request for a physical item has a mapped status' do
+      let(:illiad_transaction) { create(:illiad_request, :loan, TransactionStatus: 'Request Sent') }
+
+      it 'returns the matching step' do
+        expect(transaction.step).to eq Shelf::Step::IN_PROGRESS
+      end
+    end
+
+    context 'when a request for a physical item is in an internal processing queue' do
+      it 'returns received' do
+        expect(transaction.step).to eq Shelf::Step::RECEIVED
+      end
+    end
+
+    context 'when a request for a physical item has an unknown status' do
+      let(:illiad_transaction) { create(:illiad_request, :loan, TransactionStatus: 'Something New') }
+
+      it 'returns nil' do
+        expect(transaction.step).to be_nil
+      end
+    end
+
+    context 'when a borrow direct loan has been shipped' do
+      let(:illiad_transaction) { create(:illiad_request, :completed_borrow_direct_loan) }
+
+      it 'returns in progress' do
+        expect(transaction.step).to eq Shelf::Step::IN_PROGRESS
+      end
+
+      it 'says it is on its way' do
+        expect(transaction.step_detail).to eq :on_its_way
+      end
+    end
+  end
+
+  describe '#kind' do
+    context 'with a request to loan' do
+      let(:illiad_transaction) { create(:illiad_request, :loan) }
+
+      it 'returns hold' do
+        expect(transaction.kind).to eq :hold
+      end
+    end
+
+    context 'with a request to scan' do
+      let(:illiad_transaction) { create(:illiad_request, :scan) }
+
+      it 'returns scan' do
+        expect(transaction.kind).to eq :scan
+      end
+    end
+  end
+
+  describe '#path' do
+    context 'with a request to scan' do
+      let(:illiad_transaction) { create(:illiad_request, :scan) }
+
+      it 'stops at ready' do
+        expect(transaction.path).to eq Shelf::Step::SCAN_PATH
+      end
+    end
+  end
+
+  describe '#system_status' do
+    it 'returns the raw Illiad status' do
+      expect(transaction.system_status).to eql illiad_transaction.status
     end
   end
 

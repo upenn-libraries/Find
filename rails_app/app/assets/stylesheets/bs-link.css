@@ -9,7 +9,9 @@ a {
   --bs-link-hover-color: var(--pl-color-fg-accent);
   --bs-link-hover-color-rgb: 14, 86, 150;
 
+  /* Bootstrap's underline shorthand resets the thickness the design system sets, so set it again */
   text-underline-offset: var(--pl-link-text-underline-offset);
+  text-decoration-thickness: var(--pl-link-text-decoration-thickness);
 }
 
 a:hover {
