@@ -2,6 +2,10 @@
 * Find print stylesheet
 */
 
+html {
+  background: none;
+}
+
 body {
   max-width: 8.5in;
 }
@@ -17,7 +21,7 @@ body {
   --font-size-body: 11pt;
   --font-size-sm: 10pt;
 
-  --font-sans-serif: Arial, Helvetica, sans-serif;
+  --font-sans-serif: var(--pl-font-family), Arial, Helvetica, sans-serif;
 
   --font-size: var(--font-size-body);
   --font-family: var(--font-sans-serif);
@@ -67,13 +71,23 @@ body {
   line-height: var(--line-height);
 }
 
-h1, .h1 {
-  font-size: var(--font-size-h1);
-  font-weight: normal;
+/* Headings in the sans and the text color, without the design system's rule under them */
+.pl-typeset :is(h1, h2, .pl-h1, .pl-h2) {
+  background-image: none;
+  color: var(--print-text-color);
+  font-family: var(--font-family);
 }
 
-h2, .h2 {
+.pl-typeset :is(h1, .pl-h1) {
+  font-size: var(--font-size-h1);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* Not headings set in the design system's small caps, which keep their own size */
+.pl-typeset :is(h2, .pl-h2):not(.pl-caps, .pl-caps--subtle) {
   font-size: var(--font-size-h2);
+  line-height: 1.2;
 }
 
 h3, .h3 {
@@ -95,7 +109,7 @@ h6, .h6 {
 
 .fi-page-heading {
   font-size: var(--font-size-h1);
-  font-weight: normal;
+  font-weight: 600;
 }
 
 a,
@@ -105,10 +119,34 @@ a:hover {
   text-decoration-color: var(--print-text-color);
 }
 
-/* Design system components */
+/* Design system components, and the cookie banner */
 pennlibs-footer,
-pennlibs-chat {
+pennlibs-feedback,
+pennlibs-chat,
+#onetrust-consent-sdk {
   display: none;
+}
+
+/* The band under the header: no background, no breadcrumb */
+.pl-bg-subtle-fade {
+  background: none;
+}
+
+.pl-breadcrumb {
+  display: none;
+}
+
+/* Less space around the page title than on screen */
+.fi-page-intro {
+  padding-block: var(--pl-space-m) 0;
+}
+
+.fi-page-intro h1 {
+  margin-bottom: 0;
+}
+
+body:has(.fi-page-intro) #main-container {
+  margin-top: var(--pl-space-l);
 }
 
 pennlibs-header {
@@ -162,14 +200,19 @@ dd {
 }
 
 /* Results list */
-.blacklight-catalog-index .constraints-container a.btn,
-.blacklight-bookmarks-index .constraints-container a.btn {
+.blacklight-catalog-index .constraints-container .pl-button--icon,
+.blacklight-catalog-index .constraints-container .pl-applied-filter__icon,
+.blacklight-bookmarks-index .constraints-container .pl-button--icon,
+.blacklight-bookmarks-index .constraints-container .pl-applied-filter__icon {
   display: none;
 }
 
 .blacklight-catalog-index .paginate-section,
 .blacklight-catalog-index .fi-sort,
 .blacklight-catalog-index .fi-aside-toggle,
+.blacklight-catalog-index .fi-filter-btn,
+.blacklight-catalog-index .fi-search-aside,
+.blacklight-catalog-index .fi-deep-search,
 .blacklight-bookmarks-index .fi-toolbar {
   display: none;
 }
@@ -209,12 +252,15 @@ dd {
   display: block;
 }
 
-.blacklight-catalog-show .fi-record__actions {
+.blacklight-catalog-show .fi-record__actions,
+.blacklight-catalog-show .fi-bookmark {
   display: none;
 }
 
-/* Inventory (sidebar) */
-.blacklight-catalog-show .fi-inventory .fi-search-list {
+/* Inventory: no filter, compare button or request actions */
+.blacklight-catalog-show .fi-inventory .fi-search-list,
+.blacklight-catalog-show .fi-inventory .fi-options__compare,
+.blacklight-catalog-show .fi-inventory .fi-inventory__action {
   display: none;
 }
 
@@ -234,17 +280,12 @@ dd {
   margin: 0;
 }
 
-.blacklight-catalog-show .document .fi-location-details {
+.blacklight-catalog-show .fi-location-details {
   background: transparent;
 }
 
-.blacklight-catalog-show .document .fi-location-details .fi-library-hours a,
-.blacklight-catalog-show .document .fi-location-details .fi-library-url {
-  display: none;
-}
-
-.blacklight-catalog-show .document .fi-fulfillment,
-.blacklight-catalog-show .document a.btn {
+.blacklight-catalog-show .fi-location-details .fi-library-hours a,
+.blacklight-catalog-show .fi-location-details .fi-library-url {
   display: none;
 }
 
@@ -257,12 +298,6 @@ dd {
   break-inside: avoid;
   color: var(--print-text-color);
   margin-top: 0.25rem;
-}
-
-.blacklight-catalog-show .document [class*="fi-inventory__"] {
-  color: var(--print-text-color);
-  font-size: var(--font-size);
-  line-height: var(--line-height);
 }
 
 /* Account */

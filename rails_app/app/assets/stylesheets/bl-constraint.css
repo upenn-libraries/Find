@@ -1,20 +1,12 @@
 /*
- * Blacklight constraint/filter customizations
+ * The bar of applied filters above results (Blacklight's constraints)
  */
 
-/* One height for every control in the results toolbar, the same as the sort button and the facet headings: a line of
-   text at Bootstrap's button line height, the design system's vertical padding, and a border on each side */
-.fi-constraints,
 .constraints-container {
-  --fi-control-height: calc(1.5rem + 2 * var(--pl-space-xs) + 2px);
-}
-
-.constraints-container {
-  align-items: baseline;
+  align-items: center;
   align-self: end;
   gap: var(--pl-space-xs);
   margin: 0 !important;
-  --bl-constraint-remove-hover-bg: var(--pl-color-bg-subtle);
 }
 
 .constraints-container > h2 {
@@ -40,83 +32,12 @@
   content: none;
 }
 
-.constraint {
-  position: relative;
-  margin: 0 !important;
+/* The pills are the design system's applied filter (pl-applied-filter). In the search history a pill is plain text,
+   with nothing to remove. */
+.fi-applied-filter--fixed {
+  cursor: default;
 }
 
-.constraint .btn {
-  border: none;
-  height: var(--fi-control-height);
-  padding-block: 0;
-}
-
-.constraint .remove {
-  position: static;
-  display: flex;
-  align-items: center;
-  padding-left: var(--pl-space-2xs) !important;
-}
-
-.constraint .remove::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: var(--pl-border-radius);
-}
-
-.constraint .remove:hover::after {
-  border: 1px solid var(--pl-color-fg-subtle);
-}
-
-.constraint .remove:active {
-  color: var(--pl-color-fg-default);
-}
-
-.constraint .remove .bi {
-  width: 0.875em;
-  height: 0.875em;
-}
-
-.constraint .remove .blacklight-icons-remove {
-  margin-bottom: 0.025em;
-  padding-top: 2px;
-}
-
-/* The label is stacked above the value. It has the design system's pl-caps--subtle class, made a step smaller here
-   so both lines fit the control height. */
-.constraint .filter-name {
-  font-size: 0.675rem;
-  line-height: 1.1;
-}
-
-.constraint .filter-name::after {
-  display: none !important;
-  content: "";
-}
-
-.constraint .constraint-value {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 0;
-  font-weight: 600;
-  padding-inline-end: var(--pl-space-xs);
-}
-
-.constraint .filter-value {
-  font-weight: 400;
-  line-height: 1;
-}
-
-/* Square icon buttons */
-.fi-edit-search,
-.catalog_startOverLink {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--fi-control-height);
-  height: var(--fi-control-height);
-  padding: 0;
+.fi-applied-filter--fixed:hover {
+  box-shadow: none;
 }

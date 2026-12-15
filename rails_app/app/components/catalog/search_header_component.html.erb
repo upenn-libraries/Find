@@ -16,11 +16,11 @@
   </button>
 
   <% if helpers.search_aside? %>
-    <button type="button" class="btn btn-light fi-aside-toggle" aria-expanded="<%= !helpers.search_aside_hidden? %>" aria-controls="search-aside"
-            aria-label="<%= t('search_aside.heading') %>" data-bs-title="<%= t('search_aside.heading') %>"
-            data-controller="aside-toggle tooltip" data-action="aside-toggle#toggle">
-      <%= helpers.untitled_icon(:panel_right_close, css_class: 'fi-aside-toggle__hide') %>
-      <%= helpers.untitled_icon(:panel_right_open, css_class: 'fi-aside-toggle__show') %>
+    <button type="button" class="pl-button pl-button--icon pl-search-aside-toggle fi-aside-toggle pl-tooltip" aria-expanded="<%= !helpers.search_aside_hidden? %>" aria-controls="search-aside"
+            aria-label="<%= t('search_aside.heading') %>" data-tooltip="<%= t('search_aside.heading') %>"
+            data-controller="aside-toggle" data-action="aside-toggle#toggle">
+      <%= helpers.untitled_icon(:panel_right_close, css_class: 'pl-search-aside-toggle__hide') %>
+      <%= helpers.untitled_icon(:panel_right_open, css_class: 'pl-search-aside-toggle__show') %>
     </button>
   <% end %>
 </nav>

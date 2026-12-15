@@ -148,10 +148,10 @@ describe 'Catalog Index Page' do
       end
     end
 
-    it 'explains Articles+ from the aside' do
-      click_on I18n.t('search_aside.articles.about_label')
-      expect(page).to have_text I18n.t('search_aside.articles.about')
-      expect(page).to have_link I18n.t('search_aside.articles.about_guide')
+    it 'links to the Articles+ guide from the aside' do
+      within('aside.fi-search-aside') do
+        expect(page).to have_link I18n.t('search_aside.articles.guide'), href: I18n.t('urls.guides.articles')
+      end
     end
 
     it 'counts the Articles+ results in the aside heading' do

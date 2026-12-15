@@ -3,7 +3,7 @@
                     loading: 'lazy',
                     data: { controller: 'missing-frame', missing_frame_error_value: t('requests.form.missing_frame') } do %>
   <% if button_only? %>
-    <div class="request-buttons" aria-hidden="true">
+    <div aria-hidden="true">
       <button class="pl-button pl-button--success" disabled><%= button_label %></button>
     </div>
   <% elsif item_select? %>

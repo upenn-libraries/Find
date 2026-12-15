@@ -42,7 +42,7 @@ describe 'Account Shelf index page' do
     it 'shows the renew all button as unavailable, with the reason' do
       button = find_button(I18n.t('account.shelf.renew_all.button'))
       expect(button['aria-disabled']).to eq 'true'
-      expect(button['data-bs-title']).to eq I18n.t('account.shelf.renew_all.unavailable')
+      expect(button['data-tooltip']).to eq I18n.t('account.shelf.renew_all.unavailable')
     end
   end
 

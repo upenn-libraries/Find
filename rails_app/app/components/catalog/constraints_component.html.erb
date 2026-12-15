@@ -27,12 +27,12 @@
     <%= constraints %>
   <% end %>
 
-  <div>
+  <div class="pl-flex pl-gap-xs">
     <% if @edit_search %>
       <%= link_to advanced_search_catalog_path(@search_state.params),
-        class: 'btn btn-light fi-edit-search',
+        class: 'pl-button pl-button--icon fi-edit-search pl-tooltip',
         aria: { label: t('search.edit.label') },
-        data: { controller: 'tooltip', bs_title: t('search.edit.label') } do %>
+        data: { tooltip: t('search.edit.label') } do %>
         <%= render 'shared/svgs/edit' %>
       <% end %>
     <% end %>

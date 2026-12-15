@@ -5,7 +5,7 @@ shared_context 'with mock alma_record on user having alma_user_group user group'
   before do
     mock_alma_user = instance_double Alma::User
     allow(mock_alma_user).to receive(:method_missing).with(:user_group).and_return(alma_user_group)
-    # Read at login for the log out card (Users::OmniauthCallbacksController#remember_name)
+    # Read at login for the log out card (Users::OmniauthCallbacksController#sign_in_and_remember_name)
     allow(mock_alma_user).to receive(:method_missing).with(:full_name).and_return('Test User')
     allow(user).to receive(:alma_record).and_return(mock_alma_user)
   end

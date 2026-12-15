@@ -23,31 +23,13 @@ en:
   home:
     heading_html: 'Search our <a href="https://www.library.upenn.edu/collections">collections</a>'
     intro_art:
-      # Captions are credit lines in Chicago style: an optional `credit` (maker and title), then the volume and its
-      # year. Yearbook art ends with the collection.
+      # The caption is a credit line: the volume, its year, and the collection
       yearbooks_html: '%{year}, from our %{collection}.'
       yearbooks: 'student yearbooks'
-      procession:
-        alt: 'A painting of graduates in caps and gowns processing down the steps beneath a stone arch on campus, from the Class Record of 1926'
-        credit: '“The Campus,” in'
-        volume: 'The Class Record'
-        imprint: '1926'
-      traveller:
-        alt: 'A stained glass window of a walker with a staff passing through a stone arch hung with autumn leaves, toward a city of towers, from The Record, 1917'
-        volume: 'The Record'
-        imprint: '1917'
       reading:
         alt: 'A painting of a woman in a blue robe seated on a stone bench, reading a book, beneath a round window onto golden mountains, from The Record, 1917'
         volume: 'The Record'
         imprint: '1917'
-      campus:
-        alt: 'A watercolour of the campus gate and the towers behind it, painted for The Record, 1917'
-        credit: 'Lancelot Suckert, “The Campus,” in'
-        volume: 'The Record'
-        imprint: '1917'
-      weightman:
-        alt: 'A pencil sketch of Weightman Hall, then the Gymnasium, its tower rising among trees, drawn in 1923'
-        caption: 'Weightman Hall, 1923'
     lede_html: 'Our catalog of what we have, on our shelves and online, for your research, teaching, and curiosity.'
     browse:
       heading: 'Start with a filter'
@@ -724,11 +706,12 @@ en:
     placeholder: 'Search the catalog'
     edit:
       label: 'Open in advanced search'
+    remove_filter: 'Remove'
     partner_search:
       heading: 'Widen your search'
       button: 'Find it with BorrowDirect'
       # %{libraries} is the phrase below, linked to the Ivy Plus Libraries Confederation's BorrowDirect page, so the partnership can be checked
-      body_html: 'Search the catalogs of Harvard, Yale, Columbia, more %{libraries}, and beyond with %{borrowdirect}, and have it delivered to Penn.'
+      body_html: 'Search the catalogs of Harvard, Yale, Columbia, more %{libraries} with %{borrowdirect}, and have it delivered to Penn.'
       borrowdirect: 'BorrowDirect'
       libraries: 'Ivy Plus libraries'
       # After the button, as small caps; then a plain button whose label is the home page section it jumps to

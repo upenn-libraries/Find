@@ -6,7 +6,7 @@
 <% elsif options.inquiry.archives? %>
   <div id="archives-option"></div>
 <% elsif options.inquiry.hsp? %>
-  <div id="hsp-option" class="request-buttons"><%= hsp_link %></div>
+  <div id="hsp-option"><%= hsp_link %></div>
 <% elsif single_item && (options.inquiry.reference? || options.inquiry.onsite?) %>
   <%# Already shown as the holding's status %>
 <% elsif options.inquiry.reference? %>
@@ -14,7 +14,7 @@
 <% elsif options.inquiry.reserve? %>
   <p id="reserve-option" class="pl-callout pl-margin-b-0">
     <%= t('requests.form.options.reserve.info_html', library: item.location.library_name,
-                                                     reserves_url: t('urls.help.reserves')) %>
+          reserves_url: t('urls.help.reserves')) %>
   </p>
 <% elsif options.inquiry.onsite? %>
   <p id="onsite-option" class="pl-callout pl-margin-b-0"><%= t('requests.form.options.onsite.info', library: item.location.library_name) %></p>

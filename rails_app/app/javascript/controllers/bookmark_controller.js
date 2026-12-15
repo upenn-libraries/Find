@@ -1,6 +1,5 @@
 import { Controller } from "@hotwired/stimulus";
 import { destroy, put } from "@rails/request.js";
-import bootstrap from "bootstrap";
 
 // Toggles a bookmark (Catalog::BookmarkComponent) in place of Blacklight's checkbox_submit script. The button changes
 // state when pressed and changes back if the request fails. Without JavaScript the button submits the form.
@@ -51,8 +50,7 @@ export default class extends Controller {
   render(pressed) {
     const title = pressed ? this.presentValue : this.absentValue;
     this.buttonTarget.setAttribute("aria-pressed", pressed);
-    this.buttonTarget.setAttribute("data-bs-title", title);
-    bootstrap.Tooltip.getInstance(this.buttonTarget)?.setContent({ ".tooltip-inner": title });
+    this.buttonTarget.setAttribute("data-tooltip", title);
   }
 
   get pressed() {

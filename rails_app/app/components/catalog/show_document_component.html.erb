@@ -14,32 +14,32 @@
     <%= inventory_options %>
   </aside>
   <%= content_tag @component,
-                id: @id,
-                data: {
-                  'document-id': document.id.to_s.parameterize,
-                  'document-counter': counter,
-                },
-                itemscope: true,
-                itemtype: document.itemtype,
-                class: classes.flatten.join(' ') do %>
-  <%= header %>
-  <% if body.present? %>
-    <%= body %>
-  <% else %>
-    <div class="document-main-section show-document-container">
-      <%= embed %>
-      <%= content %>
-      <%= metadata %>
-      <% metadata_sections.each do |section| %>
-        <%= section %>
-      <% end %>
-      <% partials.each do |partial| %>
-        <%= partial %>
-      <% end %>
-      <p class="fi-record__statement pl-line-length pl-font-size-s pl-margin-t-s pl-padding-t-s pl-margin-b-0"><%= t('statements.harmful_language_html').html_safe %></p>
-    </div>
-    <%= thumbnail %>
+                  id: @id,
+                  data: {
+                    'document-id': document.id.to_s.parameterize,
+                    'document-counter': counter,
+                  },
+                  itemscope: true,
+                  itemtype: document.itemtype,
+                  class: classes.flatten.join(' ') do %>
+    <%= header %>
+    <% if body.present? %>
+      <%= body %>
+    <% else %>
+      <div class="document-main-section show-document-container">
+        <%= embed %>
+        <%= content %>
+        <%= metadata %>
+        <% metadata_sections.each do |section| %>
+          <%= section %>
+        <% end %>
+        <% partials.each do |partial| %>
+          <%= partial %>
+        <% end %>
+        <p class="fi-record__statement pl-line-length pl-font-size-s pl-margin-t-s pl-padding-t-s pl-margin-b-0"><%= t('statements.harmful_language_html').html_safe %></p>
+      </div>
+      <%= thumbnail %>
+    <% end %>
+    <%= footer %>
   <% end %>
-  <%= footer %>
-<% end %>
 </div>

@@ -20,5 +20,9 @@ module Inventory
     def notes
       Array(holding.notes).compact_blank
     end
+
+    def formatted_notes
+      sanitize(notes.join(' '))
+    end
   end
 end

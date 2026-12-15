@@ -69,13 +69,6 @@ module Fulfillment
       [:hold, { email: request.patron.email, location: human_readable_pickup_location }]
     end
 
-    # Get a nice location from our Settings based off of the system location regardless of the request type
-    # @return [String]
-    def human_readable_pickup_location
-      Settings.locations.pickup.to_h.find { |_k, v| request.pickup_location.in? v.values }
-              &.first.to_s.presence || request.pickup_location
-    end
-
     private
 
     def fulfillment_description
@@ -88,6 +81,13 @@ module Fulfillment
       else
         I18n.t(request.delivery, scope: 'fulfillment.outcome.email', turnaround: turnaround)
       end
+    end
+
+    # Get a nice location from our Settings based off of the system location regardless of the request type
+    # @return [String]
+    def human_readable_pickup_location
+      Settings.locations.pickup.to_h.find { |_k, v| request.pickup_location.in? v.values }
+              &.first.to_s.presence || request.pickup_location
     end
 
     # @return [String, nil]

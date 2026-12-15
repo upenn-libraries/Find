@@ -3,12 +3,12 @@
   flex-direction: column;
   gap: var(--pl-space-s);
   margin: var(--pl-space-m) 0;
-}
 
-.flash_messages .alert {
-  margin-bottom: 0;
-}
+  & .alert {
+    margin-bottom: 0;
+  }
 
-.flash_messages:empty {
-  display: none;
+  &:empty {
+    display: none;
+  }
 }

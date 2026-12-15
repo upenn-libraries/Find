@@ -19,6 +19,6 @@
 
   <% if notes.any? %>
     <dt><%= t('inventory.detail.notes') %></dt>
-    <dd><%= sanitize(notes.join(' ')) %></dd>
+    <dd><%= formatted_notes %></dd>
   <% end %>
 </turbo-frame>

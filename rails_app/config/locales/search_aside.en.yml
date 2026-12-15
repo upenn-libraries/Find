@@ -5,6 +5,4 @@ en:
     articles:
       heading: 'Try Articles+'
       all_results: 'More results'
-      about_label: 'About Articles+'
-      about: 'Articles+ searches our ebooks, scholarly journals, newspaper articles, conference proceedings, and more, all at once. You can search without logging in; off campus, log in to read full text beyond open access publications.'
-      about_guide: 'Articles+ guide'
+      guide: 'Articles+ guide'

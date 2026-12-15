@@ -18,7 +18,7 @@ module Catalog
 
     # @return [String]
     def button_classes
-      in_menu? ? 'fi-bookmark dropdown-item' : 'fi-bookmark btn btn-light'
+      in_menu? ? 'fi-bookmark dropdown-item' : 'fi-bookmark btn btn-light pl-tooltip'
     end
 
     # @return [Hash]
@@ -26,8 +26,7 @@ module Catalog
       data = { bookmark_target: 'button' }
       return data if in_menu?
 
-      data.merge(controller: 'tooltip',
-                 bs_title: t(bookmarked? ? 'present' : 'absent', scope: 'blacklight.search.bookmarks'))
+      data.merge(tooltip: t(bookmarked? ? 'present' : 'absent', scope: 'blacklight.search.bookmarks'))
     end
   end
 end

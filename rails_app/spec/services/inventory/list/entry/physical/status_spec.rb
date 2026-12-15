@@ -25,8 +25,7 @@ describe Inventory::List::Entry::Physical::Status do
         subject(:status) { create(:physical_entry_status, :aeon_offsite) }
 
         it 'returns expected translation' do
-          expect(status.send(value)).to eql I18n.t([:offsite_appointment, value].join('.'),
-                                                   scope: namespace)
+          expect(status.send(value)).to eql I18n.t([:offsite_appointment, value].join('.'), scope: namespace)
         end
       end
 
@@ -122,8 +121,7 @@ describe Inventory::List::Entry::Physical::Status do
         subject(:status) { create(:physical_entry_status, :check_holdings) }
 
         it 'returns expected translation' do
-          expect(status.send(value)).to eql I18n.t([:mixed_availability, value].join('.'),
-                                                   scope: namespace)
+          expect(status.send(value)).to eql I18n.t([:mixed_availability, value].join('.'), scope: namespace)
         end
       end
     end

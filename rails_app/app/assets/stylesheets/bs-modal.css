@@ -24,30 +24,32 @@ dialog.modal[open]::backdrop {
   border: none;
 }
 
-.modal-dialog .modal-header {
-  padding: var(--pl-space-m) var(--pl-space-l);
-  display: flex;
-  justify-content: space-between;
-}
+.modal-dialog {
+  & .modal-header {
+    padding: var(--pl-space-m) var(--pl-space-l);
+    display: flex;
+    justify-content: space-between;
+  }
 
-.modal-dialog input {
-  --bs-border-color: var(--pl-color-fg-default);
-}
+  & input {
+    --bs-border-color: var(--pl-color-fg-default);
+  }
 
-.modal-dialog .modal-body {
-  padding: var(--pl-space-l);
-}
+  & .modal-body {
+    padding: var(--pl-space-l);
+  }
 
-.modal-dialog .border-bottom {
-  --bs-border-color: var(--pl-color-bg-subtle);
-}
+  & .border-bottom {
+    --bs-border-color: var(--pl-color-bg-subtle);
+  }
 
-.modal-dialog .input-group-text {
-  border-radius: var(--pl-border-radius);
-  box-shadow: rgba(140, 149, 159, 0.2) 0px 3px 6px 0px;
-  padding: var(--pl-space-s) var(--pl-space-m);
-}
+  & .input-group-text {
+    border-radius: var(--pl-border-radius);
+    box-shadow: rgba(140, 149, 159, 0.2) 0px 3px 6px 0px;
+    padding: var(--pl-space-s) var(--pl-space-m);
+  }
 
-.modal-dialog .modal-footer {
-  padding: var(--pl-space-s) var(--pl-space-m);
+  & .modal-footer {
+    padding: var(--pl-space-s) var(--pl-space-m);
+  }
 }

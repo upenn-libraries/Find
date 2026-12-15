@@ -41,25 +41,12 @@ module Catalog
         clause_queries_blank?
     end
 
-    # Renders an "All" constraint pill when there are no search constraints
+    # Renders an "All" constraint pill when there are no search constraints. Removing it goes to the home page.
     #
     # @return [ActiveSupport::SafeBuffer] HTML for the "All" constraint
     def all_constraint
-      tag.span(class: 'btn-group applied-filter constraint filter mx-1') do
-        tag.span(class: 'constraint-value btn btn-outline-secondary') {
-          tag.span(t('blacklight.search.filters.all'), class: 'filter-value')
-        } + all_constraint_remove_button
-      end
-    end
-
-    # Renders the remove button for the "All" constraint
-    #
-    # @return [ActiveSupport::SafeBuffer] HTML for the remove button
-    def all_constraint_remove_button
-      helpers.link_to(helpers.root_path, class: 'btn btn-outline-secondary remove') do
-        render(Blacklight::Icons::RemoveComponent.new(aria_hidden: true)) +
-          tag.span(t('blacklight.search.filters.remove.value', value: 'All'), class: 'visually-hidden')
-      end
+      render Blacklight::ConstraintLayoutComponent.new(value: t('blacklight.search.filters.all'),
+                                                       remove_path: helpers.root_path, classes: 'filter')
     end
 
     private

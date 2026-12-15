@@ -36,7 +36,6 @@ FactoryBot.define do
 
     trait :waiting do
       request_status { 'NOT_STARTED' }
-      place_in_queue { 3 }
     end
 
     trait :resource_sharing do

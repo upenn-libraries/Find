@@ -17,9 +17,9 @@
         <%= form.submit t('account.shelf.renew_all.button'), class: 'pl-button pl-button--success' %>
       <% end %>
     <% else %>
-      <%= tag.button t('account.shelf.renew_all.button'), type: 'button', class: 'pl-button fi-button--unavailable',
+      <%= tag.button t('account.shelf.renew_all.button'), type: 'button', class: 'pl-button fi-button--unavailable pl-tooltip',
                                                           'aria-disabled': 'true',
-                                                          data: { controller: 'tooltip', bs_title: t('account.shelf.renew_all.unavailable') } %>
+                                                          data: { tooltip: t('account.shelf.renew_all.unavailable') } %>
     <% end %>
   </div>
 <% end %>

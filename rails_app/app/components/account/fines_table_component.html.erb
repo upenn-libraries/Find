@@ -1,10 +1,6 @@
-<dl class="pl-dl pl-margin-b-l">
-  <dt><%= t('account.fines_and_fees.terms.balance') %></dt>
-  <dd><%= total_fines %></dd>
-</dl>
-
 <% if fine_set.present? %>
-  <table class="table table-responsive">
+  <div class="fi-table-scroll pl-margin-b-l">
+  <table class="fi-table">
     <thead>
     <tr>
       <th scope="col"><%= t('account.fines_and_fees.table.th.type') %></th>
@@ -26,4 +22,11 @@
     </tr>
     </tbody>
   </table>
+  </div>
+<% else %>
+  <%# With no table, its Total row is missing, so the balance is shown on its own %>
+  <dl class="pl-dl pl-margin-b-l">
+    <dt><%= t('account.fines_and_fees.terms.balance') %></dt>
+    <dd><%= total_fines %></dd>
+  </dl>
 <% end %>

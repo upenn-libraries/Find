@@ -13,25 +13,33 @@
   padding-top: 0;
   margin-block: var(--pl-space-l);
   border-bottom: none;
-}
 
-.documents-list .document .pl-dl--inline {
-  margin-bottom: 0;
-}
+  & .pl-dl--inline {
+    margin-bottom: 0;
 
-.documents-list .document .pl-dl--inline dt:not(:first-of-type)::before {
-  margin-bottom: 0.25rem;
-}
+    & dt:not(:first-of-type)::before {
+      margin-bottom: 0.25rem;
+    }
 
-.documents-list .document .pl-dl--inline dd::after {
-  content: " ·";
-  padding-left: var(--pl-space-xs);
-}
-
-/* No delineator for a dd followed by a dt, or for the last child */
-.documents-list .document .pl-dl--inline dd:has(+ dt)::after,
-.documents-list .document .pl-dl--inline > *:last-child::after {
-  all: unset;
+    & dd {
+      &::after {
+        content: " ·";
+        padding-left: var(--pl-space-xs);
+      }
+    }
+    
+    /* if a dd has a dt that follows, don't render the delineator */
+    & dd:has(+ dt) {
+      &::after {
+        all: unset;
+      }
+    }
+    
+    /* no delineator for last dl child */
+    & > *:last-child::after {
+      all: unset;
+    }
+  }
 }
 
 /* A field clamped by the design system's expand text (expand_text in catalog_helper.rb) repeats its label inside the

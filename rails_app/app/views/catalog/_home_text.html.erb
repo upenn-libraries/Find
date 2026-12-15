@@ -19,69 +19,67 @@
                      creator: 'creator_facet', genre: 'genre_facet', location: 'location_facet', classification: 'classification_facet',
                      'recently_published.label': 'recently_published_facet', 'recently_added.label': 'recently_added_facet' } %>
 
-<div class="fi-home__sections">
-  <section class="pl-padding-y-2xl">
-    <div class="pl-viewport-margins">
-      <h2><%= t('home.browse.heading') %></h2>
-      <ul class="pl-cards">
-        <% [PennMARC::Access::ONLINE, PennMARC::Access::AT_THE_LIBRARY].each do |access| %>
-          <% key = access.parameterize(separator: '_') %>
-          <li class="pl-card pl-card--callout">
-            <h3 class="pl-card__heading">
-              <%= link_to t("home.browse.access.#{key}.heading"), search_catalog_path(f: { access_facet: [access] }), class: 'pl-card__link' %>
-            </h3>
-            <p class="pl-card__description"><%= t("home.browse.access.#{key}.description") %></p>
-          </li>
-        <% end %>
+<section class="pl-padding-y-2xl">
+  <div class="pl-viewport-margins">
+    <h2><%= t('home.browse.heading') %></h2>
+    <ul class="pl-cards">
+      <% [PennMARC::Access::ONLINE, PennMARC::Access::AT_THE_LIBRARY].each do |access| %>
+        <% key = access.parameterize(separator: '_') %>
         <li class="pl-card pl-card--callout">
           <h3 class="pl-card__heading">
-            <%= link_to t('home.browse.databases.heading'), databases_catalog_path(sort: SortBuilder.title_sort_asc), class: 'pl-card__link' %>
+            <%= link_to t("home.browse.access.#{key}.heading"), search_catalog_path(f: { access_facet: [access] }), class: 'pl-card__link' %>
           </h3>
-          <p class="pl-card__description"><%= t('home.browse.databases.description') %></p>
+          <p class="pl-card__description"><%= t("home.browse.access.#{key}.description") %></p>
         </li>
-      </ul>
+      <% end %>
+      <li class="pl-card pl-card--callout">
+        <h3 class="pl-card__heading">
+          <%= link_to t('home.browse.databases.heading'), databases_catalog_path(sort: SortBuilder.title_sort_asc), class: 'pl-card__link' %>
+        </h3>
+        <p class="pl-card__description"><%= t('home.browse.databases.description') %></p>
+      </li>
+    </ul>
 
-      <div class="fi-home__inline-list pl-flex pl-margin-t-l">
-        <h3 class="pl-caps--subtle pl-margin-0"><%= t('home.browse.by_facet') %></h3>
-        <ul class="fi-home__link-list pl-flex pl-padding-0 pl-margin-b-0">
-          <% browse_facets.each do |label, facet| %>
-            <li><%= link_to t("facets.#{label}"), facet_catalog_path(id: facet), data: facet_modal %></li>
-          <% end %>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="pl-padding-y-2xl pl-bg-subtle">
-    <div class="pl-viewport-margins">
-      <h2><%= t('home.account.heading') %></h2>
-      <ul class="pl-cards">
-        <li class="pl-card pl-card--callout">
-          <h3 class="pl-card__heading"><%= link_to t('account.show.cards.shelf.title'), shelf_path, class: 'pl-card__link' %></h3>
-          <p class="pl-card__description"><%= t('account.show.cards.shelf.description') %></p>
-        </li>
-        <% unless current_user&.courtesy_borrower? %>
-          <li class="pl-card pl-card--callout">
-            <h3 class="pl-card__heading">
-              <%= link_to t('account.show.cards.request.title'), ill_new_request_path, class: 'pl-card__link' %>
-            </h3>
-            <p class="pl-card__description"><%= t('account.show.cards.request.description') %></p>
-          </li>
+    <div class="fi-home__inline-list pl-flex pl-margin-t-l">
+      <h3 class="pl-caps--subtle pl-margin-0"><%= t('home.browse.by_facet') %></h3>
+      <ul class="fi-home__link-list pl-flex pl-padding-0 pl-margin-b-0">
+        <% browse_facets.each do |label, facet| %>
+          <li><%= link_to t("facets.#{label}"), facet_catalog_path(id: facet), data: facet_modal %></li>
         <% end %>
       </ul>
-
-      <ul class="fi-home__link-list pl-flex pl-padding-0 pl-margin-b-0 pl-margin-t-l">
-        <li><%= link_to t('account.show.cards.bookmarks.title'), bookmarks_path %></li>
-        <li><%= link_to t('account.show.cards.fines_and_fees.title'), fines_and_fees_path %></li>
-        <li><%= link_to t('account.show.cards.settings.title'), settings_path %></li>
-      </ul>
     </div>
-  </section>
+  </div>
+</section>
 
-  <%# The partner search under results links to this section's heading %>
-  <section class="pl-padding-y-2xl" aria-labelledby="more-places">
-    <div class="pl-viewport-margins">
-      <%= render 'catalog/more_places' %>
-    </div>
-  </section>
-</div>
+<section class="pl-padding-y-2xl pl-bg-subtle">
+  <div class="pl-viewport-margins">
+    <h2><%= t('home.account.heading') %></h2>
+    <ul class="pl-cards">
+      <li class="pl-card pl-card--callout">
+        <h3 class="pl-card__heading"><%= link_to t('account.show.cards.shelf.title'), shelf_path, class: 'pl-card__link' %></h3>
+        <p class="pl-card__description"><%= t('account.show.cards.shelf.description') %></p>
+      </li>
+      <% unless current_user&.courtesy_borrower? %>
+        <li class="pl-card pl-card--callout">
+          <h3 class="pl-card__heading">
+            <%= link_to t('account.show.cards.request.title'), ill_new_request_path, class: 'pl-card__link' %>
+          </h3>
+          <p class="pl-card__description"><%= t('account.show.cards.request.description') %></p>
+        </li>
+      <% end %>
+    </ul>
+
+    <ul class="fi-home__link-list pl-flex pl-padding-0 pl-margin-b-0 pl-margin-t-l">
+      <li><%= link_to t('account.show.cards.bookmarks.title'), bookmarks_path %></li>
+      <li><%= link_to t('account.show.cards.fines_and_fees.title'), fines_and_fees_path %></li>
+      <li><%= link_to t('account.show.cards.settings.title'), settings_path %></li>
+    </ul>
+  </div>
+</section>
+
+<%# The partner search under results links to this section's heading %>
+<section class="pl-padding-y-2xl" aria-labelledby="more-places">
+  <div class="pl-viewport-margins">
+    <%= render 'catalog/more_places' %>
+  </div>
+</section>

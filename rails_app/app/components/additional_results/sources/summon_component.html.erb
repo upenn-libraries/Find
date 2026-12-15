@@ -17,22 +17,15 @@
       <% end %>
     </ul>
 
-    <%# The link to all results, and a button that opens a short description of Articles+ (fi-popover.css) %>
-    <div class="fi-search-aside__foot fi-popover-group" data-controller="popover">
-      <p class="pl-margin-b-0">
-        <%= link_to t('search_aside.articles.all_results'), summon_url, target: '_blank', rel: 'noopener' %>
-      </p>
-      <button type="button" class="fi-popover__trigger" popovertarget="articles-about"
-              aria-label="<%= t('search_aside.articles.about_label') %>"
-              data-popover-target="button"
-              data-controller="tooltip" data-bs-title="<%= t('search_aside.articles.about_label') %>">
+    <%# The link to all results, and a link to the Articles+ guide %>
+    <p class="pl-search-aside__foot pl-margin-b-0">
+      <%= link_to t('search_aside.articles.all_results'), summon_url, target: '_blank', rel: 'noopener' %>
+      <%= link_to t('urls.guides.articles'), class: 'pl-search-aside__about pl-tooltip',
+                                             aria: { label: t('search_aside.articles.guide') },
+                                             data: { tooltip: t('search_aside.articles.guide') } do %>
         <%= helpers.untitled_icon(:info_square) %>
-      </button>
-      <div id="articles-about" popover class="fi-popover" data-popover-target="note">
-        <p><%= t('search_aside.articles.about') %></p>
-        <p class="pl-margin-b-0"><%= link_to t('search_aside.articles.about_guide'), t('urls.guides.articles') %></p>
-      </div>
-    </div>
+      <% end %>
+    </p>
 
   <% else %>
 

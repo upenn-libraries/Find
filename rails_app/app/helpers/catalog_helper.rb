@@ -42,11 +42,28 @@ module CatalogHelper
     search_aside_results.render?
   end
 
-  # The search aside can be hidden on wide screens. The choice is kept in a cookie shared by all library.upenn.edu
-  # sites, set by aside_toggle_controller.js.
-  # @return [Boolean]
+  # The state of the search aside, from a cookie shared by all library.upenn.edu sites and set by
+  # aside_toggle_controller.js: {"expanded":true,"details":{"articles-plus":false}}. Anything missing is expanded.
+  # @return [Hash]
+  def search_aside_state
+    @search_aside_state ||= begin
+      state = JSON.parse(cookies['pennlibs-search-aside'].to_s)
+      state.is_a?(Hash) ? state : {}
+    rescue JSON::ParserError
+      {}
+    end
+  end
+
+  # @return [Boolean] whether the reader has hidden the search aside (it can be hidden on wide screens)
   def search_aside_hidden?
-    cookies[:pennlibs_search_aside] == 'hidden'
+    search_aside_state['expanded'] == false
+  end
+
+  # @param id [String] the section's data-search-aside-id
+  # @return [Boolean] whether a section of the search aside is expanded
+  def search_aside_detail_expanded?(id)
+    details = search_aside_state['details']
+    !(details.is_a?(Hash) && details[id] == false)
   end
 
   # How many copies a physical holding has, in the reader's words: "1 copy", "3 copies", or when some are out,

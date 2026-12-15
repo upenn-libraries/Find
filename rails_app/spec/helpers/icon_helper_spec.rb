@@ -5,7 +5,7 @@ describe IconHelper, type: :helper do
     let(:icon) { Capybara.string(helper.untitled_icon(:link_external, css_class: 'fi-icon--leaving')) }
 
     it 'renders the icon inline, hidden from assistive technology' do
-      expect(icon).to have_css('svg.fi-icon.fi-icon--leaving[aria-hidden="true"] path', visible: :all)
+      expect(icon).to have_css('svg.pl-icon.fi-icon--leaving[aria-hidden="true"] path', visible: :all)
     end
 
     it 'raises an error for an icon that does not exist' do

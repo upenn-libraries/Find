@@ -87,6 +87,15 @@
     color: var(--pl-color-fg-default) !important;
   }
 
+  & .distribution summary {
+    color: var(--pl-color-fg-default);
+    padding: var(--pl-space-s) var(--pl-space-m);
+
+    & ~ ul {
+      margin-top: 0 !important;
+    }
+  }
+
   & .missing {
     margin-top: 0 !important;
   }
@@ -129,8 +138,10 @@
 }
 
 
+/* The same height as the other controls in the results toolbar: a design system button */
 .fi-filter-btn {
   display: flex;
+  height: calc(1.5rem + 2 * var(--pl-space-xs));
 }
 
 .fi-facets-offcanvas {

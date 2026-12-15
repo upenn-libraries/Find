@@ -127,6 +127,15 @@ module Inventory
           first_item.item_data.fetch('requested', false)
         end
 
+        def loaned_via_resource_sharing?
+          !location_policy.resource_sharing_library?
+        end
+
+        # @return [Inventory::LocationPolicy]
+        def location_policy
+          @location_policy ||= location.policy
+        end
+
         # User-friendly availability status. The first item is only looked up (an Alma API call) when the status
         # depends on it: when the holding is unavailable or has a single item.
         #

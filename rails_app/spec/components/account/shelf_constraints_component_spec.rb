@@ -22,8 +22,7 @@ describe Account::ShelfConstraintsComponent, type: :components do
     end
 
     it 'links to remove a filter, keeping the others and the sort' do
-      label = I18n.t('blacklight.search.filters.remove.label_value',
-                     label: I18n.t('account.shelf.filters.kind'), value: I18n.t('account.shelf.filters.holds'))
+      label = "#{I18n.t('account.shelf.filters.kind')} #{I18n.t('account.shelf.filters.holds')}"
       expect(rendered).to have_link label, href: requests_path(filters: ['scans'], sort: 'title_asc')
     end
   end

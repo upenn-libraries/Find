@@ -35,7 +35,7 @@ describe Fulfillment::Outcome do
       pickup_location = outcome.send(:human_readable_pickup_location)
       expect(pickup_location).to be_present
       expect(outcome.fulfillment_desc).to eq(
-        I18n.t('fulfillment.outcome.email.pickup', pickup_location: outcome.human_readable_pickup_location,
+        I18n.t('fulfillment.outcome.email.pickup', pickup_location: outcome.send(:human_readable_pickup_location),
                                                    turnaround: I18n.t('turnaround.pickup'),
                                                    hold_shelf: I18n.t('turnaround.hold_shelf'))
       )
@@ -64,7 +64,7 @@ describe Fulfillment::Outcome do
     context 'with a pickup request' do
       it 'returns the hold key with the email and pickup location' do
         expect(outcome.notice).to eq [:hold, { email: request.patron.email,
-                                               location: outcome.human_readable_pickup_location }]
+                                               location: outcome.send(:human_readable_pickup_location) }]
       end
     end
 

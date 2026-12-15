@@ -1,3 +1,14 @@
+/* The header's menu is a dropdown under the Menu toggle, not a full-width panel */
+pennlibs-header {
+  --pl-header-menu-max-width: 24rem;
+}
+
+/* One card per row */
+.fi-menu .pl-cards {
+  --pl-cards-min-width: 100%;
+  gap: var(--pl-space-m);
+}
+
 .fi-menu .pl-line-clamp {
   --pl-line-clamp: 3;
 }
@@ -13,4 +24,16 @@
 
 .fi-card__button:hover {
   text-decoration: underline;
+}
+
+/* In the menu's plain cards, links are the accent color and underlined, so the log out button is too */
+.fi-menu .fi-card__button {
+  color: var(--pl-color-fg-accent);
+  text-decoration: underline;
+  text-underline-offset: var(--pl-link-text-underline-offset);
+  text-decoration-thickness: var(--pl-link-text-decoration-thickness);
+}
+
+.fi-menu .fi-card__button:hover {
+  text-decoration-thickness: var(--pl-link-hover-text-decoration-thickness);
 }

@@ -1,5 +1,5 @@
 <% if current_user.proxy_submit_eligible? %>
-  <div class="pl-callout fi-proxy">
+  <div class="pl-callout">
     <h2 class="pl-h3 pl-margin-t-0 pl-margin-b-xs"><%= t('account.ill.form.proxy.prompt') %></h2>
 
     <%= form_with(url: ill_new_request_url, method: :get) do %>

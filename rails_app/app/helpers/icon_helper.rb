@@ -1,7 +1,8 @@
 # frozen_string_literal: true
 
-# Inline SVG icons from the Untitled UI line set (https://www.untitledui.com/icons), drawn in the current text color
-# and hidden from assistive technology. To add an icon, save its SVG to app/assets/images/icons/<name>.svg.
+# Inline SVG icons from the Untitled UI line set (https://www.untitledui.com/icons), drawn in the current text color,
+# sized by the design system's pl-icon and hidden from assistive technology. To add an icon, save its SVG to
+# app/assets/images/icons/<name>.svg.
 module IconHelper
   ICON_DIR = Rails.root.join('app/assets/images/icons')
 
@@ -9,7 +10,7 @@ module IconHelper
   # @param css_class [String, nil]
   # @return [ActiveSupport::SafeBuffer]
   def untitled_icon(name, css_class: nil)
-    attributes = tag.attributes(class: ['fi-icon', css_class], width: '1em', height: '1em', focusable: 'false',
+    attributes = tag.attributes(class: ['pl-icon', css_class], width: '1em', height: '1em', focusable: 'false',
                                 aria: { hidden: true })
     IconHelper.source(name).sub('<svg', "<svg #{attributes}").html_safe # rubocop:disable Rails/OutputSafety
   end

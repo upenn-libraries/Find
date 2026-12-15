@@ -40,6 +40,6 @@
   margin-right: var(--pl-space-2xs);
   width: calc(60 * var(--fi-shield-scale));
   height: 1.25em;
-  background: url("https://cdn.jsdelivr.net/npm/@penn-libraries/web@1.8.0/dist/web/assets/simplified-shield.webp") no-repeat
+  background: url("simplified-shield.webp") no-repeat
     calc(-70 * var(--fi-shield-scale)) calc(-41 * var(--fi-shield-scale)) / calc(200 * var(--fi-shield-scale)) calc(150 * var(--fi-shield-scale));
 }

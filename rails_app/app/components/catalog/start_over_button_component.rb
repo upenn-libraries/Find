@@ -5,9 +5,9 @@ module Catalog
   # Adds icon, tooltip and aria markup, overriding the #call method on the component.
   class StartOverButtonComponent < Blacklight::StartOverButtonComponent
     def call
-      link_to start_over_path, class: 'catalog_startOverLink btn btn-light',
+      link_to start_over_path, class: 'catalog_startOverLink pl-button pl-button--icon pl-tooltip',
                                aria: { label: start_over_label },
-                               data: { controller: 'tooltip', bs_title: start_over_label } do
+                               data: { tooltip: start_over_label } do
         render 'shared/svgs/start_over'
       end
     end

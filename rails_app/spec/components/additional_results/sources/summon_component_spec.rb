@@ -16,9 +16,9 @@ describe AdditionalResults::Sources::SummonComponent, type: :components do
     expect(rendered).to have_link(I18n.t('search_aside.articles.all_results'), href: component.summon_url)
   end
 
-  it 'describes Articles+ and links to its guide' do
-    expect(rendered).to have_link(I18n.t('search_aside.articles.about_guide'),
-                                  href: I18n.t('urls.guides.articles'), visible: :all)
+  it 'links to the Articles+ guide' do
+    expect(rendered).to have_link(href: I18n.t('urls.guides.articles'))
+    expect(rendered).to have_css("a[aria-label='#{I18n.t('search_aside.articles.guide')}']")
   end
 
   describe 'the number of results, for the heading of the search aside' do

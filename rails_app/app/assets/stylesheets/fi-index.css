@@ -15,55 +15,56 @@ body:is(.blacklight-requests-index, .blacklight-bookmarks-index):has(.fi-page-in
 
 /* The results page lays out the sidebar and results as a grid: the count and toolbar on the first row, the sidebar
    and results on the second, the partner search on the third. fi-search-aside.css adds a third column. */
-.blacklight-catalog-index #main-container:not(.fi-home) {
-  display: flex;
-  gap: var(--pl-space-l) var(--pl-space-xl);
-  flex-direction: column;
-  width: 100%;
-  padding: 0 var(--pl-viewport-margins-gutter, 1em);
-}
+.blacklight-catalog-index {
+  & #main-container:not(.fi-home) {
+    display: flex;
+    gap: var(--pl-space-l) var(--pl-space-xl);
+    flex-direction: column;
 
-@media (min-width: 820px) {
-  .blacklight-catalog-index #main-container:not(.fi-home) {
-    display: grid;
-    grid-template-columns: 18rem 1fr;
-    align-items: start;
+    width: 100%;
+    padding: 0 var(--pl-viewport-margins-gutter, 1em);
+
+    @media (min-width: 820px) {
+      display: grid;
+      grid-template-columns: 18rem 1fr;
+      align-items: start;
+    }
+
+    & h1 {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    & #sidebar {
+      width: 100%;
+      grid-column: 1;
+      grid-row: 2;
+    }
+
+    & #content {
+      grid-column: 2;
+      grid-row: 2;
+      width: 100%;
+    }
+
+    /* Catalog::PartnerSearchComponent */
+    & .fi-deep-search {
+      grid-column: 1 / -1;
+      grid-row: 3;
+    }
   }
-}
+  
+  & #sidebar,
+  & #content,
+  & #content > .container {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
 
-.blacklight-catalog-index #main-container h1 {
-  grid-column: 1;
-  grid-row: 1;
-}
-
-.blacklight-catalog-index #sidebar {
-  grid-column: 1;
-  grid-row: 2;
-  width: 100%;
-}
-
-.blacklight-catalog-index #content {
-  grid-column: 2;
-  grid-row: 2;
-  width: 100%;
-}
-
-/* Catalog::PartnerSearchComponent */
-.blacklight-catalog-index .fi-deep-search {
-  grid-column: 1 / -1;
-  grid-row: 3;
-}
-
-.blacklight-catalog-index #sidebar,
-.blacklight-catalog-index #content,
-.blacklight-catalog-index #content > .container {
-  padding: 0 !important;
-  margin: 0 !important;
-}
-
-/* No results: a landing page with no sidebar, so no grid */
-.blacklight-catalog-index #main-container.fi-no-results {
-  display: block;
+  /* No results: a landing page with no sidebar, so no grid */
+  & #main-container.fi-no-results {
+    display: block;
+  }
 }
 
 .fi-no-results__search {
@@ -78,10 +79,10 @@ body:is(.blacklight-requests-index, .blacklight-bookmarks-index):has(.fi-page-in
   flex-wrap: wrap;
   width: 100%;
   align-items: center;
-}
 
-.fi-filter-btn {
-  margin-left: auto;
+  & .fi-filter-btn {
+    margin-left: auto;
+  }
 }
 
 .document:first-child {

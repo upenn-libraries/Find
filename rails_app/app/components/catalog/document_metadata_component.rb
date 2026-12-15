@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
 module Catalog
-  # Override DocumentMetadataComponent from Blacklight v9.2.1 to render our custom MetadataFieldLayoutComponent, and to
-  # remove the Bootstrap row from its default classes.
+  # Override DocumentMetadataComponent from Blacklight 9.2.1 to render our custom MetadataFieldLayoutComponent.
+  # The default classes leave out the Bootstrap row.
   class DocumentMetadataComponent < Blacklight::DocumentMetadataComponent
     def initialize(fields: [], classes: %w[document-metadata dl-invert], **)
       super

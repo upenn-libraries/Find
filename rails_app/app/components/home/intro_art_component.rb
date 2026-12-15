@@ -63,27 +63,14 @@ module Home
                imagesizes: SIZES, media: media)
     end
 
-    # A credit line: yearbook art cites its volume, year and the yearbooks collection; other art has a linked caption
+    # A credit line: the volume linked to its source, its year, and the yearbooks collection
     # @return [ActiveSupport::SafeBuffer]
     def caption
-      tag.figcaption { safe_join(yearbook? ? yearbook_citation : [link_to(t("#{scope}.caption"), art.source_url)]) }
-    end
-
-    # @return [Array<String>] an optional credit, the volume linked to its source, its year and the collection
-    def yearbook_citation
       collection = link_to(t('home.intro_art.yearbooks'), Settings.home_intro_art.yearbooks_url)
-      [credit, link_to(t("#{scope}.volume"), art.source_url), ', ',
-       t('home.intro_art.yearbooks_html', collection: collection, year: t("#{scope}.imprint"))].compact
-    end
-
-    # @return [String, nil] the maker or title, for art that has one
-    def credit
-      "#{t("#{scope}.credit")} " if I18n.exists?("#{scope}.credit")
-    end
-
-    # @return [Boolean]
-    def yearbook?
-      art.yearbook.present? && Settings.home_intro_art.yearbooks_url.present?
+      tag.figcaption do
+        safe_join([link_to(t("#{scope}.volume"), art.source_url), ', ',
+                   t('home.intro_art.yearbooks_html', collection: collection, year: t("#{scope}.imprint"))])
+      end
     end
 
     # @return [String] the locale scope for this art

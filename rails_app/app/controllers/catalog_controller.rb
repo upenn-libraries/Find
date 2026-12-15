@@ -49,7 +49,6 @@ class CatalogController < ApplicationController
 
     # items to show per page, each number in the array represents another option to choose from.
     config.per_page = [10, 25, 50, 100]
-    config.default_per_page = 10
 
     # default number of facet values to show before "more" link
     config.default_facet_limit = 7

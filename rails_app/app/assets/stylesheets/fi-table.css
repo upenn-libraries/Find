@@ -1,0 +1,26 @@
+/* A data table in the style of the design system's description list (pl-dl): bold labels and a hairline between
+   rows. Used for fines and fees. */
+.fi-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.fi-table th,
+.fi-table td {
+  padding: 0.75rem 1rem 0.75rem 0;
+  text-align: left;
+  vertical-align: top;
+}
+
+.fi-table th {
+  font-weight: 600;
+}
+
+.fi-table tbody tr {
+  border-top: solid 1px var(--pl-color-bg-subtle);
+}
+
+/* A wide table scrolls inside its own box on narrow screens */
+.fi-table-scroll {
+  overflow-x: auto;
+}

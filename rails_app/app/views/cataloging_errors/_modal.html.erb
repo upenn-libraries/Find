@@ -1,34 +1,69 @@
-<%# Report a cataloging error, from the MARC view %>
-<div class="modal fade" id="catalogingErrorModal" tabindex="-1" aria-labelledby="catalogingErrorModalTitle" aria-hidden="true">
+<div
+  class="modal fade"
+  id="catalogingErrorModal"
+  tabindex="-1"
+  aria-labelledby="catalogingErrorModalTitle"
+  aria-hidden="true">
+
   <div class="modal-dialog modal-lg">
     <div class="modal-content">
+
+      <!-- Modal Header -->
       <div class="modal-header">
-        <h2 class="modal-title pl-h3" id="catalogingErrorModalTitle"><%= t('cataloging_errors.form.title') %></h2>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<%= t('blacklight.modal.close') %>"></button>
+        <h2 class="modal-title pl-h3" id="catalogingErrorModalTitle">
+          <%= t("cataloging_errors.form.title") %>
+        </h2>
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Close">
+        </button>
       </div>
 
+      <!-- Modal Form -->
       <%= form_with url: cataloging_errors_create_path, method: :post do |f| %>
         <div class="modal-body">
+
+          <!-- Hidden field for MMS ID -->
           <%= hidden_field_tag :mms_id, mms_id %>
 
+          <!-- Metadata Section -->
           <dl class="pl-dl pl-margin-b-0">
             <% if title.present? %>
-              <dt><%= t('cataloging_errors.form.record_title') %></dt>
+              <dt><%= t("cataloging_errors.form.record_title") %></dt>
               <dd><%= title %></dd>
             <% end %>
-            <dt><%= t('cataloging_errors.form.mms_id') %></dt>
+            <dt><%= t("cataloging_errors.form.mms_id") %></dt>
             <dd><%= mms_id %></dd>
           </dl>
 
-          <%= f.label :message, t('cataloging_errors.form.instructions'), class: 'form-label pl-block pl-margin-t-l' %>
-          <%= f.text_area :message, class: 'form-control', rows: 6, required: true %>
+          <!-- User Message -->
+          <%= f.label :message,
+            t("cataloging_errors.form.instructions"),
+            class: "form-label pl-block pl-margin-t-l" %>
+
+          <%= f.text_area :message,
+            class: "form-control",
+            rows: 6,
+            required: true %>
+
         </div>
 
+        <!-- Modal Footer -->
         <div class="modal-footer">
-          <button type="button" class="pl-button" data-bs-dismiss="modal"><%= t('cataloging_errors.form.cancel') %></button>
-          <%= f.submit t('cataloging_errors.form.submit'), class: 'pl-button pl-button--accent' %>
+          <button
+            type="button"
+            class="pl-button"
+            data-bs-dismiss="modal">
+            <%= t("cataloging_errors.form.cancel") %>
+          </button>
+
+          <%= f.submit t("cataloging_errors.form.submit"),
+            class: "pl-button pl-button--accent" %>
         </div>
       <% end %>
+
     </div>
   </div>
 </div>

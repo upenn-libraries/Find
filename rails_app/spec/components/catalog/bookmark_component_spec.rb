@@ -10,7 +10,7 @@ describe Catalog::BookmarkComponent, type: :components do
     let(:checked) { false }
 
     it 'renders the bookmark control with absent label' do
-      expect(bookmark_label['data-bs-title']).to eq(I18n.t('blacklight.search.bookmarks.absent'))
+      expect(bookmark_label['data-tooltip']).to eq(I18n.t('blacklight.search.bookmarks.absent'))
     end
   end
 
@@ -18,7 +18,7 @@ describe Catalog::BookmarkComponent, type: :components do
     let(:checked) { true }
 
     it 'renders the bookmark control with present label' do
-      expect(bookmark_label['data-bs-title']).to eq(I18n.t('blacklight.search.bookmarks.present'))
+      expect(bookmark_label['data-tooltip']).to eq(I18n.t('blacklight.search.bookmarks.present'))
     end
   end
 
@@ -28,7 +28,7 @@ describe Catalog::BookmarkComponent, type: :components do
 
     it 'renders a labelled button without a tooltip' do
       expect(rendered).to have_button(I18n.t('blacklight.search.bookmarks.absent'))
-      expect(bookmark_label['data-bs-title']).to be_nil
+      expect(bookmark_label['data-tooltip']).to be_nil
     end
   end
 end

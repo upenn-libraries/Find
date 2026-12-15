@@ -19,7 +19,7 @@ module Catalog
 
     # @return [String]
     def button_classes
-      'pl-button pl-button--accent pl-padding-y-xs pl-padding-x-m pl-border-radius pl-font-size-m search-btn'
+      'pl-button pl-button--accent pl-padding-y-xs pl-padding-x-m pl-border-radius pl-font-size-m'
     end
   end
 end
