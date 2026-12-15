@@ -4,7 +4,7 @@ en:
       title_search:
         label: "<b>%{query}</b> in Titles"
       exact_search:
-        label: "<b>%{query}</b> in Exact Search"
+        label: "<b>%{query}</b> in Expert Search"
       articles_search:
         label: "<b>%{query}</b> in Articles+"
       online_access_search:

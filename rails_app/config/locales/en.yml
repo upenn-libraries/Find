@@ -475,7 +475,7 @@ en:
   search:
     all_fields: 'All Fields'
     new_keyword: 'All Fields (New)'
-    exact: 'All Fields (Exact)'
+    exact: 'All Fields (Expert)'
     button:
       label: "Find it"
     advanced:
