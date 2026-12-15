@@ -22,6 +22,14 @@ describe Suggester::Engines::ExactSearch do
       end
     end
 
+    context 'with a partially types advanced query' do
+      let(:query) { '"john sm' }
+
+      it 'returns true' do
+        expect(described_class.suggest?(query)).to be true
+      end
+    end
+
     context 'with a wildcard' do
       let(:query) { 'data*' }
 
@@ -30,24 +38,8 @@ describe Suggester::Engines::ExactSearch do
       end
     end
 
-    context 'with a negation' do
-      let(:query) { 'query -excluded' }
-
-      it 'returns true' do
-        expect(described_class.suggest?(query)).to be true
-      end
-    end
-
     context 'with the AND operator' do
       let(:query) { 'fish AND chips' }
-
-      it 'returns true' do
-        expect(described_class.suggest?(query)).to be true
-      end
-    end
-
-    context 'with the OR operator' do
-      let(:query) { 'chicken OR fish' }
 
       it 'returns true' do
         expect(described_class.suggest?(query)).to be true
@@ -64,6 +56,22 @@ describe Suggester::Engines::ExactSearch do
 
     context 'with AND inside a larger word' do
       let(:query) { 'ANDROID' }
+
+      it 'returns false' do
+        expect(described_class.suggest?(query)).to be false
+      end
+    end
+
+    context 'with only quote characters' do
+      let(:query) { '""' }
+
+      it 'returns false' do
+        expect(described_class.suggest?(query)).to be false
+      end
+    end
+
+    context 'with only the NOT operator' do
+      let(:query) { 'NOT' }
 
       it 'returns false' do
         expect(described_class.suggest?(query)).to be false

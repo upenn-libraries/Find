@@ -8,7 +8,15 @@ module Suggester
 
       BASE_ACTIONS_WEIGHT = 9
 
-      EXACT_SUGGESTIVE_PATTERN = /["*!+-]|\b(?:AND|OR)\b/
+      EXACT_SUGGESTIVE_PATTERN = /
+  \A                                          # from the start of the query
+  (?=.*                                       # require, somewhere ahead, content that is:
+    (?<![[:alnum:]])                          #   at the start of a word
+    (?!(?:AND|OR|NOT)(?![[:alnum:]]))         #   and is not a standalone operator,
+    [[:alnum:]]                               #   and begins with a letter or digit
+  )                                           #
+  .*?(?:["*!+-]|\b(?:AND|OR|NOT)\b)           # then find any special character or whole-word operator
+/x
 
       # @param query [String]
       # @return [Boolean]
