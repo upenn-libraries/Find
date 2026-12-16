@@ -40,7 +40,7 @@ module Suggester
       # @return [String]
       def url
         uri = URI(Settings.suggester.digital_catalog.base_url)
-        uri.query = { search_field: 'exact_search', q: query }.to_query
+        uri.query = { search_field: 'all_fields_exact', q: query }.to_query
         uri.to_s
       end
     end
