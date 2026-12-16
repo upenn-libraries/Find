@@ -22,7 +22,7 @@ describe Suggester::Engines::ExactSearch do
       end
     end
 
-    context 'with a partially types advanced query' do
+    context 'with a partially typed advanced query' do
       let(:query) { '"john sm' }
 
       it 'returns true' do
