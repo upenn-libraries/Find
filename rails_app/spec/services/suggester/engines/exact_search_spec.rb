@@ -88,7 +88,7 @@ describe Suggester::Engines::ExactSearch do
         an_object_having_attributes(
           label: I18n.t('suggestions.engines.exact_search.label', query: query),
           url: "https://find.library.upenn.edu?#{URI.encode_www_form(q: query,
-                                                                     search_field: 'exact_search')}"
+                                                                     search_field: 'all_fields_exact')}"
         )
       )
     end
