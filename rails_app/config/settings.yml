@@ -1,4 +1,4 @@
-pennlibs_web_version: '1.9.0-dev.3'
+pennlibs_web_version: '1.9.0-dev.4'
 app_host: 'localhost:3000'
 # Penn's IIIF image server, used for the home page hero's art
 iiif_image_base_url: 'https://iiif-images.library.upenn.edu/iiif/3'

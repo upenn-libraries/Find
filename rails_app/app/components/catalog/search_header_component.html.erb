@@ -1,6 +1,7 @@
-<%# Overriding component from Blacklight 9.2.1 to render a toolbar above the results: the constraints, the button
-    that opens the facets offcanvas on small screens, and the button for the search aside (shared/_search_aside).
-    Sort is rendered in the sidebar (Catalog::SidebarComponent). Removes rendering of "did you mean" area. %>
+<%# Overriding component from Blacklight 9.2.1 to render a toolbar above the results: the constraints and the button
+    that opens the facets offcanvas on small screens. The button for the search aside sits at the end of this toolbar
+    but is rendered with the aside (shared/_search_aside). Sort is rendered in the sidebar (Catalog::SidebarComponent).
+    Removes rendering of "did you mean" area. %>
 <nav class="fi-constraints" aria-label="<%= t('blacklight.search.filters.title') %>">
   <%= render helpers
     .blacklight_config
@@ -15,12 +16,4 @@
     </svg>
   </button>
 
-  <% if helpers.search_aside? %>
-    <button type="button" class="pl-button pl-button--icon pl-search-aside-toggle fi-aside-toggle pl-tooltip" aria-expanded="<%= !helpers.search_aside_hidden? %>" aria-controls="search-aside"
-            aria-label="<%= t('search_aside.heading') %>" data-tooltip="<%= t('search_aside.heading') %>"
-            data-controller="aside-toggle" data-action="aside-toggle#toggle">
-      <%= helpers.untitled_icon(:panel_right_close, css_class: 'pl-search-aside-toggle__hide') %>
-      <%= helpers.untitled_icon(:panel_right_open, css_class: 'pl-search-aside-toggle__show') %>
-    </button>
-  <% end %>
 </nav>

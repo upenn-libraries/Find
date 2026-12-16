@@ -49,16 +49,43 @@
   }
 }
 
-/* Toolbar button that shows and hides the aside (aside_toggle_controller.js), pushed to the end of the toolbar. It is
-   the design system's icon button and pl-search-aside-toggle, which shows one icon for each state. */
-.fi-aside-toggle {
-  margin-left: auto;
+/* The button that shows and hides the aside (aside_toggle_controller.js): the design system's icon button and
+   pl-search-aside-toggle, which shows one icon for each state. It is rendered just before the aside, for the tab
+   order, and placed at the end of the toolbar above the results, which leaves room for it. */
+.blacklight-catalog-index #main-container:not(.fi-home) .fi-aside-toggle {
+  grid-column: -2 / -1;
+  grid-row: 1;
+  justify-self: end;
+  align-self: end;
 }
 
-/* On small screens the filters button comes first and takes the auto margin */
+/* The toolbar and the button share the first row, so the toolbar is placed too */
+.blacklight-catalog-index #main-container:has(> .fi-aside-toggle) .fi-constraints {
+  grid-column: 2 / -1;
+  grid-row: 1;
+  padding-right: calc(1.5rem + 2 * var(--pl-space-xs) + var(--pl-space-m));
+}
+
+/* On small screens the page is one column: the count, the toolbar with the button over its end, then the results */
 @media (max-width: 819.98px) {
-  .fi-filter-btn + .fi-aside-toggle {
-    margin-left: 0;
+  .blacklight-catalog-index #main-container:not(.fi-home):has(> .fi-aside-toggle) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .blacklight-catalog-index #main-container:not(.fi-home):has(> .fi-aside-toggle) > .fi-constraints,
+  .blacklight-catalog-index #main-container:not(.fi-home) > .fi-aside-toggle {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .blacklight-catalog-index #main-container:not(.fi-home):has(> .fi-aside-toggle) > #content {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .blacklight-catalog-index #main-container:not(.fi-home):has(> .fi-aside-toggle) > .fi-deep-search {
+    grid-row: 4;
   }
 }
 

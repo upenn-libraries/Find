@@ -113,6 +113,13 @@
   & .accordion {
     --bs-accordion-body-padding-y: 0;
     --bs-accordion-body-padding-x: 0;
+    /* Filter groups open and close at once, with no animation */
+    --bs-accordion-transition: none;
+    --bs-accordion-btn-icon-transition: none;
+  }
+
+  & .collapsing {
+    transition: none;
   }
 
   & .facet-field-heading {
