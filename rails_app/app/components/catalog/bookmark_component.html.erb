@@ -3,11 +3,9 @@
 <%= form_tag(bookmark_path, method: bookmarked? ? :delete : :put, class: 'bookmark-toggle',
                             data: { controller: 'bookmark',
                                     action: 'submit->bookmark#toggle bookmark:changed@window->bookmark#sync',
-                                    bookmark_error_value: t('bookmarks.error'),
-                                    bookmark_present_value: t('blacklight.search.bookmarks.present'),
-                                    bookmark_absent_value: t('blacklight.search.bookmarks.absent') }) do %>
-  <%= tag.button(type: 'submit', class: button_classes, aria: { pressed: bookmarked? }, data: button_data) do %>
+                                    bookmark_error_value: t('bookmarks.error') }) do %>
+  <%= tag.button(type: 'submit', class: button_classes, aria: button_aria, data: { bookmark_target: 'button' }) do %>
     <%= bookmark_icon %>
-    <span class="<%= 'visually-hidden' unless in_menu? %>"><%= t('blacklight.search.bookmarks.absent') %></span>
+    <% if in_menu? %><span><%= t('blacklight.search.bookmarks.absent') %></span><% end %>
   <% end %>
 <% end %>

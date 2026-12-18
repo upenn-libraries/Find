@@ -7,7 +7,7 @@ import { destroy, put } from "@rails/request.js";
 // A record page renders the bookmark twice, so a change is dispatched on the window for the other copy to follow.
 export default class extends Controller {
   static targets = ["button"];
-  static values = { error: String, present: String, absent: String };
+  static values = { error: String };
 
   connect() {
     this.saved = this.pressed;
@@ -48,9 +48,7 @@ export default class extends Controller {
   }
 
   render(pressed) {
-    const title = pressed ? this.presentValue : this.absentValue;
     this.buttonTarget.setAttribute("aria-pressed", pressed);
-    this.buttonTarget.setAttribute("data-tooltip", title);
   }
 
   get pressed() {

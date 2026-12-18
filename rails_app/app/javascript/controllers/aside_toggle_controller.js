@@ -1,65 +1,36 @@
 import { Controller } from "@hotwired/stimulus";
-import bootstrap from "bootstrap";
 
-// The button for the search aside, which it names with aria-controls.
-//
-// On wide screens the aside is a column and the button hides or shows it. On narrow screens the aside is a Bootstrap
-// offcanvas and the button opens it.
+// Saves what is collapsed in the search aside, on its panel (shared/_search_aside). The panel toggles itself from
+// its button, so this only keeps the cookie.
 //
 // The state is saved in a cookie shared by all library.upenn.edu sites, as JSON:
 //   {"expanded":true,"details":{"articles-plus":false}}
 // "expanded" is the aside itself; "details" is each section, by its data-search-aside-id. Anything missing is
 // expanded. The server renders from the cookie (CatalogHelper).
 //
-//   <button aria-controls="search-aside" aria-expanded="true"
-//           data-controller="aside-toggle" data-action="aside-toggle#toggle">
+//   <pennlibs-dialog data-controller="aside-toggle" data-action="pl:toggle->aside-toggle#toggled">
 const COOKIE = "pennlibs-search-aside";
 const COOKIE_DOMAIN = "library.upenn.edu";
 const ONE_YEAR = 60 * 60 * 24 * 365;
-const HIDDEN_CLASS = "fi-search-aside--hidden";
-const WIDE = "(min-width: 1080px)"; // the breakpoint in fi-search-aside.css
 
 export default class extends Controller {
   connect() {
-    this.aside = document.getElementById(this.element.getAttribute("aria-controls"));
-    this.wide = window.matchMedia(WIDE);
-    this.sync = this.sync.bind(this);
     this.saveDetail = this.saveDetail.bind(this);
     // toggle does not bubble, so it is caught on the way down
-    this.aside.addEventListener("toggle", this.saveDetail, true);
-    this.wide.addEventListener("change", this.sync);
-    this.aside.addEventListener("shown.bs.offcanvas", this.sync);
-    this.aside.addEventListener("hidden.bs.offcanvas", this.sync);
-    this.sync();
+    this.element.addEventListener("toggle", this.saveDetail, true);
   }
 
   disconnect() {
-    this.aside.removeEventListener("toggle", this.saveDetail, true);
-    this.wide.removeEventListener("change", this.sync);
-    this.aside.removeEventListener("shown.bs.offcanvas", this.sync);
-    this.aside.removeEventListener("hidden.bs.offcanvas", this.sync);
+    this.element.removeEventListener("toggle", this.saveDetail, true);
   }
 
-  toggle() {
-    if (this.wide.matches) {
-      this.aside.classList.toggle(HIDDEN_CLASS);
-      this.save();
-    } else {
-      bootstrap.Offcanvas.getOrCreateInstance(this.aside).toggle();
-    }
-    this.sync();
-  }
-
-  // Keep aria-expanded in step with the aside: shown as a column, or open as an offcanvas.
-  sync() {
-    const expanded = this.wide.matches
-      ? !this.aside.classList.contains(HIDDEN_CLASS)
-      : this.aside.classList.contains("show");
-    this.element.setAttribute("aria-expanded", String(expanded));
+  // Only the column is saved: over the page, the panel always starts closed.
+  toggled(event) {
+    if (event.detail.wide) this.save(event.detail.open);
   }
 
   saveDetail(event) {
-    if (event.target.dataset.searchAsideId) this.save();
+    if (event.target.dataset.searchAsideId) this.save(this.read().expanded !== false);
   }
 
   // @returns {Object} the saved state, or an empty one when there is no cookie or it cannot be read
@@ -74,10 +45,11 @@ export default class extends Controller {
   }
 
   // Sections saved by other sites are kept, since this page may not have them.
-  save() {
-    const sections = [...this.aside.querySelectorAll("[data-search-aside-id]")];
+  // @param {boolean} expanded whether the aside is showing as a column
+  save(expanded) {
+    const sections = [...this.element.querySelectorAll("[data-search-aside-id]")];
     const state = {
-      expanded: !this.aside.classList.contains(HIDDEN_CLASS),
+      expanded,
       details: {
         ...this.read().details,
         ...Object.fromEntries(sections.map((section) => [section.dataset.searchAsideId, section.open])),

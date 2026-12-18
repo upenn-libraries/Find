@@ -31,8 +31,7 @@
     <% if @edit_search %>
       <%= link_to advanced_search_catalog_path(@search_state.params),
         class: 'pl-button pl-button--icon fi-edit-search pl-tooltip',
-        aria: { label: t('search.edit.label') },
-        data: { tooltip: t('search.edit.label') } do %>
+        aria: { label: t('search.edit.label') } do %>
         <%= render 'shared/svgs/edit' %>
       <% end %>
     <% end %>

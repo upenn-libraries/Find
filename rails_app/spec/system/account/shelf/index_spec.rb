@@ -40,9 +40,9 @@ describe 'Account Shelf index page' do
     let(:shelf_listing) { create(:shelf_listing, entries: [create(:ils_hold), create(:ill_transaction)]) }
 
     it 'shows the renew all button as unavailable, with the reason' do
-      button = find_button(I18n.t('account.shelf.renew_all.button'))
+      button = find_button(I18n.t('account.shelf.renew_all.button'), exact: false)
       expect(button['aria-disabled']).to eq 'true'
-      expect(button['data-tooltip']).to eq I18n.t('account.shelf.renew_all.unavailable')
+      expect(button['aria-label']).to include I18n.t('account.shelf.renew_all.unavailable')
     end
   end
 

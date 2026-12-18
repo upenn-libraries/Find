@@ -1,0 +1,9 @@
+<%# Copied from Blacklight v9.2.1 to line the skip links up with the page: the design system's viewport margins in
+    place of Bootstrap's container. %>
+<nav id="skip-link" class="visually-hidden-focusable" aria-label="<%= t('blacklight.skip_links.label') %>">
+  <div class="pl-viewport-margins">
+    <%= link_to_main %>
+    <%= link_to_search %>
+    <%= content %>
+  </div>
+</nav>

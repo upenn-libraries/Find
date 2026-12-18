@@ -21,12 +21,12 @@ module Catalog
       in_menu? ? 'fi-bookmark dropdown-item' : 'fi-bookmark btn btn-light pl-tooltip'
     end
 
+    # The tooltip shows the button's label, so the button variant is named by aria-label. The menu item has a visible
+    # label instead.
     # @return [Hash]
-    def button_data
-      data = { bookmark_target: 'button' }
-      return data if in_menu?
-
-      data.merge(tooltip: t(bookmarked? ? 'present' : 'absent', scope: 'blacklight.search.bookmarks'))
+    def button_aria
+      aria = { pressed: bookmarked? }
+      in_menu? ? aria : aria.merge(label: t('blacklight.search.bookmarks.absent'))
     end
   end
 end

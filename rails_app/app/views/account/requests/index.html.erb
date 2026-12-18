@@ -19,7 +19,7 @@
     <% else %>
       <%= tag.button t('account.shelf.renew_all.button'), type: 'button', class: 'pl-button fi-button--unavailable pl-tooltip',
                                                           'aria-disabled': 'true',
-                                                          data: { tooltip: t('account.shelf.renew_all.unavailable') } %>
+                                                          'aria-label': "#{t('account.shelf.renew_all.button')}. #{t('account.shelf.renew_all.unavailable')}" %>
     <% end %>
   </div>
 <% end %>

@@ -1,24 +1,15 @@
 <%# The search aside ("Beyond the catalog"): the current search previewed in other sources, beside the results.
-    On wide screens it is a third column of the results grid; on narrow screens it is a Bootstrap offcanvas, opened
-    by the button here, which also saves what is collapsed (aside_toggle_controller.js). CSS places the button at the
-    end of the toolbar above the results (fi-search-aside.css). It comes just before the aside, so the tab order goes
-    from the results to the button and into the aside. Nothing renders without a search term. %>
+    It is the design system's search aside in a dialog, as a panel: a third column of the results grid on wide screens, and a
+    panel over the page on narrow ones, opened by the button in Catalog::SearchHeaderComponent. What is collapsed is
+    saved in a cookie (aside_toggle_controller.js), which the server renders from. Nothing renders without a search
+    term. %>
 <% results = render search_aside_results %>
 <% if results.present? %>
-  <button type="button" class="pl-button pl-button--icon pl-search-aside-toggle fi-aside-toggle pl-tooltip"
-          aria-expanded="<%= !search_aside_hidden? %>" aria-controls="search-aside"
-          aria-label="<%= t('search_aside.heading') %>" data-tooltip="<%= t('search_aside.heading') %>"
-          data-controller="aside-toggle" data-action="aside-toggle#toggle">
-    <%= untitled_icon(:panel_right_close, css_class: 'pl-search-aside-toggle__hide') %>
-    <%= untitled_icon(:panel_right_open, css_class: 'pl-search-aside-toggle__show') %>
-  </button>
-  <aside id="search-aside" tabindex="-1" aria-labelledby="search-aside-label"
-         class="pl-search-aside fi-search-aside offcanvas offcanvas-end <%= 'fi-search-aside--hidden' if search_aside_hidden? %>">
-    <div class="offcanvas-header">
-      <h2 class="offcanvas-title pl-h3" id="search-aside-label"><%= t('search_aside.heading') %></h2>
-      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#search-aside" aria-label="<%= t('blacklight.modal.close') %>"></button>
-    </div>
-    <div class="offcanvas-body">
+  <pennlibs-dialog id="search-aside" class="fi-search-aside" heading="<%= t('search_aside.heading') %>"
+                   placement="panel-right" in-page-until-breakpoint="1080px" <%= 'open' unless search_aside_hidden? %>
+                   data-controller="aside-toggle" data-action="pl:toggle->aside-toggle#toggled">
+    <%= untitled_icon(:panel_right_close, slot: 'close-icon') %>
+    <aside class="pl-search-aside" aria-label="<%= t('search_aside.heading') %>">
       <%# The count in the summary is filled in once the results frame loads (search_aside_controller.js) %>
       <details class="pl-details"
                data-search-aside-id="articles-plus" <%= 'open' if search_aside_detail_expanded?('articles-plus') %>
@@ -35,6 +26,6 @@
           <%= results %>
         </div>
       </details>
-    </div>
-  </aside>
+    </aside>
+  </pennlibs-dialog>
 <% end %>

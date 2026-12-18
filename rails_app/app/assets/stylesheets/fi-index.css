@@ -13,65 +13,105 @@ body:is(.blacklight-requests-index, .blacklight-bookmarks-index):has(.fi-page-in
   margin-top: var(--pl-space-xl);
 }
 
-/* The results page lays out the sidebar and results as a grid: the count and toolbar on the first row, the sidebar
-   and results on the second, the partner search on the third. fi-search-aside.css adds a third column. */
-.blacklight-catalog-index {
-  & #main-container:not(.fi-home) {
-    display: flex;
-    gap: var(--pl-space-l) var(--pl-space-xl);
-    flex-direction: column;
+/* The results page is the design system's results layout (page-layout): the count, the toolbar and the panel buttons
+   on the first row, then the sort and filters, the results and the search aside in columns, then the partner search.
+   The filters and the aside are panels (pennlibs-dialog): each is a column from its own width, 820px and
+   1080px, and a panel over the page below that. The aside's button also hides its column, which gives its width to
+   the results. */
+.blacklight-catalog-index #main-container:not(.fi-home) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "heading actions"
+    "toolbar toolbar"
+    "results results"
+    "more more";
+  gap: var(--pl-space-l) var(--pl-space-xl);
+  align-items: start;
+  width: 100%;
+  padding: 0 var(--pl-viewport-margins-gutter, 1em);
+}
 
-    width: 100%;
-    padding: 0 var(--pl-viewport-margins-gutter, 1em);
-
-    @media (min-width: 820px) {
-      display: grid;
-      grid-template-columns: 18rem 1fr;
-      align-items: start;
-    }
-
-    & h1 {
-      grid-column: 1;
-      grid-row: 1;
-    }
-
-    & #sidebar {
-      width: 100%;
-      grid-column: 1;
-      grid-row: 2;
-    }
-
-    & #content {
-      grid-column: 2;
-      grid-row: 2;
-      width: 100%;
-    }
-
-    /* Catalog::PartnerSearchComponent */
-    & .fi-deep-search {
-      grid-column: 1 / -1;
-      grid-row: 3;
-    }
-  }
-  
-  & #sidebar,
-  & #content,
-  & #content > .container {
-    padding: 0 !important;
-    margin: 0 !important;
+@media (min-width: 820px) {
+  .blacklight-catalog-index #main-container:not(.fi-home) {
+    grid-template-columns: 18rem minmax(0, 1fr) auto;
+    grid-template-areas:
+      "heading toolbar actions"
+      "filters results results"
+      "more more more";
   }
 
-  /* No results: a landing page with no sidebar, so no grid */
-  & #main-container.fi-no-results {
+  /* The filters are always showing as a column: their button is only there once they are in the panel. A panel
+     closed on a small screen stays closed when the window widens, so the column shows whatever the panel says. */
+  .blacklight-catalog-index #sidebar[data-wide] {
     display: block;
   }
+
+  .blacklight-catalog-index .fi-results__filters-toggle {
+    display: none;
+  }
+}
+
+@media (min-width: 1080px) {
+  .blacklight-catalog-index #main-container:not(.fi-home):has(> #search-aside[open]) {
+    grid-template-columns: 18rem minmax(0, 1fr) 18rem;
+    grid-template-areas:
+      "heading toolbar actions"
+      "filters results aside"
+      "more more more";
+  }
+
+}
+
+.blacklight-catalog-index .fi-results__heading {
+  grid-area: heading;
+  align-self: end;
+}
+
+.blacklight-catalog-index .fi-constraints {
+  grid-area: toolbar;
+}
+
+.blacklight-catalog-index .fi-results__actions {
+  grid-area: actions;
+  justify-self: end;
+  align-self: end;
+}
+
+.blacklight-catalog-index #sidebar {
+  grid-area: filters;
+}
+
+.blacklight-catalog-index #content {
+  grid-area: results;
+}
+
+.blacklight-catalog-index #search-aside {
+  grid-area: aside;
+}
+
+/* Catalog::PartnerSearchComponent */
+.blacklight-catalog-index .fi-deep-search {
+  grid-area: more;
+}
+
+.blacklight-catalog-index #content,
+.blacklight-catalog-index #content > .container {
+  width: 100%;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* No results: a landing page with no sidebar, so no grid */
+.blacklight-catalog-index #main-container.fi-no-results {
+  display: block;
 }
 
 .fi-no-results__search {
   margin-bottom: var(--pl-space-2xl);
 }
 
-/* Toolbar above the results (Catalog::SearchHeaderComponent): the constraints, then buttons pushed to the right */
+/* Toolbar above the results (Catalog::SearchHeaderComponent): the constraints */
 .fi-constraints {
   display: flex;
   gap: var(--pl-space-m);
@@ -79,21 +119,11 @@ body:is(.blacklight-requests-index, .blacklight-bookmarks-index):has(.fi-page-in
   flex-wrap: wrap;
   width: 100%;
   align-items: center;
-
-  & .fi-filter-btn {
-    margin-left: auto;
-  }
 }
 
 .document:first-child {
   margin-top: 0 !important;
   padding-top: 0 !important;
-}
-
-@media (max-width: 819px) {
-  .blacklight-catalog-index #main-container #sidebar {
-    display: none;
-  }
 }
 
 /* The results count is the page's h1, at the size of the design system's h2 to fit above the sidebar */

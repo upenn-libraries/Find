@@ -35,11 +35,11 @@
         <h2 class="limit-criteria-heading pl-h3"><%= t('blacklight.advanced_search.form.limit_criteria_heading_html')%></h2>
 
         <div id="advanced_search_facets" class="facets limit_input fi-advanced__row">
-          <div class="advanced-facet-limits accordion fi-advanced__control">
+          <pennlibs-accordion class="advanced-facet-limits fi-advanced__control pl-flex pl-flex-col pl-gap-m">
             <% search_filter_controls.each do |control| %>
               <%= control %>
             <% end %>
-          </div>
+          </pennlibs-accordion>
         </div>
       </div>
     <% end %>

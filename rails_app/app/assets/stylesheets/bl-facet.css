@@ -3,18 +3,17 @@
   --bl-facet-active-item-color: var(--pl-color-fg-on-emphasis);
 }
 
+/* The group's heading, "Filter by", shows in small caps like the sort heading above it. Blacklight's button to
+   collapse the group on small screens is not needed, since the sidebar is in a panel there. Bootstrap's display
+   utility on the button is !important. */
+/* Without Blacklight's padding, so the heading is as close to its groups as "Sort by" is to its select */
 .facets-header {
-  clip: rect(0 0 0 0);
-  clip-path: inset(50%);
-  height: 1px;
-  overflow: hidden;
-  position: absolute;
-  white-space: nowrap;
-  width: 1px;
+  padding: 0;
+  margin-bottom: var(--pl-space-xs);
 }
 
-.facet-limit-active {
-  --bs-accordion-btn-color: var(--pl-color-fg-default);
+.facets-header .facet-toggle-button {
+  display: none !important;
 }
 
 .facet-values {
@@ -101,72 +100,32 @@
   }
 }
 
-.facet-field-heading {
-  margin-bottom: 0 !important;
+/* A filter group is the design system's details (Blacklight::Facets::FieldComponent). Its heading reads as a control,
+   like the sort button above it, and its values run to the edges. */
+.facet-limit .facet-field-heading {
+  font: inherit;
+  font-weight: 500;
+  color: inherit;
+}
+
+.facet-limit > .pl-details__summary {
+  line-height: 1.5;
+}
+
+.facet-limit > .pl-details__content {
+  padding: 0;
 }
 
 .range_limit_form {
   margin: var(--pl-space-m) 0;
 }
 
-.facets {
-  & .accordion {
-    --bs-accordion-body-padding-y: 0;
-    --bs-accordion-body-padding-x: 0;
-    /* Filter groups open and close at once, with no animation */
-    --bs-accordion-transition: none;
-    --bs-accordion-btn-icon-transition: none;
-  }
-
-  & .collapsing {
-    transition: none;
-  }
-
-  & .facet-field-heading {
-    margin-bottom: 0;
-  }
-
-  & .inclusive_or {
-    margin: var(--pl-space-s);
-
-    & .facet-values li:has(.selected) {
-      border-radius: var(--pl-border-radius-subtle);
-    }
-  }
+.facets .inclusive_or {
+  margin: var(--pl-space-s);
 }
 
-.advanced-facet-limits{
-  & .facet-limit-active {
-    --bs-accordion-btn-bg: var(--pl-color-bg-subtle);
-    --bs-btn-hover-bg: var(--pl-color-bg-subtle);
-    --bs-btn-active-bg: var(--pl-color-bg-subtle);
-    --bs-btn-active-color: var(--pl-color-fg-default);
-  }
-}
-
-
-/* The same height as the other controls in the results toolbar: a design system button */
-.fi-filter-btn {
-  display: flex;
-  height: calc(1.5rem + 2 * var(--pl-space-xs));
-}
-
-.fi-facets-offcanvas {
-  --bs-offcanvas-width: min(90vw, 400px);
-
-  & .offcanvas-body {
-    display: block;
-  }
-}
-
-@media (min-width: 820px) {
-  .fi-filter-btn {
-    display: none;
-  }
-
-  .fi-facets-offcanvas {
-    display: none;
-  }
+.facets .inclusive_or .facet-values li:has(.selected) {
+  border-radius: var(--pl-border-radius-subtle);
 }
 
 .facet-values:has( + .more_facets) {

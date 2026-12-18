@@ -21,8 +21,7 @@
     <p class="pl-search-aside__foot pl-margin-b-0">
       <%= link_to t('search_aside.articles.all_results'), summon_url, target: '_blank', rel: 'noopener' %>
       <%= link_to t('urls.guides.articles'), class: 'pl-search-aside__about pl-tooltip',
-                                             aria: { label: t('search_aside.articles.guide') },
-                                             data: { tooltip: t('search_aside.articles.guide') } do %>
+                                             aria: { label: t('search_aside.articles.guide') } do %>
         <%= helpers.untitled_icon(:info_square) %>
       <% end %>
     </p>

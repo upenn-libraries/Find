@@ -6,8 +6,7 @@ module Catalog
   class StartOverButtonComponent < Blacklight::StartOverButtonComponent
     def call
       link_to start_over_path, class: 'catalog_startOverLink pl-button pl-button--icon pl-tooltip',
-                               aria: { label: start_over_label },
-                               data: { tooltip: start_over_label } do
+                               aria: { label: start_over_label } do
         render 'shared/svgs/start_over'
       end
     end

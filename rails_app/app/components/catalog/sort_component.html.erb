@@ -1,0 +1,9 @@
+<form class="fi-sort" method="get" action="<%= helpers.search_action_path %>" data-controller="submit-on-change">
+  <h2 class="pl-caps pl-margin-0" id="<%= heading_id %>"><%= t('blacklight.search.sort.heading') %></h2>
+  <% hidden_fields.each do |name, value| %>
+    <%= hidden_field_tag name, value, id: nil %>
+  <% end %>
+  <%= select_tag @param, options_for_select(@choices, @selected), id: "#{@id}-select", class: 'pl-select',
+                 aria: { labelledby: heading_id }, data: { action: 'change->submit-on-change#submit' } %>
+  <noscript><button class="pl-button" type="submit"><%= t('blacklight.search.sort.apply') %></button></noscript>
+</form>

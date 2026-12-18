@@ -209,8 +209,7 @@ dd {
 
 .blacklight-catalog-index .paginate-section,
 .blacklight-catalog-index .fi-sort,
-.blacklight-catalog-index .fi-aside-toggle,
-.blacklight-catalog-index .fi-filter-btn,
+.blacklight-catalog-index .fi-results__actions,
 .blacklight-catalog-index .fi-search-aside,
 .blacklight-catalog-index .fi-deep-search,
 .blacklight-bookmarks-index .fi-toolbar {

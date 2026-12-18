@@ -1,28 +1,18 @@
-<%# Copied from Blacklight v9.2.1 %>
-<div class="accordion-item facet-limit blacklight-<%= @facet_field.key %> <%= 'facet-limit-active' if @facet_field.active? %>">
-  <h3 class="accordion-header pl-padding-0 facet-field-heading h6" id="<%= header_html_id %>">
-    <button
-      type="button"
-      class="btn accordion-button <%= "collapsed" if @facet_field.collapsed? %>"
-      data-bs-toggle="collapse"
-      data-bs-target="#<%= html_id %>"
-      aria-expanded="<%= @facet_field.collapsed? ? 'false' : 'true' %>"
-      aria-controls="<%= html_id %>"
-    >
-      <%= label %>
-    </button>
-  </h3>
-  <div id="<%= html_id %>" role="region" aria-labelledby="<%= header_html_id %>" class="panel-collapse facet-content collapse <%= "show" unless @facet_field.collapsed? %>">
-    <div class="accordion-body">
-      <%= body %>
+<%# Copied from Blacklight v9.2.1 and changed to the design system's details in place of Bootstrap's collapse, so a
+    group opens and closes without JavaScript. The groups are wrapped in pennlibs-accordion where they render. %>
+<details class="pl-details facet-limit blacklight-<%= @facet_field.key %> <%= 'facet-limit-active' if @facet_field.active? %>" <%= 'open' unless @facet_field.collapsed? %>>
+  <summary class="pl-details__summary" id="<%= header_html_id %>">
+    <h3 class="facet-field-heading"><%= label %></h3>
+  </summary>
+  <div id="<%= html_id %>" class="pl-details__content facet-content">
+    <%= body %>
 
-      <% if @facet_field.modal_path %>
-        <div class="more_facets">
-          <%= link_to t("more_#{@facet_field.key}_html", scope: 'blacklight.search.facets', default: :more_html, field_name: @facet_field.label.downcase.pluralize),
-            @facet_field.modal_path,
-            data: { blacklight_modal: 'trigger', turbo: false } %>
-        </div>
-      <% end %>
-    </div>
+    <% if @facet_field.modal_path %>
+      <div class="more_facets">
+        <%= link_to t("more_#{@facet_field.key}_html", scope: 'blacklight.search.facets', default: :more_html, field_name: @facet_field.label.downcase.pluralize),
+          @facet_field.modal_path,
+          data: { blacklight_modal: 'trigger', turbo: false } %>
+      </div>
+    <% end %>
   </div>
-</div>
+</details>

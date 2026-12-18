@@ -7,7 +7,7 @@ describe Account::ShelfListingFiltersComponent, type: :components do
   end
 
   it 'names the filter' do
-    expect(rendered).to have_button I18n.t('account.shelf.filters.kind')
+    expect(rendered).to have_css 'summary', text: I18n.t('account.shelf.filters.kind')
   end
 
   # The listing has a loan, a hold and an interlibrary loan request, which counts as a hold

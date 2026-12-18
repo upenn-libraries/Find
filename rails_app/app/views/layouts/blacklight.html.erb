@@ -1,10 +1,14 @@
 <%# Copied template from Blacklight v9.2.1 to remove the Bootstrap column and order classes. CSS lays out the results
-    page (fi-index.css). The sidebar comes before the results, so the tab order matches the columns left to right. %>
+    page (fi-index.css). The sidebar comes before the results, so the tab order matches the columns left to right. It is
+    the design system's dialog as a panel: a column from 820px, and a panel over the page from the left below that. %>
 <% content_for(:content) do %>
   <% if content_for? :sidebar %>
-    <section id="sidebar" class="page-sidebar" aria-label="<%= t('blacklight.search.documents.aria.limit_search') %>">
-      <%= content_for(:sidebar) %>
-    </section>
+    <pennlibs-dialog id="sidebar" class="page-sidebar" heading="<%= t('blacklight.search.facets.panel') %>"
+                     placement="panel-left" in-page-until-breakpoint="820px" open>
+      <section aria-label="<%= t('blacklight.search.documents.aria.limit_search') %>">
+        <%= content_for(:sidebar) %>
+      </section>
+    </pennlibs-dialog>
 
     <section id="content" aria-label="<%= t('blacklight.search.documents.aria.search_results') %>">
       <%= yield %>

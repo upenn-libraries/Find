@@ -9,16 +9,18 @@ describe Catalog::BookmarkComponent, type: :components do
   context 'when the document is not bookmarked' do
     let(:checked) { false }
 
-    it 'renders the bookmark control with absent label' do
-      expect(bookmark_label['data-tooltip']).to eq(I18n.t('blacklight.search.bookmarks.absent'))
+    it 'names the bookmark control, for its tooltip, and leaves it unpressed' do
+      expect(bookmark_label['aria-label']).to eq(I18n.t('blacklight.search.bookmarks.absent'))
+      expect(bookmark_label['aria-pressed']).to eq 'false'
     end
   end
 
   context 'when the document is bookmarked' do
     let(:checked) { true }
 
-    it 'renders the bookmark control with present label' do
-      expect(bookmark_label['data-tooltip']).to eq(I18n.t('blacklight.search.bookmarks.present'))
+    it 'keeps the same name and shows the control as pressed' do
+      expect(bookmark_label['aria-label']).to eq(I18n.t('blacklight.search.bookmarks.absent'))
+      expect(bookmark_label['aria-pressed']).to eq 'true'
     end
   end
 
@@ -28,7 +30,7 @@ describe Catalog::BookmarkComponent, type: :components do
 
     it 'renders a labelled button without a tooltip' do
       expect(rendered).to have_button(I18n.t('blacklight.search.bookmarks.absent'))
-      expect(bookmark_label['data-tooltip']).to be_nil
+      expect(bookmark_label['aria-label']).to be_nil
     end
   end
 end

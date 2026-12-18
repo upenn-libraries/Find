@@ -11,6 +11,35 @@ pennlibs-header {
   --pl-header-end-basis: 36rem;
 }
 
+/* The design system hides a component until its script defines it. These two only add to content that works on its
+   own, so they show from the start, and without the script.
+
+   The accordion adds keyboard help to the details inside it: the filter groups and a record's options. */
+pennlibs-accordion:not(:defined) {
+  visibility: visible;
+}
+
+/* A panel's content (pennlibs-dialog) is in the page on wide screens, where it shows when the panel is open. On small
+   screens it waits for its button, which needs the script. The widths are each panel's in-page-until-breakpoint. */
+#sidebar:not(:defined),
+#search-aside:not(:defined) {
+  display: none;
+}
+
+@media (min-width: 820px) {
+  #sidebar:not(:defined) {
+    display: block;
+    visibility: visible;
+  }
+}
+
+@media (min-width: 1080px) {
+  #search-aside[open]:not(:defined) {
+    display: block;
+    visibility: visible;
+  }
+}
+
 /*
  * Until a design system component has rendered (Stencil then adds the `hydrated` class), it holds the size it will
  * render at, so that the page doesn't jump.

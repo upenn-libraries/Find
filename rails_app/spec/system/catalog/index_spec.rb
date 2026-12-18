@@ -31,7 +31,7 @@ describe 'Catalog Index Page' do
     before { visit search_catalog_path(params: { q: '', search_field: 'all_fields' }) }
 
     it 'displays facets' do
-      within('div.blacklight-access_facet') do
+      within('.blacklight-access_facet') do
         expect(page).to have_text I18n.t('facets.access')
         expect(page).to have_text PennMARC::Access::AT_THE_LIBRARY
       end
@@ -42,15 +42,14 @@ describe 'Catalog Index Page' do
     end
 
     it 'does not show the search aside without a search term' do
-      expect(page).to have_no_css 'aside.fi-search-aside'
+      expect(page).to have_no_css '#search-aside'
     end
 
     it 'sorts the results from the sidebar' do
-      within('#sidebar') do
-        click_on I18n.t('blacklight.search.sort.label', field: I18n.t('sort.relevance').downcase)
-        click_on I18n.t('sort.title_asc')
-        expect(page).to have_button I18n.t('blacklight.search.sort.label', field: 'title, A to Z')
-      end
+      # The select is named by its heading, so it is found by its id
+      find_by_id('sort-sidebar-select').select I18n.t('sort.title_asc')
+      expect(page).to have_current_path(/sort=title_sort/)
+      expect(page).to have_select 'sort-sidebar-select', selected: I18n.t('sort.title_asc')
     end
 
     it 'links to the record page' do
@@ -127,7 +126,7 @@ describe 'Catalog Index Page' do
     end
 
     it 'leaves out the search aside' do
-      expect(page).to have_no_css 'aside.fi-search-aside'
+      expect(page).to have_no_css '#search-aside'
     end
   end
 
@@ -142,20 +141,20 @@ describe 'Catalog Index Page' do
     end
 
     it 'previews the search in Articles+ in the search aside' do
-      within('aside.fi-search-aside') do
+      within('#search-aside') do
         expect(page).to have_text I18n.t('search_aside.articles.heading')
         expect(page).to have_link I18n.t('search_aside.articles.all_results')
       end
     end
 
     it 'links to the Articles+ guide from the aside' do
-      within('aside.fi-search-aside') do
+      within('#search-aside') do
         expect(page).to have_link I18n.t('search_aside.articles.guide'), href: I18n.t('urls.guides.articles')
       end
     end
 
     it 'counts the Articles+ results in the aside heading' do
-      within('aside.fi-search-aside summary') { expect(page).to have_text '28M' }
+      within('#search-aside summary') { expect(page).to have_text '28M' }
     end
 
     it 'hides the search aside from the toolbar' do

@@ -33,7 +33,10 @@ en:
         other: '%{current} of %{total}'
       facets:
         title: 'Filter results'
-        filter: 'Filter'
+        # The heading over the filter groups in the sidebar, under the sort (Catalog::SidebarComponent)
+        heading: 'Filter by'
+        # The button that shows and hides the sort and filters, and the heading of their panel on small screens
+        panel: 'Sort & filter'
         page: 'Page %{page}'
         modal_title: 'Filter by %{field_name}'
         more_html: 'All %{field_name}'
@@ -45,9 +48,12 @@ en:
           label: 'Sort by %{sort}'
           index: 'A-Z'
           count: 'Frequency'
-      # The sort button's text in full at every width: Blacklight's own hides "by <sort>" on small screens
+      # The shelf's sort button's text in full at every width: Blacklight's own hides "by <sort>" on small screens
       sort:
         label_html: 'Sort by %{field}'
+        # The heading over the catalog's sort select, and its button without JavaScript (Catalog::SortComponent)
+        heading: 'Sort by'
+        apply: 'Apply'
       filters:
         title: 'Searching for'
         all: 'All'

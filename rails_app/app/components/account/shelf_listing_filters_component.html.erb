@@ -5,7 +5,7 @@
     <h2 class="facets-heading h4"><%= t('account.shelf.filters.heading') %></h2>
   </div>
 
-  <div class="facets-collapse accordion">
+  <pennlibs-accordion class="facets-collapse pl-flex pl-flex-col pl-gap-m">
     <%= render Blacklight::Facets::FieldComponent.new(facet_field: field) do |component| %>
       <% component.with_label { field.label } %>
       <% component.with_body do %>
@@ -14,5 +14,5 @@
         </ul>
       <% end %>
     <% end %>
-  </div>
+  </pennlibs-accordion>
 </div>

@@ -1,10 +1,13 @@
-<%# Copied template from Blacklight v9.2.1 to render the sort dropdown above the facets of the default group %>
+<%# Copied template from Blacklight v9.2.1 to render the sort select above the facets of the default group
+    and wrap the facets in the design system's accordion %>
 <% facet_group_names.each do |groupname| %>
   <% fields = facet_fields_in_group(groupname) %>
-  <%= render group_component_class.new(id: groupname) do |component| %>
+  <%= render sort_component if groupname.nil? && helpers.show_sort_and_per_page? %>
+  <%= render group_component(groupname) do |component| %>
     <% component.with_body do %>
-      <%= render sort_component if groupname.nil? && helpers.show_sort_and_per_page? %>
-      <%= render Blacklight::FacetComponent.with_collection(fields, response: response) %>
+      <pennlibs-accordion class="pl-flex pl-flex-col pl-gap-m">
+        <%= render Blacklight::FacetComponent.with_collection(fields, response: response) %>
+      </pennlibs-accordion>
     <% end %>
   <% end %>
 <% end %>

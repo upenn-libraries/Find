@@ -8,10 +8,11 @@ module IconHelper
 
   # @param name [Symbol, String] the file name without .svg
   # @param css_class [String, nil]
+  # @param slot [String, nil] the slot of a design system component the icon goes in
   # @return [ActiveSupport::SafeBuffer]
-  def untitled_icon(name, css_class: nil)
+  def untitled_icon(name, css_class: nil, slot: nil)
     attributes = tag.attributes(class: ['pl-icon', css_class], width: '1em', height: '1em', focusable: 'false',
-                                aria: { hidden: true })
+                                slot: slot, aria: { hidden: true })
     IconHelper.source(name).sub('<svg', "<svg #{attributes}").html_safe # rubocop:disable Rails/OutputSafety
   end
 

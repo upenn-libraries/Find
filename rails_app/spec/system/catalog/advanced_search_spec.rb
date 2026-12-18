@@ -13,7 +13,7 @@ describe 'Advanced Search Page' do
   context 'when filtering with facets' do
     before do
       page.document.synchronize do
-        click_on 'Library'
+        find('summary', text: 'Library').click
         find('div.library_facet-select').click
       end
     end

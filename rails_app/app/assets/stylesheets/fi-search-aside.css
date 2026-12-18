@@ -1,92 +1,13 @@
 /*
 * Search aside ("Beyond the catalog"): results from other sources beside the catalog results (shared/_search_aside).
-* From 1080px it is a third column of the results grid (fi-index.css). Below that it is a Bootstrap offcanvas.
+* It is the design system's search aside in a dialog, as a panel: a third column of the results grid from 1080px
+* (fi-index.css), and a panel over the page below that.
 */
-.fi-search-aside {
-  --bs-offcanvas-width: min(90vw, 400px);
-}
 
-
-@media (min-width: 1080px) {
-  /* The third column, unless the aside has been hidden with the toolbar button */
-  .blacklight-catalog-index #main-container:has(.fi-search-aside:not(.fi-search-aside--hidden)) {
-    grid-template-columns: 18rem 1fr 18rem;
-  }
-
-  /* The toolbar spans the results and the aside, which starts on the row below */
-  .blacklight-catalog-index #main-container:has(.fi-search-aside:not(.fi-search-aside--hidden)) .fi-constraints {
-    grid-column: 2 / -1;
-  }
-
-  /* Bootstrap's responsive offcanvas classes stop at its own breakpoints, so undo the offcanvas here */
-  .fi-search-aside.offcanvas {
-    --bs-offcanvas-border-width: 0;
-    position: static;
-    display: block;
-    grid-column: 3;
-    grid-row: 2;
-    align-self: start;
-    width: auto;
-    max-width: none;
-    z-index: auto;
-    visibility: visible;
-    background-color: transparent;
-    transform: none;
-    transition: none;
-  }
-
-  .fi-search-aside .offcanvas-header {
-    display: none;
-  }
-
-  .fi-search-aside .offcanvas-body {
-    padding: 0;
-    overflow: visible;
-  }
-
-  .fi-search-aside.fi-search-aside--hidden {
-    display: none;
-  }
-}
-
-/* The button that shows and hides the aside (aside_toggle_controller.js): the design system's icon button and
-   pl-search-aside-toggle, which shows one icon for each state. It is rendered just before the aside, for the tab
-   order, and placed at the end of the toolbar above the results, which leaves room for it. */
-.blacklight-catalog-index #main-container:not(.fi-home) .fi-aside-toggle {
-  grid-column: -2 / -1;
-  grid-row: 1;
-  justify-self: end;
-  align-self: end;
-}
-
-/* The toolbar and the button share the first row, so the toolbar is placed too */
-.blacklight-catalog-index #main-container:has(> .fi-aside-toggle) .fi-constraints {
-  grid-column: 2 / -1;
-  grid-row: 1;
-  padding-right: calc(1.5rem + 2 * var(--pl-space-xs) + var(--pl-space-m));
-}
-
-/* On small screens the page is one column: the count, the toolbar with the button over its end, then the results */
-@media (max-width: 819.98px) {
-  .blacklight-catalog-index #main-container:not(.fi-home):has(> .fi-aside-toggle) {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .blacklight-catalog-index #main-container:not(.fi-home):has(> .fi-aside-toggle) > .fi-constraints,
-  .blacklight-catalog-index #main-container:not(.fi-home) > .fi-aside-toggle {
-    grid-column: 1;
-    grid-row: 2;
-  }
-
-  .blacklight-catalog-index #main-container:not(.fi-home):has(> .fi-aside-toggle) > #content {
-    grid-column: 1;
-    grid-row: 3;
-  }
-
-  .blacklight-catalog-index #main-container:not(.fi-home):has(> .fi-aside-toggle) > .fi-deep-search {
-    grid-row: 4;
-  }
+/* The panel's Close button shows the aside's own icon, at the size of the button that opens it */
+.fi-search-aside > [slot="close-icon"] {
+  width: 1.25rem;
+  height: 1.25rem;
 }
 
 /* One source's results: a details element with the source in its summary and its top results as cards, styled by
