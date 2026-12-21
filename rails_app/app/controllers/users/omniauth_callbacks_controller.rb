@@ -18,7 +18,7 @@ module Users
 
     def saml
       user = User.from_omniauth_saml(request.env['omniauth.auth'])
-      if user.alma_record?
+      if sufficient_user_data?(user)
         handle_user(user: user, kind: I18n.t('devise.omniauth_callbacks.saml_display_value'))
       else
         user.destroy if user.new_record?
@@ -45,8 +45,8 @@ module Users
 
     private
 
-    # @param [User] user
-    # @param [String] kind
+    # @param user [User]
+    # @param kind [String]
     def handle_user(user:, kind:)
       # Caching Alma group code in DB at login time. Subsequent user requests will use this value.
       # This means that a user will have to logout and log back in to refresh their ILS group.
@@ -59,6 +59,12 @@ module Users
         set_flash_message(:notice, :failure, kind: kind, reason: user.errors.to_a.join(', ')) if is_navigational_format?
         redirect_to login_path
       end
+    end
+
+    # @param user [User, nil]
+    # @return [Boolean, nil]
+    def sufficient_user_data?(user)
+      Settings.alma.require_alma_user_for_login ? user&.alma_record? : user.present?
     end
   end
 end

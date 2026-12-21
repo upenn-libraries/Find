@@ -1,5 +1,7 @@
 solr_url: <%= DockerSecrets.lookup(:solr_url, ENV['SOLR_URL']) %>
 app_host: 'find.library.upenn.edu'
+alma:
+  require_alma_user_for_login: false
 additional_results_sources:
   position: 1
   summon:
