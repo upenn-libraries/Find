@@ -4,11 +4,9 @@
 # with aria-current.
 class BreadcrumbComponent < ViewComponent::Base
   # @param href [String, nil] leave out for the current page
-  # @param after [ActiveSupport::SafeBuffer, nil] content shown after the link, such as the service switcher
   # @param options [Hash] attributes for the list item
-  def initialize(href: nil, after: nil, **options)
+  def initialize(href: nil, **options)
     @href = href.presence
-    @after = after
     @options = options
 
     @options[:class] = Array.wrap(@options[:class]).append('pl-crumb')
@@ -16,8 +14,7 @@ class BreadcrumbComponent < ViewComponent::Base
 
   def call
     tag.li(**@options) do
-      safe_join([tag.a(href: @href || helpers.request.fullpath, 'aria-current': ('page' unless @href)) { content },
-                 @after].compact)
+      tag.a(href: @href || helpers.request.fullpath, 'aria-current': ('page' unless @href)) { content }
     end
   end
 end

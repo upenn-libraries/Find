@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 # The design system's breadcrumb, rendered by the base layout. Every trail opens with the Penn Libraries site and
-# this application (with the service switcher), followed by the page's own crumbs.
+# this application, followed by the page's own crumbs.
 class BreadcrumbsComponent < ViewComponent::Base
   renders_many :breadcrumbs, BreadcrumbComponent
 
@@ -31,15 +31,6 @@ class BreadcrumbsComponent < ViewComponent::Base
   # The current page when no crumbs follow it
   # @return [String]
   def root_breadcrumb
-    render(BreadcrumbComponent.new(href: (helpers.root_path if breadcrumbs?), after: service_switcher)) do
-      t('breadcrumbs.root')
-    end
-  end
-
-  # Permanent across Turbo visits, otherwise the switcher renders twice when Turbo restores a cached page
-  # @return [ActiveSupport::SafeBuffer]
-  def service_switcher
-    content_tag(:'pennlibs-service-switcher', nil, current: t('breadcrumbs.root'), id: 'service-switcher',
-                                                   data: { turbo_permanent: true })
+    render(BreadcrumbComponent.new(href: (helpers.root_path if breadcrumbs?))) { t('breadcrumbs.root') }
   end
 end

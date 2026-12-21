@@ -1,4 +1,4 @@
-/* Bootstrap tooltip in the design system's tokens, to match the tooltip of pennlibs-service-switcher. The offset
+/* Bootstrap tooltip in the design system's tokens, to match its own tooltip. The offset
    from the element is set in tooltip_controller.js. */
 .tooltip {
   --bs-tooltip-bg: var(--pl-color-bg-emphasis);
