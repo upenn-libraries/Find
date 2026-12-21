@@ -1,16 +1,23 @@
 <%# Replaces template from Blacklight v9.2.1 with the design system's landing page
-    (https://designsystem.library.upenn.edu/patterns/page-layout/#landing-page): a hero that holds the header, then
+    (https://designsystem.library.upenn.edu/patterns/page-layout/#landing-page): a hero that holds the header and the search box, then
     sections of ways into the catalog, the account and other search tools. %>
 <% art_name = Settings.home_intro_art.active %>
 <% content_for(:hero) do %>
   <pennlibs-hero>
     <%= render Home::IntroArtComponent.new(name: art_name, art: Settings.home_intro_art.options[art_name]) %>
-    <div slot="start">
+    <%# The heading, lede and search box are in the start slot with the header, since the hero's own heading has no
+        place for a search box under it (fi-home.css) %>
+    <div slot="start" class="fi-home-hero">
       <%= render blacklight_config.header_component.new(blacklight_config: blacklight_config, user: current_user, name: session[:full_name], theme: :dark) %>
       <%= render BreadcrumbsComponent.new %>
+      <div class="fi-home-hero__content pl-viewport-margins">
+        <h1 class="fi-home-hero__heading"><%= t('home.heading') %></h1>
+        <p class="fi-home-hero__lede"><%= t('home.lede') %></p>
+        <div class="fi-home-hero__search">
+          <%= render Catalog::SearchNavbarComponent.new(blacklight_config: blacklight_config) %>
+        </div>
+      </div>
     </div>
-    <%= tag.h1 t('home.heading_html'), hero: 'heading' %>
-    <%= tag.p t('home.lede_html'), hero: 'sub-heading' %>
   </pennlibs-hero>
 <% end %>
 

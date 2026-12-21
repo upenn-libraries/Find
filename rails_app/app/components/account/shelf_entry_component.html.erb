@@ -108,13 +108,13 @@
       <% end %>
 
       <% if cancellable? %>
-        <button type="button" class="pl-button pl-button--attention" data-bs-toggle="modal" data-bs-target="#cancel-request-modal">
+        <button type="button" class="pl-button pl-button--attention" aria-controls="cancel-request-dialog">
           <%= t('account.shelf.cancel.button') %>
         </button>
       <% end %>
 
       <% if removable? %>
-        <button type="button" class="pl-button pl-button--attention" data-bs-toggle="modal" data-bs-target="#remove-from-shelf-modal">
+        <button type="button" class="pl-button pl-button--attention" aria-controls="remove-from-shelf-dialog">
           <%= t('account.shelf.delete.button') %>
         </button>
       <% end %>
@@ -122,48 +122,32 @@
   </div>
 </div>
 
+<%# Each question is the design system's dialog as a prompt: a button whose aria-controls names it opens and closes it %>
 <% if cancellable? %>
-  <div class="modal" id="cancel-request-modal" tabindex="-1" aria-labelledby="cancel-request-modal-title" aria-hidden="true">
-    <div class="modal-dialog">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h2 class="modal-title pl-h3" id="cancel-request-modal-title"><%= t('account.shelf.cancel.confirm.title') %></h2>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<%= t('blacklight.modal.close') %>"></button>
-        </div>
-        <div class="modal-body">
-          <p class="pl-margin-b-0"><%= t('account.shelf.cancel.confirm.body') %></p>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="pl-button" data-bs-dismiss="modal"><%= t('account.shelf.cancel.confirm.cancel') %></button>
-          <%= form_with url: ils_hold_request_path(entry.id), method: :delete do |form| %>
-            <%= form.submit t('account.shelf.cancel.confirm.submit'), class: 'pl-button pl-button--attention' %>
-          <% end %>
-        </div>
-      </div>
+  <pennlibs-dialog id="cancel-request-dialog" heading="<%= t('account.shelf.cancel.confirm.title') %>"
+                   close-label="<%= t('blacklight.modal.close') %>">
+    <p class="pl-margin-b-0"><%= t('account.shelf.cancel.confirm.body') %></p>
+    <div class="pl-flex pl-flex-wrap pl-gap-s pl-margin-t-m">
+      <%= form_with url: ils_hold_request_path(entry.id), method: :delete do |form| %>
+        <%= form.submit t('account.shelf.cancel.confirm.submit'), class: 'pl-button pl-button--attention' %>
+      <% end %>
+      <button type="button" class="pl-button" aria-controls="cancel-request-dialog"><%= t('account.shelf.cancel.confirm.cancel') %></button>
     </div>
-  </div>
+  </pennlibs-dialog>
 <% end %>
 
 <% if removable? %>
-  <div class="modal" id="remove-from-shelf-modal" tabindex="-1" aria-labelledby="remove-from-shelf-modal-title" aria-hidden="true">
-    <div class="modal-dialog">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h2 class="modal-title pl-h3" id="remove-from-shelf-modal-title"><%= t("account.shelf.delete.confirm.#{entry.pdf_available? ? 'title' : 'title_ended'}") %></h2>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<%= t('blacklight.modal.close') %>"></button>
-        </div>
-        <div class="modal-body">
-          <p class="pl-margin-b-0"><%= t("account.shelf.delete.confirm.#{entry.pdf_available? ? 'body' : 'body_ended'}") %></p>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="pl-button" data-bs-dismiss="modal"><%= t('account.shelf.delete.confirm.cancel') %></button>
-          <%= form_with url: ill_transaction_request_path(entry.id), method: :delete do |form| %>
-            <%= form.submit t('account.shelf.delete.confirm.submit'), class: 'pl-button pl-button--attention' %>
-          <% end %>
-        </div>
-      </div>
+  <pennlibs-dialog id="remove-from-shelf-dialog"
+                   heading="<%= t("account.shelf.delete.confirm.#{entry.pdf_available? ? 'title' : 'title_ended'}") %>"
+                   close-label="<%= t('blacklight.modal.close') %>">
+    <p class="pl-margin-b-0"><%= t("account.shelf.delete.confirm.#{entry.pdf_available? ? 'body' : 'body_ended'}") %></p>
+    <div class="pl-flex pl-flex-wrap pl-gap-s pl-margin-t-m">
+      <%= form_with url: ill_transaction_request_path(entry.id), method: :delete do |form| %>
+        <%= form.submit t('account.shelf.delete.confirm.submit'), class: 'pl-button pl-button--attention' %>
+      <% end %>
+      <button type="button" class="pl-button" aria-controls="remove-from-shelf-dialog"><%= t('account.shelf.delete.confirm.cancel') %></button>
     </div>
-  </div>
+  </pennlibs-dialog>
 <% end %>
 
 <%# Identifiers and raw system data, for staff looking closer %>

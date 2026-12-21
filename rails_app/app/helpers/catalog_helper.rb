@@ -62,8 +62,8 @@ module CatalogHelper
   # @param id [String] the section's data-search-aside-id
   # @return [Boolean] whether a section of the search aside is expanded
   def search_aside_detail_expanded?(id)
-    details = search_aside_state['details']
-    !(details.is_a?(Hash) && details[id] == false)
+    details = Hash.try_convert(search_aside_state['details']) || {}
+    details[id] != false
   end
 
   # How many copies a physical holding has, in the reader's words: "1 copy", "3 copies", or when some are out,

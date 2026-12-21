@@ -178,6 +178,7 @@ detectors:
     exclude:
       - Catalog::ServerItemPaginationComponent
       - Catalog::SortDropdownComponent
+      - Catalog::SortComponent
       - Catalog::AdvancedSearchFormComponent
       - Catalog::ConstraintsComponent
       - Catalog::FacetLinkComponent

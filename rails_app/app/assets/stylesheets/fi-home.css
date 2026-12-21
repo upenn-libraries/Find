@@ -10,3 +10,52 @@
   flex-wrap: wrap;
   gap: var(--pl-space-2xs) var(--pl-space-l);
 }
+
+/*
+* The hero: the heading, lede and search box sit in the hero's start slot, under the header, and keep to the bottom of
+* the picture as the hero's own heading does. The type matches the design system's hero.
+*/
+.fi-home-hero {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* The hero keeps its own heading's space below this, so pull up into it */
+.fi-home-hero__content {
+  margin-top: auto;
+  margin-bottom: calc(-1 * var(--pl-space-2xl));
+  padding-top: var(--pl-space-2xl);
+  color: var(--pl-color-fg-on-emphasis);
+}
+
+.fi-home-hero__heading {
+  max-width: 30ch;
+  margin: 0;
+  padding-bottom: 0;
+  background-image: none;
+  font-family: var(--pl-font-serif);
+  font-size: clamp(var(--pl-font-size-4xl), 3vw + 1rem, var(--pl-font-size-5xl));
+  font-weight: 400;
+  line-height: 1;
+  color: inherit;
+  text-shadow: 1px 1px 2px var(--pl-color-fg-default);
+  text-wrap: pretty;
+}
+
+.fi-home-hero__lede {
+  max-width: 52ch;
+  margin-top: var(--pl-space-s);
+  margin-bottom: 0;
+  font-size: 1.25em;
+  text-wrap: pretty;
+}
+
+.fi-home-hero__lede a {
+  color: inherit;
+}
+
+.fi-home-hero__search {
+  max-width: 44rem;
+  margin-top: var(--pl-space-l);
+}

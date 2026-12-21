@@ -1,0 +1,60 @@
+/*
+* The design system's results layout (page-layout) for lists with their own page heading: the shelf and bookmarks.
+* The count, the toolbar and the panel's button are on the first row, then the sort and any filters beside the list.
+* The sort and filters are a panel (pennlibs-dialog): a column from 820px, and behind the button below that.
+* Search results lay out the same way, with the search aside as a third column (fi-index.css).
+*/
+.fi-results-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "heading actions"
+    "toolbar toolbar"
+    "results results";
+  gap: var(--pl-space-l) var(--pl-space-xl);
+  align-items: start;
+}
+
+@media (min-width: 820px) {
+  .fi-results-layout {
+    grid-template-columns: 18rem minmax(0, 1fr);
+    grid-template-areas:
+      "heading toolbar"
+      "filters results";
+  }
+
+  /* The column always shows: its button is only there once it is in the panel */
+  .fi-results-layout__filters[data-wide] {
+    display: block;
+  }
+
+  .fi-results-layout__actions {
+    display: none;
+  }
+}
+
+/* Held at the height of a button or an applied filter, so the row keeps one height whatever is beside the count */
+.fi-results-layout__heading {
+  grid-area: heading;
+  min-height: calc(1.5rem + 2 * var(--pl-space-xs) + 2px);
+  align-content: end;
+}
+
+.fi-results-layout__toolbar {
+  grid-area: toolbar;
+  align-self: end;
+}
+
+.fi-results-layout__actions {
+  grid-area: actions;
+  justify-self: end;
+  align-self: end;
+}
+
+.fi-results-layout__filters {
+  grid-area: filters;
+}
+
+.fi-results-layout__results {
+  grid-area: results;
+}

@@ -1,6 +1,6 @@
 <%# Copied template from Blacklight v9.2.1 to:
      - add breadcrumbs and move the heading into the page intro
-     - lay out the tools, sort, pagination and per page widgets as toolbars
+     - lay out the count, tools and sort as the design system's results layout
      - confirm before clearing bookmarks %>
 
 <%= page_title t('account.bookmarks.page_heading') %>
@@ -20,39 +20,48 @@
 
     <p class='pl-callout pl-line-length'><%= t('blacklight.bookmarks.no_bookmarks_html', url: search_catalog_path) %></p>
   <% else %>
-    <div class="fi-toolbar pl-margin-b-l">
-      <div class="fi-record__tools pl-flex pl-gap-s">
+    <%# The design system's results layout, as on search results and the shelf (fi-results-layout.css): the count, the
+        tools and the panel's button on the first row, then the sort beside the list. The sort is a panel
+        (pennlibs-dialog): a column from 820px, and behind the button below that. %>
+    <div class="fi-results-layout">
+      <h2 class="fi-results-layout__heading pl-h2 pl-margin-0"><%= t('account.bookmarks.count', count: @response.total_count) %></h2>
+      <div class="fi-results-layout__toolbar fi-record__tools pl-flex pl-flex-wrap pl-gap-s">
         <%= render partial: 'tools', locals: { document_list: @response.documents } %>
-        <button type="button" class="pl-button pl-button--attention" data-bs-toggle="modal" data-bs-target="#clear-bookmarks-modal">
+        <button type="button" class="pl-button pl-button--attention" aria-controls="clear-bookmarks-dialog">
           <%= t('account.bookmarks.clear.button') %>
         </button>
       </div>
-      <%= render 'sort_widget' %>
-    </div>
-
-    <div class="modal" id="clear-bookmarks-modal" tabindex="-1" aria-labelledby="clear-bookmarks-modal-title" aria-hidden="true">
-      <div class="modal-dialog">
-        <div class="modal-content">
-          <div class="modal-header">
-            <h2 class="modal-title pl-h3" id="clear-bookmarks-modal-title"><%= t('account.bookmarks.clear.confirm.title') %></h2>
-            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<%= t('blacklight.modal.close') %>"></button>
-          </div>
-          <div class="modal-body">
-            <p class="pl-margin-b-0"><%= t('account.bookmarks.clear.confirm.body') %></p>
-          </div>
-          <div class="modal-footer">
-            <button type="button" class="pl-button" data-bs-dismiss="modal"><%= t('account.bookmarks.clear.confirm.cancel') %></button>
-            <%= button_to t('account.bookmarks.clear.confirm.submit'), clear_bookmarks_path, method: :delete,
-                          class: 'pl-button pl-button--attention', form: { data: { turbo: false } } %>
-          </div>
+      <div class="fi-results-layout__actions">
+        <button type="button" class="pl-button pl-button--icon pl-tooltip" aria-controls="bookmarks-sort" aria-expanded="true"
+                aria-label="<%= t('blacklight.search.sort.heading') %>">
+          <%= untitled_icon(:filter_lines) %>
+        </button>
+      </div>
+      <pennlibs-dialog id="bookmarks-sort" class="fi-results-layout__filters" heading="<%= t('blacklight.search.sort.heading') %>"
+                       placement="panel-left" in-page-until-breakpoint="820px" open>
+        <% choices = active_sort_fields.map { |key, config| [sort_field_label(config.key), key] } %>
+        <%= render Catalog::SortComponent.new(choices: choices, search_state: search_state,
+                                              selected: current_sort_field&.key, id: 'sort-bookmarks') %>
+      </pennlibs-dialog>
+      <div class="fi-results-layout__results">
+        <h2 class='section-heading visually-hidden'><%= t('blacklight.bookmarks.list_title') %></h2>
+        <%= render_document_index @response.documents %>
+        <div class="fi-toolbar pl-margin-t-xl">
+          <%= render 'results_pagination' %>
+          <%= render 'per_page_widget' %>
         </div>
       </div>
     </div>
-    <h2 class='section-heading visually-hidden'><%= t('blacklight.bookmarks.list_title') %></h2>
-    <%= render_document_index @response.documents %>
-    <div class="fi-toolbar pl-margin-t-xl">
-      <%= render 'results_pagination' %>
-      <%= render 'per_page_widget' %>
-    </div>
+
+    <%# The design system's dialog as a prompt: a button whose aria-controls names it opens and closes it %>
+    <pennlibs-dialog id="clear-bookmarks-dialog" heading="<%= t('account.bookmarks.clear.confirm.title') %>"
+                     close-label="<%= t('blacklight.modal.close') %>">
+      <p class="pl-margin-b-0"><%= t('account.bookmarks.clear.confirm.body') %></p>
+      <div class="pl-flex pl-flex-wrap pl-gap-s pl-margin-t-m">
+        <%= button_to t('account.bookmarks.clear.confirm.submit'), clear_bookmarks_path, method: :delete,
+                      class: 'pl-button pl-button--attention', form: { data: { turbo: false } } %>
+        <button type="button" class="pl-button" aria-controls="clear-bookmarks-dialog"><%= t('account.bookmarks.clear.confirm.cancel') %></button>
+      </div>
+    </pennlibs-dialog>
   <% end %>
 </div>

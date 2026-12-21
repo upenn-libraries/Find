@@ -65,15 +65,13 @@ describe 'Account Shelf show page' do
         expect(page).to have_link I18n.t('account.shelf.bib_record_link')
       end
 
-      # The confirmation is a modal, which needs JavaScript
+      # The confirmation is a dialog, which needs JavaScript
       context 'when cancelling' do
         let(:javascript) { true }
 
         before do
           click_button I18n.t('account.shelf.cancel.button')
-          within('.modal', text: I18n.t('account.shelf.cancel.confirm.title')) do
-            click_button I18n.t('account.shelf.cancel.confirm.submit')
-          end
+          within('#cancel-request-dialog') { click_button I18n.t('account.shelf.cancel.confirm.submit') }
         end
 
         it 'redirects to shelf index after confirming cancellation' do

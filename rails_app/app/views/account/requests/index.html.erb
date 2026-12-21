@@ -24,17 +24,28 @@
   </div>
 <% end %>
 
-<%# Laid out like search results: count and applied filters above, sort and filters beside the list (fi-shelf.css) %>
-<div class="fi-shelf">
+<%# The design system's results layout, as on search results: the count, the applied filter and the panel's button on
+    the first row, then the sort and filter beside the list. The sort and filter are a panel (pennlibs-dialog): a column
+    from 820px, and behind the button below that (fi-results-layout.css). %>
+<div class="fi-shelf fi-results-layout">
   <% unless @listing.empty_shelf? %>
-    <h2 class="fi-shelf__count pl-h2 pl-margin-0"><%= t('account.shelf.count', count: @listing.count) %></h2>
+    <h2 class="fi-shelf__count fi-results-layout__heading pl-h2 pl-margin-0"><%= t('account.shelf.count', count: @listing.count) %></h2>
     <%= render(Account::ShelfConstraintsComponent.new(@listing)) %>
   <% end %>
-  <div class="fi-shelf__filters">
-    <%= render(Account::ShelfSortComponent.new(@listing)) %>
-    <%= render(Account::ShelfListingFiltersComponent.new(@listing)) %>
+  <div class="fi-results-layout__actions">
+    <button type="button" class="pl-button pl-button--icon pl-tooltip" aria-controls="shelf-filters" aria-expanded="true"
+            aria-label="<%= t('blacklight.search.facets.panel') %>">
+      <%= untitled_icon(:filter_lines) %>
+    </button>
   </div>
-  <div class="fi-shelf__listing">
+  <pennlibs-dialog id="shelf-filters" class="fi-shelf__filters fi-results-layout__filters" heading="<%= t('blacklight.search.facets.panel') %>"
+                   placement="panel-left" in-page-until-breakpoint="820px" open>
+    <section aria-label="<%= t('blacklight.search.facets.panel') %>">
+      <%= render(Account::ShelfSortComponent.new(@listing)) %>
+      <%= render(Account::ShelfListingFiltersComponent.new(@listing)) %>
+    </section>
+  </pennlibs-dialog>
+  <div class="fi-shelf__listing fi-results-layout__results">
     <%= render(Account::ShelfListingComponent.new(@listing)) %>
   </div>
 </div>

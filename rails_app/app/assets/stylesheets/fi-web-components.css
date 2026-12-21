@@ -19,15 +19,16 @@ pennlibs-accordion:not(:defined) {
   visibility: visible;
 }
 
-/* A panel's content (pennlibs-dialog) is in the page on wide screens, where it shows when the panel is open. On small
-   screens it waits for its button, which needs the script. The widths are each panel's in-page-until-breakpoint. */
-#sidebar:not(:defined),
-#search-aside:not(:defined) {
+/* A dialog's content waits for its button, which needs the script, so it takes no room until then. A panel's content
+   is in the page on wide screens, where it shows when the panel is open. The widths are each panel's
+   in-page-until-breakpoint. */
+pennlibs-dialog:not(:defined) {
   display: none;
 }
 
 @media (min-width: 820px) {
-  #sidebar:not(:defined) {
+  #sidebar:not(:defined),
+  .fi-results-layout__filters:not(:defined) {
     display: block;
     visibility: visible;
   }

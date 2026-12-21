@@ -11,7 +11,7 @@
 
 <%# Shown over the header's logo row until the header renders, so the logo and name don't flash in
     (fi-web-components.css) %>
-<% unless theme.to_s == 'dark' %>
+<% unless on_hero? %>
   <div class="fi-header-fallback">
     <a href="<%= t('urls.home') %>" class="fi-header-fallback__home"><%= image_tag 'penn-libraries-logo.svg', alt: t('breadcrumbs.home'), class: 'fi-header-fallback__logo' %></a>
     <a href="/" class="fi-header-fallback__name"><%= t('header.service_name') %></a>

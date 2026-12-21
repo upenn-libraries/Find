@@ -22,7 +22,7 @@ module Catalog
     # @param groupname [String, nil]
     # @return [Blacklight::Response::FacetGroupComponent]
     def group_component(groupname)
-      title = groupname.nil? ? t('blacklight.search.facets.heading') : nil
+      title = t('blacklight.search.facets.heading') unless groupname
       group_component_class.new(id: groupname, title: title, header_classes: 'pl-caps pl-margin-0')
     end
   end

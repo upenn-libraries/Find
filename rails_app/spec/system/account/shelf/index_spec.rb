@@ -70,15 +70,15 @@ describe 'Account Shelf index page' do
     before do
       allow(shelf_service).to receive(:find_all).with(sort: :title, order: :asc).and_return(sorted_shelf_listing)
 
-      # The sort leads the filters column, as it does on search results
+      # The sort leads the filters column, as it does on search results. JavaScript is off here, so Apply submits.
       within('.fi-shelf__filters') do
-        click_on I18n.t('blacklight.search.sort.label', field: 'newest first')
-        click_on I18n.t('account.shelf.refine.sort.options.title.asc')
+        find_by_id('shelf-sort-select').select I18n.t('account.shelf.refine.sort.options.title.asc')
+        click_on I18n.t('blacklight.search.sort.apply')
       end
     end
 
     it 'applies the sort' do
-      expect(page).to have_button I18n.t('blacklight.search.sort.label', field: 'title A to Z')
+      expect(page).to have_select 'shelf-sort-select', selected: I18n.t('account.shelf.refine.sort.options.title.asc')
     end
   end
 

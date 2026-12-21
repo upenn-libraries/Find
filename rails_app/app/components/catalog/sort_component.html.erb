@@ -1,4 +1,4 @@
-<form class="fi-sort" method="get" action="<%= helpers.search_action_path %>" data-controller="submit-on-change">
+<form class="fi-sort" method="get" action="<%= form_path %>" data-controller="submit-on-change">
   <h2 class="pl-caps pl-margin-0" id="<%= heading_id %>"><%= t('blacklight.search.sort.heading') %></h2>
   <% hidden_fields.each do |name, value| %>
     <%= hidden_field_tag name, value, id: nil %>

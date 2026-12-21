@@ -21,7 +21,7 @@ en:
       description:
         record: Access '%{title}' through the Penn Libraries catalog.
   home:
-    heading_html: 'Search our <a href="https://www.library.upenn.edu/collections">collections</a>'
+    heading: 'Search our catalog'
     intro_art:
       # The caption is a credit line: the volume, its year, and the collection
       yearbooks_html: '%{year}, from our %{collection}.'
@@ -30,7 +30,7 @@ en:
         alt: 'A painting of a woman in a blue robe seated on a stone bench, reading a book, beneath a round window onto golden mountains, from The Record, 1917'
         volume: 'The Record'
         imprint: '1917'
-    lede_html: 'Our catalog of what we have, on our shelves and online, for your research, teaching, and curiosity.'
+    lede: 'Find books, journals, databases, and other materials on our shelves and online to support your research, teaching, and curiosity.'
     browse:
       heading: 'Start with a filter'
       by_facet: 'Or filter by'
@@ -176,6 +176,9 @@ en:
         required: '(required)'
     bookmarks:
       page_heading: 'Bookmarks'
+      count:
+        one: '1 item'
+        other: '%{count} items'
       page_lede: 'Create citations and email bookmarked items.'
       clear:
         button: 'Clear'
@@ -279,7 +282,7 @@ en:
             other: 'Expired %{count} days ago'
       boundwith_notice: 'This item is bound with other works, so the title shown may not be the one you requested.'
       filters:
-        heading: 'Filter'
+        heading: 'Filter by'
         showing: 'Showing'
         kind: 'Type'
         loans: 'Loans'
@@ -703,7 +706,7 @@ en:
     no_unstem: 'All Fields (No Unstemmed)'
     button:
       label: "Find it"
-    placeholder: 'Search the catalog'
+    placeholder: 'Search our catalog'
     edit:
       label: 'Open in advanced search'
     remove_filter: 'Remove'

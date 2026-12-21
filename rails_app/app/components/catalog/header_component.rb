@@ -24,7 +24,13 @@ module Catalog
     # Hack from Blacklight::HeaderComponent so that the default lambdas are triggered
     # so that we don't have to do c.with_search_bar() in the call.
     def before_render
-      with_search_bar unless search_bar
+      with_search_bar unless search_bar || on_hero?
+    end
+
+    # On a hero the search box sits under the hero's heading, so the header leaves it out
+    # @return [Boolean]
+    def on_hero?
+      theme.to_s == 'dark'
     end
 
     # @return [String] the menu's log out description, naming the user when we know their name

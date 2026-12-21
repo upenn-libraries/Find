@@ -1,21 +1,16 @@
 # frozen_string_literal: true
 
 module Account
-  # Renders the shelf's sort options in the catalog's sort dropdown (Catalog::SortDropdownComponent).
+  # Renders the shelf's sort as the design system's select under a "Sort by" heading, like the catalog's
+  # (Catalog::SortComponent). The select applies as soon as it changes, through a form that keeps the current filter.
+  # Without JavaScript an Apply button shows.
   class ShelfSortComponent < ViewComponent::Base
     attr_reader :listing
 
     # @param listing [Shelf::Listing]
     def initialize(listing)
+      super()
       @listing = listing
-    end
-
-    # The options are given as links to the shelf, so the dropdown needs no search state to build them from.
-    def call
-      render(Catalog::SortDropdownComponent.new(param: 'sort', choices: choices, selected: selected, search_state: nil,
-                                                id: 'shelf-sort-dropdown', classes: ['fi-sort'])) do |dropdown|
-        dropdown.with_options(options)
-      end
     end
 
     # Every sort in both orders.
@@ -32,17 +27,9 @@ module Account
       "#{listing.sort}_#{listing.order}"
     end
 
-    private
-
-    # @return [Array<Hash>] each choice as a link
-    def options
-      choices.map { |text, value| { text: text, url: href(value), selected: value == selected } }
-    end
-
-    # @param value [String] a sort value
-    # @return [String] the shelf sorted that way, keeping the current filter
-    def href(value)
-      helpers.requests_path(filters: helpers.params[:filters], sort: value)
+    # @return [Array<String>] the filters in use, which the form keeps
+    def filters
+      Array(helpers.params[:filters])
     end
   end
 end
