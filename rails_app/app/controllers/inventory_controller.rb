@@ -12,7 +12,7 @@ class InventoryController < ApplicationController
   # Returns brief inventory information for a record.
   def brief
     respond_to do |format|
-      format.html { render(Inventory::BriefComponent.new(document: @document), layout: false) }
+      format.html { render(Inventory::BriefComponent.new(document: @document, user: current_user), layout: false) }
     end
   end
 
@@ -31,7 +31,7 @@ class InventoryController < ApplicationController
   end
 
   # GET /inventory/:id/physical/:holding_id/detail
-  # Returns details for an physical entry (holding).
+  # Returns details for a physical entry (holding).
   def physical_detail
     respond_to do |format|
       format.html do

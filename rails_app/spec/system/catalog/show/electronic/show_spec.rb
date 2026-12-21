@@ -8,6 +8,9 @@ describe 'Catalog show page with an Electronic record' do
 
   let(:mms_id) { electronic_journal_bib }
   let(:entries) { electronic_journal_entries }
+  let(:user) { create(:user) }
+
+  before { login_as user }
 
   include_examples 'core show page features'
 

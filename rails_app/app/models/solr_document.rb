@@ -9,13 +9,13 @@ class SolrDocument
   include OpenUrlExport
 
   # @return [Inventory::Response]
-  def full_inventory
-    Inventory::List.full self
+  def full_inventory(logged_in: false)
+    Inventory::List.full document: self, logged_in: logged_in
   end
 
   # @return [Inventory::Response]
-  def brief_inventory
-    Inventory::List.brief self
+  def brief_inventory(logged_in: false)
+    Inventory::List.brief document: self, logged_in: logged_in
   end
 
   # Return the sum of physical and electronic inventory entries from stored fields

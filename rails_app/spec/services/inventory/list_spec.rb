@@ -11,15 +11,15 @@ describe Inventory::List do
     end
 
     it 'returns a response object marked as not complete' do
-      expect(described_class.full(document).complete?).to be false
-      expect(described_class.brief(document).complete?).to be false
+      expect(described_class.full(document: document).complete?).to be false
+      expect(described_class.brief(document: document).complete?).to be false
     end
   end
 
   describe '.full' do
     include_context 'with stubbed SRU availability_data'
 
-    let(:response) { described_class.full(document) }
+    let(:response) { described_class.full(document: document, logged_in: true) }
     let(:mms_id) { '9979338417503681' }
 
     context 'with a record having Physical inventory' do
@@ -125,7 +125,7 @@ describe Inventory::List do
     include_context 'with stubbed availability item_data'
 
     let(:mms_id) { '9979338417503681' }
-    let(:response) { described_class.brief(document) }
+    let(:response) { described_class.brief(document: document, logged_in: true) }
     let(:availability_data) do
       { mms_id => { holdings: build_list(:physical_availability_data, 4) } }
     end

@@ -27,7 +27,7 @@ module Inventory
 
         # @return [String, nil]
         def policy
-          return if first_item.nil?
+          return if !logged_in || first_item.nil?
 
           first_item.item_data.dig('policy', 'desc')
         end
@@ -39,7 +39,7 @@ module Inventory
 
         # @return [String, nil]
         def format
-          return if first_item.nil?
+          return if !logged_in || first_item.nil?
 
           first_item.item_data.dig('physical_material_type', 'desc')
         end
@@ -105,6 +105,8 @@ module Inventory
         #
         # @return [Boolean] if the first item has been requested
         def only_item_requested?
+          return false unless logged_in
+
           return false unless count.to_i == 1 && first_item.present?
 
           first_item.item_data.fetch('requested', false)

@@ -9,13 +9,15 @@ module Inventory
 
         ALLOWED_TAGS = %w[strong b].freeze
 
-        attr_reader :data, :mms_id
+        attr_reader :data, :mms_id, :logged_in
 
         # @param mms_id [String]
+        # @param logged_in [Boolean]
         # @param data [Hash] hash containing inventory data retrieved from Alma real time availability API
         # See Alma::AvailabilityResponse for mapping of values into the data hash
-        def initialize(mms_id:, **data)
+        def initialize(mms_id:, logged_in: false, **data)
           @mms_id = mms_id
+          @logged_in = logged_in
           @data = data
         end
 

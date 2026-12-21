@@ -3,6 +3,7 @@
 FactoryBot.define do
   factory :physical_entry, class: 'Inventory::List::Entry::Physical' do
     mms_id { '1234567890' }
+    logged_in { true }
     availability { Inventory::Constants::AVAILABLE }
     sequence(:call_number) { |n| "QD1 .C48 copy #{n}" }
     sequence(:holding_info) { |n| "1965-1971 copy #{n}" }

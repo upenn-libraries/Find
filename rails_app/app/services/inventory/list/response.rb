@@ -9,9 +9,11 @@ module Inventory
       attr_reader :entries
 
       # @param [Array] entries
+      # @param [Boolean] logged_in
       # @param [Boolean] complete
-      def initialize(entries:, complete: true)
+      def initialize(entries:, logged_in: false, complete: true)
         @entries = entries
+        @logged_in = logged_in
         @complete = complete
       end
 
@@ -24,6 +26,11 @@ module Inventory
       # @return [Boolean]
       def complete?
         @complete
+      end
+
+      # @return [Boolean]
+      def logged_in?
+        @logged_in
       end
     end
   end

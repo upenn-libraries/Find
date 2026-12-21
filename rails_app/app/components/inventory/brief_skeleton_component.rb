@@ -9,9 +9,11 @@ module Inventory
     attr_reader :id, :document
 
     # @param document [SolrDocument]
-    def initialize(document:)
+    # @param user [User, nil]
+    def initialize(document:, user: nil)
       @id = document.id
       @document = document
+      @user = user
     end
 
     # Determine the number of "skeleton" entries to render
@@ -26,7 +28,7 @@ module Inventory
     def resource_link_entries
       return if document.blank?
 
-      marc_entries = Inventory::List.resource_links(document)
+      marc_entries = Inventory::List.resource_links(document, logged_in: @user.present?)
       return unless marc_entries.any?
 
       li_elements = marc_entries.map do |entry|
