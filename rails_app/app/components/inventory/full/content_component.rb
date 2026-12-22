@@ -33,11 +33,7 @@ module Inventory
         type = entry.class.name.split('::').last
         component_class = "Inventory::Full::Entry::#{type}Component".constantize
 
-        if type == 'Physical'
-          render(component_class.new(entry: entry, user: user))
-        else
-          render(component_class.new(entry: entry))
-        end
+        render(component_class.new(entry: entry, user: user))
       end
     end
   end

@@ -7,7 +7,7 @@
 <%= render Inventory::Full::Entry::OnlineCtaComponent.new(href: entry.href) %>
 
 <%# Lazy loading additional details %>
-<% if additional_details? %>
+<% if additional_details? && user_check? %>
   <turbo-frame id="electronic_detail_<%= entry.id %>"
                src="<%= electronic_detail_inventory_path(entry.mms_id, entry.id, entry.collection_id) %>"
                loading="lazy"

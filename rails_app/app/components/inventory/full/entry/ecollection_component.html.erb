@@ -5,6 +5,6 @@
 
 <%= render Inventory::Full::Entry::OnlineCtaComponent.new(href: entry.href) %>
 
-<% if entry.public_note %>
+<% if user_check? && entry.public_note %>
   <p class="inventory-item__notes"><%= entry.public_note %></p>
 <% end %>

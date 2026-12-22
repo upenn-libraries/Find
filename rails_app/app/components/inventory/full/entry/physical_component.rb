@@ -38,6 +38,13 @@ module Inventory
           user.nil? && location_policy.requires_authentication?
         end
 
+        # Additional details should only be displayed if the app is configured to render the details given the user's
+        # login state.
+        # @return [Boolean]
+        def user_check?
+          !Settings.alma.api.public_use.show_page_item_detail && @user.present?
+        end
+
         # @return [Hash] parameters for the fulfillment form
         def fulfillment_form_params
           {

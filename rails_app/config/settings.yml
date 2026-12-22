@@ -7,10 +7,13 @@ cleanup:
     days_old: 4
     batch_size: 1000
 alma:
-  require_alma_user_for_login: true
   sru_endpoint: 'https://na03.alma.exlibrisgroup.com/view/sru/01UPENN_INST'
   api_key: <%= DockerSecrets.lookup(:alma_api_key, Rails.application.credentials.alma_api_key) %>
   work_order_role_value: '214'
+  api:
+    require_alma_user_for_login: true
+    public_use:
+      show_page_item_detail: false
 illiad:
   base_url: 'https://illiad.library.upenn.edu/ILLiadWebPlatform'
   api_key: <%= DockerSecrets.lookup(:illiad_api_key, Rails.application.credentials.illiad_api_key) %>

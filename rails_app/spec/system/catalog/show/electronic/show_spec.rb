@@ -11,8 +11,11 @@ describe 'Catalog show page with an Electronic record' do
 
   include_examples 'core show page features'
 
-  context 'when additional details/notes can be retrieved from Alma' do
+  context 'with a logged in user' do
+    let(:user) { create(:user) }
+
     before do
+      login_as user
       visit solr_document_path(mms_id)
       click_button entries.second.description # second entry has additional details
     end
@@ -22,6 +25,19 @@ describe 'Catalog show page with an Electronic record' do
         expect(page).to have_selector '.inventory-item__notes',
                                       text: 'In this database, you may need to navigate to view your article.'
         expect(page).not_to have_text '<strong>'
+      end
+    end
+  end
+
+  context 'without a logged in user' do
+    before do
+      visit solr_document_path(mms_id)
+      click_button entries.second.description # second entry has additional details
+    end
+
+    it 'does not display additional details/notes' do
+      within('#inventory-1') do
+        expect(page).not_to have_selector '.inventory-item__notes'
       end
     end
   end
