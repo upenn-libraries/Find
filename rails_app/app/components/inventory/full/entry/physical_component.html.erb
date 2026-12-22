@@ -28,7 +28,7 @@
   <span class="inventory-item__availability-footer"><%= entry.human_readable_status_description %></span>
 </p>
 
-<% if entry.id.present? %>
+<% if entry.id.present? && show_entry_details? %>
   <turbo-frame id="physical_detail_<%= entry.id %>"
                src="<%= physical_detail_inventory_path(entry.mms_id, entry.id) %>"
                loading="lazy"

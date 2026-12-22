@@ -4,7 +4,10 @@
 shared_examples 'core show page features' do
   let(:params) { {} }
 
-  before { visit solr_document_path(mms_id, params: params) }
+  before do
+    login_as(user) if user
+    visit solr_document_path(mms_id, params: params)
+  end
 
   it 'shows document' do
     expect(page).to have_selector 'div.document-main-section'

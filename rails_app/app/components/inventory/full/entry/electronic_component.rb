@@ -5,7 +5,9 @@ module Inventory
     module Entry
       # Component rendering the full view of an Electronic entry.
       class ElectronicComponent < ViewComponent::Base
-        attr_reader :entry
+        include EntryDetailVisibility
+
+        attr_reader :entry, :user
 
         # @param entry [Inventory::Entry]
         # @param user [User]
@@ -18,13 +20,6 @@ module Inventory
         # @return [Boolean]
         def additional_details?
           entry.id && entry.collection_id
-        end
-
-        # Additional details should only be displayed if the app is configured to render the details given the user's
-        # login state.
-        # @return [Boolean]
-        def user_check?
-          !Settings.alma.api.public_use.show_page_item_detail && @user.present?
         end
       end
     end

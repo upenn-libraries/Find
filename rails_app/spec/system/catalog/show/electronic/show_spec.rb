@@ -6,6 +6,7 @@ describe 'Catalog show page with an Electronic record' do
   include_context 'with electronic journal record with 4 electronic entries'
   include_context 'with empty hathi response'
 
+  let(:user) { nil }
   let(:mms_id) { electronic_journal_bib }
   let(:entries) { electronic_journal_entries }
 
@@ -15,7 +16,6 @@ describe 'Catalog show page with an Electronic record' do
     let(:user) { create(:user) }
 
     before do
-      login_as user
       visit solr_document_path(mms_id)
       click_button entries.second.description # second entry has additional details
     end
@@ -29,8 +29,9 @@ describe 'Catalog show page with an Electronic record' do
     end
   end
 
-  context 'without a logged in user' do
+  context 'without a logged in user and API restriction setting false' do
     before do
+      allow(Settings.alma.api.public_use).to receive(:show_page_item_detail).and_return(false)
       visit solr_document_path(mms_id)
       click_button entries.second.description # second entry has additional details
     end

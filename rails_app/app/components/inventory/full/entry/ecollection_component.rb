@@ -5,20 +5,15 @@ module Inventory
     module Entry
       # Component rendering the full view of an Ecollection entry.
       class EcollectionComponent < ViewComponent::Base
-        attr_reader :entry
+        include EntryDetailVisibility
+
+        attr_reader :entry, :user
 
         # @param entry [Inventory::Entry]
-        # @param user [User]
+        # @param user [User, nil] the current user, if logged in; used to decide whether item details are shown
         def initialize(entry:, user: nil)
           @entry = entry
           @user = user
-        end
-
-        # Additional details should only be displayed if the app is configured to render the details given the user's
-        # login state.
-        # @return [Boolean]
-        def user_check?
-          !Settings.alma.api.public_use.show_page_item_detail && @user.present?
         end
       end
     end

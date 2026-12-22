@@ -13,7 +13,7 @@ alma:
   api:
     require_alma_user_for_login: true
     public_use:
-      show_page_item_detail: false
+      show_page_item_detail: true
 illiad:
   base_url: 'https://illiad.library.upenn.edu/ILLiadWebPlatform'
   api_key: <%= DockerSecrets.lookup(:illiad_api_key, Rails.application.credentials.illiad_api_key) %>
