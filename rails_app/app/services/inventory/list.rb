@@ -79,13 +79,14 @@ module Inventory
         api_entries(inventory_data, document, limit: limit)
       end
 
-      # Determine if we should check for Ecollections based on given inventory data - this may change.
+      # Determine if we should check for Ecollections based on given inventory data. During periods of high automated
+      # traffic we may restrict checking for Ecollections to help avoid exhausting the API limit.
       #
       # @note Can we know if a MMS ID is physical and skip this step? Physical items cannot have ecollections.
       # @param inventory_data [Array]
       # @return [Boolean, nil]
       def should_check_for_ecollections?(inventory_data)
-        inventory_data&.none?
+        Settings.alma.api.get_ecollections && inventory_data&.none?
       end
 
       # Factory method to create Inventory::Entry objects.
