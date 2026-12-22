@@ -7,10 +7,8 @@ cleanup_searches:
   cron: 'every day at 5AM and 11PM'
   class: 'CleanupSearchesJob'
 parse_art_collection:
-  cron: 'every monday at 6AM'
-  namespace: 'Discover'
-  class: 'ParseArtCollectionJob'
+  cron: 'every Monday at 6AM'
+  class: 'Discover::ParseArtCollectionJob'
 parse_penn_museum:
   cron: 'every day at 6AM'
-  namespace: 'Discover'
-  class: 'ParseMuseumJob'
+  class: 'Discover::ParseMuseumJob'
