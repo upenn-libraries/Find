@@ -8,7 +8,7 @@ module Inventory
         attr_reader :entry
 
         # @param entry [Inventory::Entry]
-        # @param user [User]
+        # @param user [User, nil]
         def initialize(entry:, user: nil)
           @entry = entry
           @user = user

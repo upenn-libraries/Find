@@ -10,7 +10,7 @@ module Inventory
         attr_reader :entry, :user
 
         # @param entry [Inventory::Entry]
-        # @param user [User] user is necessary to show `Log in to request item`
+        # @param user [User, nil] user is necessary to show `Log in to request item`
         # @param location_policy [Inventory::LocationPolicy, nil]
         def initialize(entry:, user: nil, location_policy: nil)
           @entry = entry
