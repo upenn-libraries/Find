@@ -11,6 +11,7 @@ alma:
   api_key: <%= DockerSecrets.lookup(:alma_api_key, Rails.application.credentials.alma_api_key) %>
   work_order_role_value: '214'
   api:
+    first_item_lookup: true
     require_alma_user_for_login: true
     public_use:
       show_page_item_detail: true
