@@ -7,6 +7,8 @@ cleanup:
     days_old: 4
     batch_size: 1000
 alma:
+  api:
+    first_item_lookup: true
   require_alma_user_for_login: true
   sru_endpoint: 'https://na03.alma.exlibrisgroup.com/view/sru/01UPENN_INST'
   api_key: <%= DockerSecrets.lookup(:alma_api_key, Rails.application.credentials.alma_api_key) %>

@@ -102,9 +102,14 @@ module Inventory
         # Check if the first item is requested - this is implemented for a specific condition:
         # The AVA tag changes to Unavailable only after the item has been pulled from the
         # shelf and scanned, which could be several hours.
+        # We may disable Alma's bib item request to find the first item to help avoid reaching the API
+        # limit during periods of heavy automated traffic. When disabled, this method will return
+        # false, potentially preventing us from reporting real-time availability when the only
+        # item has been requested but not yet scanned.
         #
         # @return [Boolean] if the first item has been requested
         def only_item_requested?
+          return false unless Settings.alma.api.first_item_lookup
           return false unless count.to_i == 1 && first_item.present?
 
           first_item.item_data.fetch('requested', false)
