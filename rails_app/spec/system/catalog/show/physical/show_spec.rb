@@ -5,6 +5,8 @@ require 'system_helper'
 describe 'Catalog show page with a Physical record' do
   include_context 'with empty hathi response'
 
+  let(:user) { nil }
+
   context 'when viewing a print monograph record' do
     include_context 'with print monograph record with 2 physical entries'
 
@@ -17,11 +19,26 @@ describe 'Catalog show page with a Physical record' do
       expect(page).not_to have_selector '.search-list__input'
     end
 
-    context 'when additional holding details can be retrieved from Alma' do
+    context 'when a user is logged in' do
+      let(:user) { create(:user) }
+
       it 'displays additional details/notes' do
         within('#inventory-0') do
           expect(page).to have_selector '.inventory-item__notes',
                                         text: 'First note Second note Third note 2-First note 2-Second note'
+        end
+      end
+    end
+
+    context 'when a user is not logged in and API restriction setting false' do
+      before do
+        allow(Settings.alma.api.public_use).to receive(:show_page_item_detail).and_return(false)
+        visit solr_document_path(mms_id, params: params) # TODO: double visit due to include_examples visit
+      end
+
+      it 'does not display additional details/notes' do
+        within('#inventory-0') do
+          expect(page).not_to have_selector '.inventory-item__notes'
         end
       end
     end

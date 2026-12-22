@@ -64,7 +64,7 @@ module Users
     # @param user [User, nil]
     # @return [Boolean, nil]
     def sufficient_user_data?(user)
-      Settings.alma.require_alma_user_for_login ? user&.alma_record? : user.present?
+      Settings.alma.api.require_alma_user_for_login ? user&.alma_record? : user.present?
     end
   end
 end

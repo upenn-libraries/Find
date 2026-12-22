@@ -9,6 +9,8 @@ additional_results_sources:
 alma:
   api:
     first_item_lookup: false
+    public_use:
+      show_page_item_detail: false
 google_analytics:
   id: 'GTM-WS2TBPLM'
 ms_clarity:
