@@ -27,6 +27,8 @@ aeon:
 hathi:
   base_url: 'https://catalog.hathitrust.org/api/volumes/brief/json'
 alert_webhooks_token: <%= DockerSecrets.lookup(:alert_webhooks_token, Rails.application.credentials.alert_webhooks_token) %>
+onetrust:
+  enabled: true
 google_analytics:
   id: ~
 honeybadger:
